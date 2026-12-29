@@ -1,0 +1,1158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>TUFFAIR control room concept</title>
+<meta name="claude:search" content="Clickable concept of a control room for a regional air freight company. Scroll through a 3D scene of a freighter being unloaded and reloaded in 30 minutes, spin a globe of flights, then open the control room to track shipments, turnarounds, order and flight data connections, what-if plans, questions and results. Petrol, taxiway yellow and concrete colours. Sample data only.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="description" content="A working concept: every part, flight and 30-minute turnaround on one screen.">
+<meta name="theme-color" content="#0f4a5a">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='5' fill='%2314191b'/%3E%3Crect x='3' y='3' width='26' height='26' rx='3' fill='none' stroke='%23ffc21a' stroke-width='2'/%3E%3Cpath d='M9 9h14v4h-5v11h-4V13H9z' fill='%23ffc21a'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=B612:wght@400;700&display=swap">
+<style>
+/* Palette comes from the ramp: petrol livery, taxiway yellow, concrete, first-light sky.
+   Archivo Expanded for titles (aircraft lettering), B612 for data (drawn for Airbus cockpits). */
+:root{--ink:#0a2a35;--petrol:#0f4a5a;--deep:#0a3340;--yellow:#ffc21a;--sign:#14191b;--paper:#fff;--concrete:#e9e7e1;--line:#cfcdc5;--soft:#4c6169;--late:#c2371f;--lateBg:#fbe6e0;--ok:#0f4a5a;--r:6px;--gut:max(5vw,16px)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:63px}
+body{margin:0;color-scheme:light;background:var(--paper);color:var(--ink);font:400 16px/1.55 Archivo,"Helvetica Neue",Arial,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:Archivo,"Arial Black",Arial,sans-serif;font-stretch:122%;font-weight:700;line-height:1.05;letter-spacing:-.018em;margin:0;text-wrap:balance}
+h2{font-size:clamp(30px,3.9vw,52px)}h3{font-size:19px;line-height:1.2;letter-spacing:-.005em;font-stretch:112%}
+p{margin:0;max-width:62ch;text-wrap:pretty}
+.num,td.num,output{font-family:B612,Verdana,sans-serif;font-variant-numeric:tabular-nums}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px;box-shadow:0 0 0 3px #fff}
+[hidden]{display:none!important}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 22px;border-radius:var(--r);border:2px solid var(--ink);background:var(--ink);color:#fff;font-weight:650;text-decoration:none;font-stretch:106%}
+.btn:hover{background:var(--petrol);border-color:var(--petrol)}
+.btn.y{background:var(--yellow);border-color:var(--yellow);color:var(--ink)}.btn.y:hover{background:#ffd252;border-color:#ffd252}
+.btn.o{background:transparent;color:inherit;border-color:currentColor}.btn.o:hover{background:rgba(10,42,53,.1)}
+.btn.w{background:#fff;border-color:#fff;color:var(--ink)}.btn.w:hover{background:var(--concrete);border-color:var(--concrete)}
+.btn.s{min-height:44px;padding:0 16px;font-size:15px}
+.band{padding:clamp(56px,8vw,112px) var(--gut)}.in{max-width:1240px;margin-inline:auto}
+.lbl{position:absolute;left:0;top:0;pointer-events:none;will-change:transform;white-space:nowrap}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* top bar */
+.top{position:fixed;inset:0 0 auto;z-index:20;display:flex;align-items:center;gap:28px;height:64px;padding:0 var(--gut);color:#fff;transition:background .25s,color .25s}
+.top.solid{background:rgba(255,255,255,.97);color:var(--ink);border-bottom:1px solid var(--line)}
+.mark{font-weight:800;font-stretch:125%;font-size:20px;letter-spacing:.01em;text-decoration:none;background:none;border:0;padding:10px 0;color:inherit}
+.top nav{display:flex;gap:24px;margin-left:auto}.top nav button{background:none;border:0;padding:12px 0;font-weight:550}.top nav button:hover{text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:2px}
+@media(max-width:860px){.top nav{display:none}.top .btn{margin-left:auto}}
+
+/* turnaround story */
+#story{position:relative;height:640vh;background:linear-gradient(#1d5f73,#5f9fa9 45%,#f0cf9b)}
+.stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
+.gl{position:absolute;inset:0}.gl canvas{display:block;width:100%;height:100%;touch-action:pan-y;opacity:0;transition:opacity .7s}.gl canvas.on{opacity:1}
+.hero{position:absolute;left:var(--gut);top:max(96px,14vh);width:min(680px,46vw);color:#fff;transition:opacity .25s}
+.hero::before,.cap::before{content:none}
+.hero h1{font-size:clamp(38px,4.25vw,72px);text-shadow:0 2px 30px rgba(10,51,64,.35)}
+.hero p{margin:22px 0 30px;font-size:clamp(17px,1.35vw,20px);line-height:1.5;max-width:38ch;text-shadow:0 1px 14px rgba(10,51,64,.55)}
+.acts{display:flex;flex-wrap:wrap;gap:12px}
+.cap{position:absolute;left:var(--gut);top:50%;transform:translateY(-60%);width:min(390px,40vw);background:#fff;padding:26px 28px 28px;border-radius:var(--r);box-shadow:0 24px 60px -20px rgba(10,42,53,.45);transition:opacity .25s}
+.cap h2{font-size:clamp(24px,2.2vw,32px)}.cap p{margin-top:12px;color:#27434d}
+.off{opacity:0;pointer-events:none;visibility:hidden}
+.hud{position:absolute;left:var(--gut);right:var(--gut);bottom:max(26px,env(safe-area-inset-bottom));display:grid;grid-template-columns:auto 1fr;align-items:stretch;background:var(--sign);color:#fff;border-radius:var(--r);overflow:hidden;box-shadow:0 18px 50px -18px rgba(0,0,0,.6)}
+.clock{background:var(--yellow);color:var(--sign);padding:10px 22px 12px;display:grid;align-content:center}
+.clock output{font-weight:700;font-size:clamp(30px,3.4vw,46px);line-height:1;letter-spacing:-.02em}.clock span{font-size:14px;font-weight:600;margin-top:5px}
+.track{position:relative;display:flex;padding:0 8px}
+.track button{flex:1;background:none;border:0;color:#fff;text-align:left;padding:14px 12px 18px;font-size:15px;font-weight:600;position:relative;line-height:1.25}
+.track button small{display:block;font:400 13px B612,Verdana,sans-serif;color:#b8c3c6;margin-top:3px}
+.track button:hover{background:#262d30}.track button.now{color:var(--yellow)}
+.track i{position:absolute;left:0;bottom:0;height:5px;width:100%;background:var(--yellow);transform-origin:0 50%;transform:scaleX(0)}
+.tag{background:#fff;color:var(--ink);border-radius:4px;padding:7px 11px;font-size:14px;line-height:1.3;box-shadow:0 8px 24px -8px rgba(10,42,53,.6)}
+.tag b{display:block;font-weight:700}.tag::after{content:"";position:absolute;left:18px;top:100%;width:2px;height:22px;background:#fff}
+@media(max-width:900px){.hero{top:84px;width:auto;right:var(--gut)}.hero h1{font-size:clamp(34px,9.6vw,56px)}.hero p{margin:14px 0 20px;font-size:16px}.cap{top:auto;bottom:128px;transform:none;width:auto;right:var(--gut);padding:18px 20px}.cap h2{font-size:22px}.cap p{margin-top:8px;font-size:15px;line-height:1.45}.track button{font-size:0;padding:0;min-height:66px}.track button.now{font-size:14px;flex:5;padding:14px 10px}.track button.now small{display:block}.track button small{display:none}.track button:not(.now)::before{content:"";position:absolute;left:50%;top:50%;width:8px;height:8px;margin:-4px;border-radius:50%;background:#7d8a8e}.clock{padding:10px 14px}}
+
+/* network band */
+#net{background:var(--yellow);padding-block:0;overflow:hidden}
+#net .in{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);align-items:center;min-height:min(860px,96vh)}
+#net .txt{padding-block:clamp(56px,7vw,96px);position:relative;z-index:2}
+#net p{margin:20px 0 26px;font-size:18px}
+.regs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:28px}
+.chip{min-height:44px;padding:0 15px;border-radius:var(--r);border:2px solid var(--ink);background:transparent;font-weight:600;font-size:15px}.chip:hover{background:rgba(10,42,53,.1)}.chip[aria-pressed=true]{background:var(--ink);color:#fff}
+.globe{position:relative;align-self:stretch;min-height:560px;margin-right:calc(var(--gut)*-1);overflow:hidden}
+.globe canvas,.gstage canvas{cursor:grab}.globe canvas:active,.gstage canvas:active{cursor:grabbing}
+.pin{font-size:14px;font-weight:650;color:#fff;text-shadow:0 0 5px #0a3340,0 0 3px #0a3340,0 1px 2px #0a3340}
+.fly{font:700 13px B612,Verdana,sans-serif;background:var(--sign);color:var(--yellow);padding:4px 8px;border-radius:3px;border:0}
+.key{display:flex;flex-wrap:wrap;gap:8px 22px;font-size:15px;font-weight:550}.key span{display:inline-flex;align-items:center;gap:9px}.key i{width:34px;height:16px;border-radius:3px;background:linear-gradient(#fff,#fff) center/100% 3px no-repeat var(--deep)}.key i.t{background-image:linear-gradient(var(--yellow),var(--yellow))}
+@media(max-width:900px){#net .in{grid-template-columns:minmax(0,1fr)}#net .txt{padding-bottom:10px}.globe{min-height:104vw;margin-left:calc(var(--gut)*-1)}}
+
+/* one record */
+.merge{display:grid;grid-template-columns:minmax(0,4fr) minmax(40px,1.4fr) minmax(0,5.4fr);margin-top:clamp(32px,4vw,56px)}
+.src{display:grid;gap:14px;align-content:stretch}
+.src div{padding:20px 22px;border-radius:var(--r);background:var(--concrete);display:grid;align-content:center}
+.src h3{display:flex;align-items:center;gap:10px}.src p{color:#33505a;margin-top:6px;font-size:15.5px}
+.dot{flex:none;width:12px;height:12px;border-radius:50%;background:var(--c)}
+.o{--c:#8d5a83}.f{--c:#2c8197}.s{--c:#e0a200}
+.merge svg{width:100%;height:100%;display:block;overflow:visible}
+.rec{background:var(--deep);color:#fff;border-radius:var(--r);padding:clamp(20px,2.6vw,34px)}
+.rec header{display:flex;justify-content:space-between;align-items:flex-start;gap:14px;flex-wrap:wrap;margin-bottom:16px}.rec header h3{font-size:clamp(22px,2vw,28px)}.rec header p{color:#bcd2d6;margin-top:4px}
+.stat{background:var(--yellow);color:var(--ink);font-weight:700;border-radius:4px;padding:6px 12px}
+.rec dl{margin:0;display:grid}.rec dl div{display:grid;grid-template-columns:minmax(0,9.5em) minmax(0,1fr) auto;gap:14px;padding:11px 0;border-top:1px solid #2b5562;align-items:baseline}
+.rec dt{color:#bcd2d6;font-size:15px}.rec dd{margin:0;font-weight:600}.from{display:inline-flex;align-items:center;gap:8px;font-size:14px;color:#dbe7e9}.from .dot{width:9px;height:9px}
+.f .dot,.from.f{--c:#49a9c2}
+@media(max-width:900px){.merge{grid-template-columns:minmax(0,1fr)}.merge svg{height:44px}.rec dl div{grid-template-columns:minmax(0,1fr) auto;gap:2px 12px}.rec dd{grid-row:2;grid-column:1}.rec .from{grid-row:1/3;grid-column:2;align-self:center}}
+
+/* plan */
+#plan{background:var(--petrol);color:#fff}
+#plan .lead{margin-top:18px;font-size:18px;color:#d8e6e8}
+.gantt{margin-top:44px;position:relative}
+.months{position:relative;height:30px;font-weight:600;color:#d8e6e8}.months span{position:absolute;transform:translateX(0);padding-left:8px;border-left:1px solid #4d7f8c;height:30px;font-size:15px}
+.gr{position:relative;height:66px;border-top:1px solid #2f6573}
+.gr b{position:absolute;top:13px;height:40px;background:#fff;color:var(--ink);border-radius:4px;display:flex;align-items:center;padding:0 14px;font-size:15px;font-weight:650;white-space:nowrap}.gr b.y{background:var(--yellow)}.gr b.h{background:repeating-linear-gradient(115deg,#ffffff 0 10px,#d3dfe1 10px 20px)}.gr b.h span{background:#fff;padding:4px 8px;border-radius:3px;margin-left:-8px}
+.gr em{position:absolute;top:22px;font-style:normal;font-size:15px;color:#e4eeef;white-space:nowrap}
+.need{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:clamp(24px,5vw,72px);margin-top:clamp(56px,7vw,96px)}
+.need ul{list-style:none;margin:0;padding:0;columns:2;column-gap:40px}.need li{break-inside:avoid;padding:0 0 22px}.need li b{display:block;font-size:17px}.need li span{color:#d3e2e5}
+@media(max-width:760px){.need{grid-template-columns:minmax(0,1fr)}.need ul{columns:1}.gr{height:auto;padding:12px 0 14px}.gr b{position:static;display:inline-flex;width:auto!important;white-space:normal;height:auto;min-height:36px}.gr em{position:static;display:block;margin-top:6px;white-space:normal}.months{display:none}}
+footer{background:var(--sign);color:#cfd6d8;padding:40px var(--gut)}footer .in{display:flex;flex-wrap:wrap;gap:18px 40px;align-items:center;justify-content:space-between}footer p{font-size:15px;max-width:74ch}footer .mark{color:var(--yellow)}
+
+/* control room */
+#room{min-height:100vh;background:var(--concrete);padding-bottom:40px}
+.bar{position:sticky;top:0;z-index:15;background:rgba(255,255,255,.97);border-bottom:1px solid var(--line)}
+.bar1{display:flex;align-items:center;gap:20px;padding:10px 24px;flex-wrap:wrap}
+.signs{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:3px}
+.signs a{flex:none;display:flex;align-items:center;min-height:44px;padding:0 15px;background:var(--yellow);color:var(--sign);border:3px solid var(--yellow);border-radius:4px;font-weight:700;font-size:15px;text-decoration:none;font-stretch:108%}
+.signs a:hover{border-color:var(--sign)}.signs a[aria-current]{background:var(--sign);color:var(--yellow);border-color:var(--sign);box-shadow:inset 0 0 0 2px var(--yellow)}
+.time{display:flex;align-items:center;gap:12px;margin-left:auto}.time output{font-weight:700;font-size:22px;min-width:3.2em}
+.time button{width:44px;height:44px;border-radius:50%;border:2px solid var(--ink);background:#fff;display:grid;place-items:center;padding:0}.time button:hover{background:var(--concrete)}.time svg{width:16px;height:16px;fill:var(--ink)}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:44px;background:transparent;margin:0;cursor:pointer}
+input[type=range]::-webkit-slider-runnable-track{height:6px;border-radius:3px;background:linear-gradient(90deg,var(--petrol) var(--p,0%),#bfc7c7 var(--p,0%))}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:24px;height:24px;margin-top:-9px;border-radius:50%;background:var(--yellow);border:3px solid var(--ink)}
+input[type=range]::-moz-range-track{height:6px;border-radius:3px;background:#bfc7c7}input[type=range]::-moz-range-progress{height:6px;border-radius:3px;background:var(--petrol)}input[type=range]::-moz-range-thumb{width:19px;height:19px;border-radius:50%;background:var(--yellow);border:3px solid var(--ink)}
+.time input{width:130px}
+@media(min-width:1081px) and (max-width:1500px){.bar1{gap:14px;flex-wrap:nowrap}.signs a{padding:0 10px}.time input{width:88px}.time{gap:9px}}
+.view{padding:22px 24px 0;max-width:1680px;margin-inline:auto}
+.vh{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:12px 28px;margin-bottom:18px}.vh h2{font-size:clamp(25px,2.4vw,34px)}.vh p{color:var(--soft)}
+.sample{font-size:14px;color:var(--soft)}
+.panel{background:#fff;border-radius:var(--r);padding:20px 22px}
+.split{display:grid;grid-template-columns:minmax(0,1fr) 400px;gap:16px}
+.gstage,.rstage{position:relative;background:var(--yellow);border-radius:var(--r);overflow:hidden;min-height:640px;height:calc(100vh - 190px)}
+.gstage .regs{position:absolute;left:16px;top:16px;right:16px;z-index:3;margin:0;pointer-events:none}.gstage .chip{background:#fff;border-color:#fff;pointer-events:auto}.gstage .chip:hover{background:var(--concrete)}.gstage .chip[aria-pressed=true]{background:var(--ink);border-color:var(--ink)}
+.gstage .foot{position:absolute;left:16px;bottom:16px;z-index:3;background:#fff;border-radius:4px;padding:10px 14px;font-size:14px}.gstage .key{font-size:14px;gap:6px 16px}
+.side{display:grid;gap:16px;align-content:start}
+.kp{display:grid;grid-template-columns:repeat(3,1fr);gap:0}.kp div{padding:2px 14px;border-left:1px solid var(--line)}.kp div:first-child{padding-left:0;border:0}
+.kp output{display:block;font-weight:700;font-size:30px;line-height:1.1;letter-spacing:-.03em}.kp output small{font-size:16px;font-weight:400;letter-spacing:0;color:var(--soft)}.kp span{font-size:14px;color:var(--soft);line-height:1.3;display:block;margin-top:4px}
+.alert{background:var(--lateBg)}.alert.done{background:#fff}.alert h3{display:flex;gap:10px;align-items:center}.alert p{margin:8px 0 14px;font-size:15.5px}
+.ic{flex:none;width:22px;height:22px}
+.acts .lnk,.lnk{background:none;border:0;padding:10px 4px;font-weight:650;text-decoration:underline;text-underline-offset:4px;min-height:44px}
+.fl{list-style:none;margin:10px 0 0;padding:0}.fl button{display:grid;grid-template-columns:78px 1fr auto;gap:2px 12px;width:100%;text-align:left;background:none;border:0;border-top:1px solid var(--line);padding:11px 0 12px;align-items:baseline;font-size:15px}.fl button:hover{background:#f6f5f1}.fl .num{font-size:14px}.fl u{grid-column:1/-1;height:5px;border-radius:3px;background:#e1dfd8;position:relative;text-decoration:none;margin-top:5px}.fl u i{position:absolute;inset:0 auto 0 0;border-radius:3px;background:var(--petrol)}
+.bad{color:var(--late);font-weight:700}.mut{color:var(--soft)}
+@media(max-width:1080px){.split{grid-template-columns:minmax(0,1fr)}.gstage,.rstage{height:62vh;min-height:420px}}
+@media(max-width:640px){.bar1{padding:8px 16px;gap:8px 14px}.view{padding:18px 16px 0}.time{margin-left:auto;gap:8px}.time output{font-size:18px}.time input{width:96px}.signs{order:3;width:100%;position:relative}.time .mut{display:none}.time input{width:84px}.gstage .foot{display:none}}
+
+/* turnarounds */
+.rstage{height:min(560px,calc(100vh - 230px));min-height:420px;background:linear-gradient(#1d5f73,#5f9fa9 45%,#f0cf9b)}
+.rinfo{position:absolute;left:16px;top:16px;background:#fff;border-radius:4px;padding:14px 18px;z-index:3;max-width:min(300px,calc(100% - 32px))}.rinfo p{font-size:15px;color:#33505a;margin-top:4px}
+.rclk{position:absolute;right:16px;top:16px;z-index:3;border-radius:4px}
+.tg{margin-top:16px;overflow-x:auto}.tg .inn{min-width:760px;position:relative}
+.tr{display:grid;grid-template-columns:190px 1fr;align-items:center;width:100%;background:none;border:0;border-top:1px solid var(--line);padding:0;text-align:left;min-height:56px}.tr:hover{background:#f6f5f1}.tr[aria-pressed=true]{background:#fff5d6}
+.tr>span{padding:6px 10px;line-height:1.3;font-size:15px}.tr>span small{display:block;color:var(--soft);font-size:14px}
+.ln{position:relative;height:56px;display:block}.ln em{position:absolute;top:12px;height:32px;border-radius:3px;background:#c9d4d5;overflow:hidden;font-style:normal}.ln em i{position:absolute;inset:0 auto 0 0;background:var(--petrol)}.ln q{position:absolute;top:17px;font-size:14px;quotes:none;white-space:nowrap;padding-left:8px}
+.ln .pl{position:absolute;top:6px;height:44px;border:2px dashed #7b8c91;border-radius:4px}
+.ax{display:grid;grid-template-columns:190px 1fr;height:28px;font-size:14px;color:var(--soft)}.ax div{position:relative}.ax span{position:absolute;transform:translateX(-50%)}
+.nowl{position:absolute;top:24px;bottom:0;left:190px;right:0;pointer-events:none}.nowl i{position:absolute;top:0;bottom:0;width:2px;background:var(--late)}
+
+/* shipments */
+.tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.tools .chip{border-color:var(--line);background:#fff}.tools .chip:hover{border-color:var(--ink)}.tools .chip[aria-pressed=true]{background:var(--ink);border-color:var(--ink)}
+.tools input,.askf input{min-height:46px;border:2px solid var(--line);border-radius:var(--r);padding:0 14px;font-size:16px;background:#fff}.tools input:focus,.askf input:focus{border-color:var(--ink)}
+table{border-collapse:collapse;width:100%;font-size:15px}th{text-align:left;font-weight:600;color:var(--soft);font-size:14px;padding:8px 12px 10px 0}td{border-top:1px solid var(--line);padding:12px 12px 12px 0;vertical-align:top}
+tbody tr{cursor:pointer}tbody tr:hover{background:#f6f5f1}tbody tr.sel{background:#fff5d6}td button{background:none;border:0;padding:0;font-weight:700;text-align:left}td:first-child,th:first-child{padding-left:12px}td small{display:block;color:var(--soft);font-size:14px}
+.jr{list-style:none;margin:16px 0 0;padding:0}.jr li{position:relative;padding:0 0 20px 34px}.jr li::before{content:"";position:absolute;left:5px;top:5px;width:10px;height:10px;border-radius:50%;border:3px solid #9fb0b4;background:#fff;z-index:1}.jr li::after{content:"";position:absolute;left:12px;top:14px;bottom:-6px;width:2px;background:#c8d1d2}.jr li:last-child::after{display:none}.jr li.d::before{background:var(--petrol);border-color:var(--petrol)}.jr li.d::after{background:var(--petrol)}.jr li.c::before{background:var(--yellow);border-color:var(--ink)}
+.jr b{display:flex;justify-content:space-between;gap:10px;font-weight:650}.jr .from{color:var(--soft)}
+.tmp{margin-top:6px;padding-top:16px;border-top:1px solid var(--line)}.tmp svg{width:100%;height:92px;display:block;margin-top:6px;overflow:visible}
+@media(max-width:640px){thead{display:none}tbody tr{display:grid;grid-template-columns:1fr auto;padding:12px 0;border-top:1px solid var(--line)}td{border:0;padding:2px 12px}td:nth-child(3),td:nth-child(4){display:none}td:nth-child(5){grid-column:1}td:nth-child(6){grid-row:1;grid-column:2;text-align:right}}
+
+/* what-if */
+.wi{display:grid;grid-template-columns:380px minmax(0,1fr);gap:16px;align-items:start}.fld{padding:14px 0 6px}.fld label,.fld .l{display:flex;justify-content:space-between;font-weight:650;gap:10px}.fld select{width:100%;min-height:46px;border:2px solid var(--line);border-radius:var(--r);padding:0 10px;background:#fff;margin:8px 0 4px;font-size:16px}
+.chk{display:flex;gap:12px;align-items:center;min-height:52px;font-weight:600;cursor:pointer}.chk input{width:24px;height:24px;accent-color:var(--petrol);flex:none}
+.big{display:flex;flex-wrap:wrap;gap:10px 44px;align-items:end;margin-bottom:18px}.big output{display:block;font-weight:700;font-size:clamp(40px,4.6vw,64px);line-height:1;letter-spacing:-.04em}.big span{color:var(--soft)}
+.gap{display:grid;grid-template-columns:minmax(120px,210px) 1fr 104px;gap:12px;align-items:center;min-height:32px;font-size:15px}.gap>span:first-child{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.gap u{position:relative;height:18px;display:block;text-decoration:none}.gap u::before{content:"";position:absolute;left:40%;top:-7px;bottom:-7px;width:2px;background:var(--ink)}.gap u i{position:absolute;top:0;bottom:0;background:var(--petrol);border-radius:0 4px 4px 0}.gap u i.n{background:var(--late);border-radius:4px 0 0 4px}.gap u s{position:absolute;top:-3px;bottom:-3px;width:2px;background:#8d9ca0}.gap .num{font-size:14px;text-align:right}
+@media(max-width:980px){.wi{grid-template-columns:minmax(0,1fr)}}@media(max-width:640px){.gap{grid-template-columns:104px 1fr 78px;gap:8px;font-size:14px}}
+
+/* ask */
+.ask{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:16px;align-items:start}.log{display:grid;gap:14px;min-height:360px;max-height:calc(100vh - 330px);overflow-y:auto;align-content:start;padding-right:6px}
+.me{justify-self:end;background:var(--ink);color:#fff;border-radius:var(--r);padding:10px 16px;max-width:80%;overflow-wrap:anywhere}.it{background:var(--concrete);border-radius:var(--r);padding:16px 18px;max-width:92%}.it ul{margin:10px 0 0;padding:0;list-style:none}.it li{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 16px;border-top:1px solid var(--line);padding:9px 0}.it .lnk{padding:0;min-height:0}
+.askf{display:flex;gap:8px;margin-top:16px}.askf input{flex:1}.sug{display:grid;gap:8px;margin-top:12px}.sug .chip{text-align:left;border-color:var(--line);background:#fff;padding-block:10px;line-height:1.3}.sug .chip:hover{border-color:var(--ink)}
+@media(max-width:980px){.ask{grid-template-columns:minmax(0,1fr)}.ask aside{order:-1}.sug{display:flex;overflow-x:auto}.sug .chip{flex:none;max-width:250px}.log{min-height:240px}}
+
+/* results */
+.res{display:grid;grid-template-columns:minmax(0,8fr) minmax(0,5fr);gap:16px}.res svg{width:100%;height:320px;display:block;margin-top:14px;overflow:visible}.res .w{grid-column:1/-1}
+.hb{display:grid;grid-template-columns:110px 1fr 56px;gap:12px;align-items:center;min-height:50px;font-weight:600}.hb u{height:18px;background:#e1dfd8;border-radius:0 4px 4px 0;text-decoration:none;position:relative}.hb i{position:absolute;inset:0 auto 0 0;background:var(--petrol);border-radius:0 4px 4px 0}
+.tip{position:fixed;z-index:40;background:var(--sign);color:#fff;border-radius:4px;padding:8px 12px;font-size:14px;pointer-events:none;line-height:1.35}
+@media(max-width:980px){.res{grid-template-columns:minmax(0,1fr)}}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:50;background:var(--sign);color:#fff;border-radius:var(--r);padding:14px 20px;font-weight:600;max-width:calc(100vw - 32px);box-shadow:0 16px 40px -12px rgba(0,0,0,.5)}
+@media(max-width:640px){.rclk{top:auto;bottom:16px}}
+
+/* connections */
+.scn{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:16px}.scn button{min-height:56px;padding:10px 16px;border:2px solid var(--line);border-radius:var(--r);background:#fff;font-weight:650;text-align:left;line-height:1.25}.scn button:hover{border-color:var(--ink)}.scn button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}
+.wire{display:grid;grid-template-columns:minmax(0,1fr) 150px minmax(0,1.15fr) 150px minmax(0,1fr);background:var(--yellow);border-radius:var(--r);padding:26px;align-items:stretch}
+.say{grid-column:1/-1;max-width:78ch;font-size:19px;line-height:1.45;font-weight:550;margin-bottom:24px;min-height:2.9em}
+.sys{background:#fff;border-radius:var(--r);padding:20px 22px}.sys h3{display:flex;align-items:center;gap:10px;font-size:21px}.sys .st{display:block;font-size:14px;color:var(--soft);margin-top:4px}.sys.x{box-shadow:inset 0 0 0 3px var(--late)}.sys.x .st{color:var(--late);font-weight:700}
+.sys.room{background:var(--deep);color:#fff}.sys.room .st,.sys.room dt{color:#bcd2d6}.sys select{width:100%;min-height:44px;margin-top:8px;border:2px solid #4d7f8c;border-radius:4px;background:#fff;color:var(--ink);padding:0 10px;font-size:16px;font-weight:600}
+.sys dl{margin:14px 0 0}.sys dl div{padding:9px 0;border-top:1px solid var(--line)}.sys.room dl div{border-color:#2b5562}.sys dt{font-size:14px;color:var(--soft)}.sys dd{margin:0;font-weight:600;overflow-wrap:anywhere}.sys dd small{display:block;font:400 14px Archivo,Arial,sans-serif}.sys .hot{background:var(--yellow);color:var(--ink);padding:1px 8px;margin-left:-8px;border-radius:3px;width:fit-content}.sys .lt{background:var(--lateBg);color:var(--late);padding:2px 8px;border-radius:3px;margin-left:-8px}.sys .btn{margin-top:12px;width:100%;padding:0 10px}
+.ws{display:flex;flex-direction:column;justify-content:center;gap:44px;padding:0 8px}.wr{text-align:center;font-size:14px;font-weight:600;line-height:1.25}.wr i{display:block;position:relative;height:4px;margin:10px 0 0;background:var(--ink);opacity:.38}.wr i::after{content:"";position:absolute;top:-6px;border:8px solid transparent}.wr.r i{margin-right:8px}.wr.l i{margin-left:8px}.wr.r i::after{right:-12px;border-left-color:var(--ink)}.wr.l i::after{left:-12px;border-right-color:var(--ink)}
+.wr.on i{opacity:1;height:6px}.wr.on i::after{top:-5px}.wr.on i::before{content:"";box-sizing:border-box;position:absolute;top:-5px;width:16px;height:16px;border-radius:50%;background:#fff;border:4px solid var(--ink);animation:go 1.8s ease-in-out infinite}.wr.l.on i::before{animation-direction:reverse}@keyframes go{from{left:0}to{left:calc(100% - 16px)}}
+.wr.cut i{opacity:1;background:repeating-linear-gradient(90deg,var(--late) 0 8px,transparent 8px 16px)}.wr.cut.r i::after{border-left-color:var(--late)}.wr.cut.l i::after{border-right-color:var(--late)}
+.hit{grid-column:1/-1;background:#fff;border-radius:var(--r);padding:16px 22px 8px;margin-top:16px}.hit p{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr) minmax(0,1fr);gap:12px;max-width:none;border-top:1px solid var(--line);padding:9px 0}.hit b{display:block;padding-bottom:8px}
+.cx{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:16px}.msg{list-style:none;margin:10px 0 0;padding:0}.msg li{display:grid;grid-template-columns:52px minmax(0,1fr);gap:0 10px;border-top:1px solid var(--line);padding:10px 0;font-size:15px}.msg .num{font-size:14px;grid-row:1/3}.msg .from{color:var(--soft)}.msg b{font-weight:600}
+.mv{margin-top:6px}.mv tbody tr,.mv tbody tr:hover{cursor:default;background:none}.mv td:first-child,.mv th:first-child{padding-left:0;font-weight:600}.nd{list-style:none;margin:10px 0 0;padding:0}.nd li{border-top:1px solid var(--line);padding:11px 0}.nd b{display:block}.nd span{color:#33505a;font-size:15px}
+@media(max-width:1080px){.wire{grid-template-columns:minmax(0,1fr);padding:18px;gap:14px}.say{margin-bottom:4px;font-size:17px}.ws{flex-direction:row;gap:20px;padding:4px 0}.wr{flex:1}.cx{grid-template-columns:minmax(0,1fr)}.scn{grid-template-columns:1fr 1fr}}
+@media(max-width:640px){.mv tr{display:block;padding:8px 0}.mv td{display:inline;padding:0}.mv td:first-child{display:block}.mv td:nth-child(3){display:inline}.mv td:nth-child(3)::before{content:" to "}.hit p{grid-template-columns:1fr auto}.hit p span:first-child{grid-column:1/-1}}
+</style>
+</head>
+<body>
+<div id="site">
+<header class="top" id="top"><button class="mark" data-go="story">TUFFAIR</button>
+<nav aria-label="Page sections"><button data-go="story">Turnaround</button><button data-go="net">Network</button><button data-go="one">One record</button><button data-go="plan">Plan</button></nav>
+<a class="btn y s" href="#network">Open the control room</a></header>
+<main>
+<section id="story" aria-label="One 30-minute turnaround">
+ <div class="stage">
+  <div class="gl" id="rampHome"><canvas id="ramp" aria-label="3D scene: a regional freighter lands, is unloaded, reloaded and leaves in 30 minutes" role="img"></canvas></div>
+  <div class="lbl tag off" id="tag"></div>
+  <div class="hero" id="hero"><h1>Land, unload, load and gone in 30 minutes</h1>
+   <p>Carl, this is a working concept of the one screen that runs TUFFAIR: where every part is, when it arrives, and which turnaround needs you now.</p>
+   <div class="acts"><a class="btn y" href="#network">Open the control room</a><button class="btn w" id="play">Watch one turnaround</button></div></div>
+  <div class="cap off" id="cap"><h2></h2><p></p></div>
+  <div class="hud off" id="hud"><div class="clock"><output id="clk">00:00</output><span id="clkl">on the ground</span></div><div class="track" id="track"></div></div>
+ </div>
+</section>
+<section id="net" class="band"><div class="in">
+ <div class="txt"><h2>The big airlines cross the ocean. You finish the job.</h2>
+  <p>Partner airlines fly the long haul. TUFFAIR takes the regional leg into the smaller airports and drives the last mile. Here both halves show up as one journey, with one ETA.</p>
+  <div class="regs" id="homeRegs"></div>
+  <div class="key"><span><i class="t"></i>TUFFAIR regional flights</span><span><i></i>Partner long haul</span></div>
+  <p class="sample" style="color:inherit;font-size:14px;margin:18px 0 0">Sample airports and flights, chosen to show the idea.</p></div>
+ <div class="globe" id="globeHome"><div class="gl"><canvas id="globe" role="img" aria-label="3D globe with sample TUFFAIR flights in three regions"></canvas></div><div id="pins"></div></div>
+</div></section>
+<section id="one" class="band"><div class="in">
+ <h2>Keep Odoo. Keep FlightAware. Add the piece that joins them.</h2>
+ <div class="merge">
+  <div class="src">
+   <div class="o"><h3><i class="dot"></i>Odoo</h3><p>The order, the customer, the promised time and the invoice. It stays your system of record.</p></div>
+   <div class="f"><h3><i class="dot"></i>FlightAware</h3><p>Where the aircraft is, when it lands and how late it is running.</p></div>
+   <div class="s"><h3><i class="dot"></i>Ramp and van scans</h3><p>What neither of them sees: off the aircraft, on the van, box temperature, signature.</p></div>
+  </div>
+  <svg viewBox="0 0 100 300" preserveAspectRatio="none" aria-hidden="true"><g fill="none" stroke-width="4"><path vector-effect="non-scaling-stroke" stroke="#8d5a83" d="M0 50C55 50 45 146 100 146"/><path vector-effect="non-scaling-stroke" stroke="#2c8197" d="M0 150H100"/><path vector-effect="non-scaling-stroke" stroke="#e0a200" d="M0 250C55 250 45 154 100 154"/></g></svg>
+  <div class="rec"><header><div><h3>Vaccines, 12 cool boxes</h3><p>TA-4481, Vitoria to Valencia</p></div><span class="stat">On time, 25 min to spare</span></header>
+   <dl id="rec"></dl></div>
+ </div>
+ <div class="acts" style="margin-top:28px"><a class="btn" href="#connections">See the connection working</a></div>
+</div></section>
+<section id="plan" class="band"><div class="in">
+ <h2>Live for your launch, settled by May</h2>
+ <p class="lead">The features you need on day one come first. Everything else is added while the pilots run.</p>
+ <div class="gantt" id="gantt"></div>
+ <div class="need"><h2 style="font-size:clamp(24px,2.4vw,34px)">What gets us started</h2>
+ <ul><li><b>Your first lanes</b><span>The two or three routes you want live at launch.</span></li><li><b>Your Odoo setup</b><span>Version, hosting, and which apps you use today.</span></li><li><b>Your FlightAware plan</b><span>Whether it includes data access for other software.</span></li><li><b>Who scans on the ramp</b><span>Your crew or a handler, and what phones they carry.</span></li><li><b>Your late rule</b><span>How many minutes past the promise counts as late, and who gets the call.</span></li><li><b>Pilot customers</b><span>What each one needs to see to say yes after 30 to 90 days.</span></li></ul></div>
+ <div class="acts" style="margin-top:36px"><a class="btn y" href="#network">Open the control room</a></div>
+</div></section>
+</main>
+<footer><div class="in"><span class="mark">TUFFAIR</span><p>Concept prototype prepared by Shan for Carl, December 2026. Every flight, shipment and result shown is sample data, and nothing here is connected to Odoo or FlightAware yet. Coastlines from Natural Earth.</p></div></footer>
+</div>
+
+<div id="room" hidden>
+<div class="bar"><div class="bar1"><a class="mark" href="#home" title="Back to the overview">TUFFAIR</a>
+ <nav class="signs" id="signs" aria-label="Control room"></nav>
+ <div class="time"><button id="pp" aria-label="Pause the sample day"></button><output id="now"></output><span class="mut" style="font-size:14px;line-height:1.2">UTC,<br>sample day</span><input type="range" id="scrub" min="580" max="730" step="1" aria-label="Move through the sample day"></div></div></div>
+<main>
+<section class="view" data-v="network"><div class="vh"><h2 id="nh"></h2><p class="sample">Sample day, running 20 times faster than real life</p></div>
+ <div class="split"><div class="gstage" id="globeRoom"><div class="regs" id="roomRegs"></div><div class="foot"><div class="key"><span><i class="t"></i>TUFFAIR</span><span><i></i>Partner long haul</span></div></div></div>
+ <div class="side"><div class="panel kp" id="kp"></div><div class="panel alert" id="alert"></div><div class="panel"><h3>Flights</h3><ul class="fl" id="fl"></ul></div></div></div></section>
+<section class="view" data-v="turnarounds"><div class="vh"><h2>Turnarounds against 30 minutes</h2><p class="sample">Pick a turnaround to see it on the ramp. Drag the scene to look around.</p></div>
+ <div class="rstage" id="rampRoom"><div class="rinfo" id="rinfo"></div><div class="clock rclk"><output id="rclk"></output><span id="rclkl"></span></div></div>
+ <div class="panel tg"><div class="inn" id="tg"></div></div></section>
+<section class="view" data-v="shipments"><div class="vh"><h2>Shipments</h2><div class="tools" id="tools"></div></div>
+ <div class="split"><div class="panel" style="padding:12px 10px 10px"><table><thead><tr><th>Shipment</th><th>Now</th><th>Flight</th><th>Promised</th><th>ETA</th><th>Margin</th></tr></thead><tbody id="tb"></tbody></table><p id="none" hidden style="padding:28px 14px">No shipment matches. Clear the search or pick another cargo type.</p></div><aside class="panel" id="det"></aside></div></section>
+<section class="view" data-v="connections"><div class="vh"><h2>How Odoo and FlightAware connect</h2><p class="sample">Simulated with sample data. The day is paused here so you can work through it.</p></div>
+ <div class="scn" id="scn" role="group" aria-label="Situations"></div>
+ <div class="wire" id="wire"></div>
+ <div class="cx"><div class="panel"><h3>Messages for this shipment</h3><ol class="msg" id="msg"></ol></div>
+ <div class="panel"><h3>What moves, and which way</h3><table class="mv"><thead><tr><th>What</th><th>From</th><th>To</th></tr></thead><tbody>
+  <tr><td>Customer, cargo and promised time</td><td>Odoo</td><td>Control room</td></tr><tr><td>Aircraft position and landing time</td><td>FlightAware</td><td>Control room</td></tr><tr><td>Unloaded, on the van, signed for</td><td>Crew and driver phones</td><td>Control room</td></tr><tr><td>Delivered, with time and signature</td><td>Control room</td><td>Odoo</td></tr></tbody></table>
+  <p class="mut" style="margin-top:14px;font-size:15px">The invoice stays in Odoo. If you bill on delivery, marking the order delivered is what makes it ready to invoice.</p></div>
+ <div class="panel"><h3>What it needs from your side</h3><ul class="nd"><li><b>Odoo with API access</b><span>Hosted by Odoo, this depends on your pricing plan. We check yours first.</span></li><li><b>A FlightAware AeroAPI account</b><span>This is their data service for software, separate from the tracking website.</span></li><li><b>A phone for each crew lead and driver</b><span>For the scans and the signature.</span></li></ul></div></div></section>
+<section class="view" data-v="what-if"><div class="vh"><h2>What happens if…</h2><p class="sample">Change something and every ETA below is worked out again.</p></div>
+ <div class="wi"><div class="panel" id="wc"><h3>Change the plan</h3>
+  <div class="fld"><label for="wt">Turnaround length<output id="wto"></output></label><input type="range" id="wt" min="20" max="75" step="1"></div>
+  <div class="fld"><label for="wl">Delay one flight</label><select id="wl"></select><label for="wd" class="mut" style="font-weight:500">Extra delay<output id="wdo"></output></label><input type="range" id="wd" min="0" max="90" step="5"></div>
+  <label class="chk"><input type="checkbox" id="wv">Van waiting at every stand</label>
+  <button class="btn o s" id="wr" style="margin-top:12px">Reset</button></div>
+ <div class="panel"><div class="big" id="wb"></div><p class="mut" style="font-size:14px;margin-bottom:12px">Minutes to spare before each promise. The grey tick is today's plan.</p><div id="wg"></div></div></div></section>
+<section class="view" data-v="ask"><div class="vh"><h2>Ask about your operation</h2><p class="sample">Answers here come from the sample day. The real one reads your live data.</p></div>
+ <div class="ask"><div class="panel"><div class="log" id="log" aria-live="polite"></div><form class="askf" id="af"><input id="aq" autocomplete="off" placeholder="How many deliveries are late?" aria-label="Your question"><button class="btn">Ask</button></form></div>
+ <aside class="panel"><h3>Try one of these</h3><div class="sug" id="sug"></div></aside></div></section>
+<section class="view" data-v="results"><div class="vh"><h2 id="rh"></h2><p class="sample">Invented numbers for a 30-day pilot. Yours start with the first flight.</p></div>
+ <div class="res"><div class="panel"><h3>Minutes on the ground, every turnaround</h3><svg id="dots" role="img"></svg></div><div class="panel"><h3>Delivered on time, by cargo</h3><div id="bars" style="margin-top:14px"></div><p class="mut" style="margin-top:14px;font-size:15px" id="barn"></p></div>
+ <div class="panel w"><h3>Why turnarounds ran over</h3><div id="why" style="margin-top:8px"></div></div></div></section>
+</main></div>
+<div class="tip" id="tip" hidden></div><div class="toast" id="toast" role="status" hidden></div>
+
+<script src="https://cdn.jsdelivr.net/npm/three@0.159.0/build/three.min.js"></script>
+<script>
+{
+const LAND={"world":[[-596,-800,-3,-5,-3,-5,-21,1,-22,0,-12,3,0,1,-6,2,23,0,21,-1,8,4,5,4,10,-4],[-1592,-795,-19,-1,-13,3,-6,4,-1,0,-6,3,6,4,19,-2,10,-3,7,-3,3,-5],[-452,-780,13,-5,4,-6,1,-4,1,-5,-16,-3,-16,-3,-19,-2,-21,-2,-24,0,-13,4,2,4,21,3,9,3,6,4,5,4,6,3,6,5,5,0,15,2,15,-2],[-1212,-735,13,-2,12,2,-6,-3,-9,-3,-14,1,-10,3,2,4,12,-2],[-1256,-735,16,-4,-6,1,-13,1,-14,2,7,3,10,-3],[-990,-719,11,-2,11,1,6,-5,-8,1,-12,-1,-12,1,-14,-1,-10,2,-5,4,6,2,13,-2,14,0],[-685,-710,2,-4,-2,-4,-3,-4,-12,-1,-11,-2,-13,0,5,4,-12,-1,-11,-2,-8,3,0,4,11,4,7,1,11,0,3,5,1,4,0,8,5,5,9,1,6,-4,2,-3,4,-5,4,-4,2,-5],[-1800,-847,1,0,8,6,18,-4,2,1,2,1,4,1,3,1,1,0,2,0,1,0,14,-4,13,4,2,0,29,2,10,-2,5,-1,15,-4,28,-2,23,-3,38,-3,29,3,43,-2,24,-3,26,3,28,3,2,4,-39,1,-33,2,-8,4,-27,2,2,5,4,4,3,3,-2,5,-16,2,-8,4,-15,3,24,-1,23,2,15,-3,17,3,17,3,8,4,-4,4,-13,2,-14,3,-21,1,-18,1,-19,1,-7,4,-13,3,-8,4,-3,11,5,-1,9,-3,17,1,16,1,8,-4,16,1,13,2,13,3,11,3,15,1,0,4,-4,4,3,3,13,2,6,-3,15,2,12,2,14,0,13,1,14,3,11,2,12,2,8,-1,7,0,14,1,14,-2,13,0,14,2,13,-1,15,-1,14,0,14,0,15,0,14,0,10,3,12,2,13,-2,12,1,11,4,6,-3,4,-4,6,-3,10,3,12,-4,14,-1,11,-3,15,1,12,2,15,-1,14,-1,14,-2,5,4,-7,4,-5,3,-12,1,-6,4,-2,3,-4,8,8,-2,13,0,13,0,12,-1,10,-3,4,-4,14,0,13,1,13,2,13,1,10,-2,13,1,9,7,8,-4,11,-2,13,1,8,-4,13,0,12,-1,12,-3,8,4,4,4,10,-4,14,1,10,-2,7,-4,13,1,10,2,11,3,12,1,14,2,13,1,9,2,6,3,3,5,-2,4,-3,4,-3,3,-3,4,-3,4,0,4,1,4,4,3,4,5,2,3,-2,5,-1,4,4,4,6,3,6,4,7,3,8,3,4,4,6,3,6,3,10,0,6,3,7,2,8,1,7,3,6,3,8,1,6,-2,-4,-4,-10,-3,-4,-2,-8,2,-8,-1,-7,-2,-7,-3,-5,-3,-1,-4,0,-4,5,-3,-7,-2,-9,-1,-6,-3,-6,-3,-6,-5,-2,-4,4,-4,5,-3,8,-2,8,-3,4,-4,2,-4,3,-4,5,-3,3,-4,1,-9,3,-4,1,-4,3,-4,-1,-5,-6,-4,-6,-3,-13,-2,-4,-3,-7,-4,-15,-3,-13,-2,-12,-2,-14,-2,-8,-4,-16,-1,-18,1,-16,-1,-16,0,3,-4,15,-2,11,-3,6,-3,-11,-3,-17,1,-14,-3,-1,-4,0,-4,12,-3,2,-4,12,-4,22,-1,18,-3,14,-3,18,-3,25,-2,24,-2,17,-3,19,-4,10,-4,5,-4,12,3,16,3,18,3,21,3,17,3,25,0,25,-1,20,-3,6,4,14,3,26,1,19,2,19,2,21,1,22,2,15,3,-7,3,-4,4,0,3,-19,0,-21,-2,-19,0,-3,4,1,8,5,2,14,2,17,2,12,3,12,3,9,4,14,2,13,1,7,1,16,1,14,1,13,2,12,2,11,3,14,3,9,3,9,3,3,4,-11,2,4,4,7,4,10,1,11,3,10,3,8,4,5,5,7,2,12,0,5,-4,12,0,0,4,5,4,11,-1,3,-4,12,-1,13,2,12,1,11,0,5,-4,11,3,10,2,11,1,11,1,11,3,11,1,8,3,6,3,8,-2,10,1,8,-5,5,-3,12,2,4,4,10,2,13,0,4,-4,8,4,11,1,12,0,11,0,11,-1,11,-1,4,-3,7,-3,11,2,11,0,12,0,11,0,10,2,11,1,8,3,10,1,10,1,8,3,5,6,6,3,10,-2,4,-3,9,-2,10,0,7,-3,7,-3,11,3,3,4,9,2,11,3,9,1,12,2,8,2,8,3,8,2,9,-1,9,3,7,3,9,0,9,2,1,4,9,3,8,1,10,2,9,1,9,-1,10,-1,8,-2,1,-5,8,-3,6,-3,12,-1,7,-3,8,-3,10,0,8,2,9,4,9,-2,10,-1,9,-2,10,0,10,0,8,-11,0,-2,-1,-5,-10,-2,-8,-4,1,-4,12,0,-2,-4,-5,-3,-5,-5,8,-3,12,-1,11,2,6,4,3,4,6,3,6,3,2,3,6,5,6,1,11,1,10,1,10,1,5,4,3,4,7,4,10,2,8,2,6,4,6,1,7,2,10,-1,9,1,10,1,11,0,7,2,5,7,4,-3,4,-5,9,-1,9,-1,10,1,10,-1,9,0,7,1,8,-1,8,-2,9,2,11,0,9,1,10,-1,7,3,5,3,7,3,12,7,7,-1,7,-3,7,-3,13,-6,10,-1,9,0,11,2,10,1,9,3,6,3,12,0,7,2,8,-2,5,-3,7,-3,11,0,7,-2,12,-3,12,-1,11,1,8,3,6,3,9,1,9,-1,11,-1,9,1,9,0,9,-1,9,-1,9,2,11,2,10,0,11,0,10,1,9,1,2,5,1,4,6,-3,2,-4,3,-4,4,-4,9,-2,11,1,13,0,9,1,13,0,10,0,13,0,11,-1,7,-3,-2,-4,6,-3,11,-2,11,-3,13,-2,14,-1,10,-2,11,0,7,3,9,-2,7,-3,9,-3,12,-1,12,-1,5,-4,11,-2,8,-4,11,-1,11,0,11,-1,12,0,12,0,11,-2,11,-2,10,-2,7,-3,-1,-4,-5,-3,-5,-5,-3,-3,-5,-5,-13,-1,-6,-4,-13,-2,-5,-4,-6,-3,-8,-4,-4,-4,-2,-3,-1,-5,0,-4,6,-4,2,-3,4,-4,19,-1,4,-5,-18,-1,-15,-2,-19,-1,-9,-5,-2,-5,-4,-4,-5,-3,13,-4,5,-4,9,-4,12,-3,14,-3,15,-3,23,-3,5,-5,29,-2,2,-1,7,-3,28,2,23,-3,-3583,-2],[-678,-538,13,-7,14,-2,-4,-5,-10,0,-5,3,-3,-4,-8,-3,-11,1,-8,3,-10,1,-13,6,-10,5,-14,12,9,-2,14,-7,13,-4,5,5,3,7,10,4,7,-1,3,-5,5,-7],[-585,-511,8,-4,-3,-4,-14,-3,-4,4,-9,-5,-5,5,12,5,8,-2,7,4],[703,-497,-16,-1,0,6,2,4,0,2,7,-3,9,-2,1,-2,-3,-4],[1454,-408,10,-3,5,1,8,2,6,-1,1,-12,-4,-3,-1,-8,-3,3,-7,-7,-2,0,-7,1,-6,8,-1,7,-6,8,0,5,7,-1],[1730,-409,2,-4,8,4,2,-4,0,-5,-3,-4,-7,-8,-5,-4,4,-5,-8,0,-8,-3,-3,-7,-6,-10,-8,-5,-5,-2,-9,0,-6,3,-11,1,-2,3,5,8,13,10,6,2,8,3,8,6,6,5,5,7,4,3,1,5,7,5,2,-4],[1746,-362,7,-10,1,7,4,-3,2,-8,8,-3,6,-1,6,4,5,-1,-2,-9,-3,-6,-8,1,-3,-3,1,-5,-1,-2,-4,-5,-5,-7,-8,-4,-1,3,-4,1,5,8,-3,6,-11,4,1,4,7,3,1,8,0,6,-4,7,0,2,-5,4,-7,9,-5,7,4,0,6,-5,7,-3,3,-9],[1671,-222,-4,-2,-5,3,-7,4,-7,6,-6,7,-2,3,5,0,5,-4,5,-3,3,-3,8,-6,5,-5],[1784,-173,3,-3,-1,-6,-7,-1,-5,1,-1,5,4,3,4,-1,3,2],[-1800,-166,3594,-2,-7,-2,-1,4,5,2,3,0,-3594,3,2,1,-1,-5,-1,-1],[1678,-165,-3,-1,-3,4,0,3,6,-6],[1671,-149,2,-8,-3,1,-2,-1,-1,3,-1,8,5,-3],[501,-136,1,-12,3,-4,-1,-5,-2,-3,-3,6,-2,-3,2,-8,-1,-4,-3,-2,-1,-9,-4,-11,-5,-14,-6,-19,-4,-14,-4,-11,-8,-3,-9,-4,-6,3,-8,3,-2,5,-1,9,-4,8,0,7,1,8,5,1,0,4,5,7,1,7,-3,4,-2,7,0,9,3,5,1,7,5,0,6,2,4,2,4,0,6,6,8,6,3,5,-1,4,4,-1,5,7,1,6,3,5,3,-5,3,-4,3,-7],[1436,-138,3,-7,7,3,3,-4,5,-4,-1,-4,2,-9,1,-5,3,-1,3,-9,-1,-5,3,-7,11,-5,7,-5,6,-4,-1,-2,6,-7,4,-10,4,2,4,-5,2,2,2,-11,7,-6,5,-4,8,-8,2,-8,1,-5,-1,-7,5,-8,-1,-9,-2,-5,-2,-9,0,-5,-2,-7,-5,-10,-7,-4,-4,-8,-3,-5,-3,-9,-4,-5,-2,-7,-2,-7,1,-3,-6,-4,-11,0,-9,-4,-5,-4,-6,-4,-8,4,-6,2,1,5,-5,-2,-9,-7,-9,3,-5,1,-6,1,-10,3,-6,6,-2,8,-2,5,-5,4,-10,1,3,5,-2,7,-5,-7,-9,-2,6,6,1,6,4,5,-1,7,-8,-9,-6,-3,-4,-8,-8,4,0,6,-6,7,-5,4,2,2,-13,6,-7,0,-10,5,-18,-1,-13,-3,-11,-4,-10,1,-10,-5,-9,-3,-2,-5,-3,-4,-9,0,-6,-1,-9,2,-7,-1,-7,-1,-6,-5,-3,0,-5,-2,-5,-4,-7,1,-7,0,-10,6,-6,2,0,6,5,1,2,2,0,4,1,7,-1,6,-5,10,-2,6,0,5,-4,7,0,3,-4,4,-2,8,-5,8,-2,4,5,-4,-4,9,5,-3,3,-4,0,5,-5,8,-1,3,-2,3,1,6,2,2,1,5,-1,6,4,7,1,-7,4,7,9,3,4,4,8,4,5,1,2,-1,8,3,6,1,2,3,3,0,5,0,11,3,5,5,3,5,5,5,1,4,0,5,7,9,4,-9,5,2,-4,5,3,5,5,-2,1,7,5,5,3,4,5,2,0,3,4,-1,0,2,5,1,5,2,7,-5,6,-6,6,0,6,-1,-2,6,5,8,4,2,-1,3,4,6,6,3,5,-1,9,2,0,5,-8,3,6,2,6,-3,6,-4,8,-2,3,1,6,-3,6,2,4,0,2,1,5,-5,-3,-5,-4,-4,-3,0,1,-4,-3,-5,-4,-5,1,-3,8,-6,8,-3,5,-3,7,-6,3,0,5,-3,2,-3,9,-3,7,3,2,6,2,4,1,6,3,8,-1,4,0,3,-1,6,2,8,1,2,-1,3,2,5,2,6,0,3,4,3,3,-5,1,-6,2,-1,1,-4,3,-5,1,-6,0,-4],[1621,-105,3,-3,-7,0,-4,6,6,-2,2,-1],[1207,-102,-4,-1,-13,7,9,2,5,-3,4,-3,-1,-2],[1609,-99,-4,0,-6,1,-3,2,1,4,7,-2,3,-2,2,-3],[1617,-96,-2,-2,-7,9,-2,6,3,0,4,-8,4,-5],[1244,-101,-8,-3,-1,2,1,3,4,6,10,4,1,2,8,3,7,0,4,1,3,-1,-3,-3,-11,-4,-8,-3,-7,-7],[1179,-81,4,-3,6,1,2,-4,-11,-2,-7,-1,-6,0,4,5,5,1,3,3],[1229,-81,-1,-6,-15,-2,-14,1,0,4,8,2,6,-3,7,0,9,4],[1599,-83,0,-2,-8,4,-5,3,-4,4,2,1,4,-3,8,-4,3,-3],[1575,-73,-2,-1,-4,2,-4,4,0,2,6,-4,4,-3],[1086,-68,19,-1,3,4,18,-4,4,-7,15,-2,12,-6,-11,-4,-11,5,-9,-1,-11,1,-9,2,-12,4,-7,1,-4,-2,-18,4,-2,5,-9,0,7,10,12,-1,8,-3,4,-1,1,-4],[1347,-62,-5,-7,-1,8,2,3,2,4,2,-3,0,-5],[1559,-68,-3,-1,-4,4,-5,6,-2,8,2,1,1,-3,3,-3,4,-6,5,-3,-1,-3],[1520,-55,-5,-1,-2,-2,-5,-3,-6,-2,-5,0,-8,3,-6,3,1,3,9,-2,5,1,2,5,1,0,1,-5,6,0,3,4,5,3,-1,6,6,1,2,-2,0,-6,-3,-6],[1272,-35,-3,-3,-7,2,-2,4,10,1,2,-4],[1305,-31,3,-8,-8,5,-8,0,-6,0,-7,0,2,6,13,0,11,-3],[1531,-45,-3,-3,-2,6,-2,4,-4,3,-6,5,-7,3,2,2,6,-3,3,-2,4,-2,4,-5,4,-3,1,-5],[1341,-12,3,-16,11,-6,8,11,11,6,9,0,9,-4,7,-3,11,-2,17,-7,19,-6,7,-5,5,-5,2,-6,16,-6,3,-5,-9,-1,2,-7,9,-6,6,-11,6,0,0,-4,7,-2,-3,-2,11,-4,-1,-3,-7,-1,-2,3,-9,1,-10,2,-8,6,-5,6,-6,8,-13,5,-8,-3,-6,-3,1,-8,-8,-3,-5,1,-11,1,-9,8,-10,2,-2,-3,-13,0,4,8,7,3,-3,11,-5,8,-19,9,-8,0,-15,10,-3,-5,-4,-1,-2,4,0,4,-8,5,11,3,7,0,-1,3,-15,0,-4,6,-9,2,-4,5,14,2,5,3,16,-4,1,-4],[1252,14,-8,-10,-7,-2,-10,2,-16,0,-9,-2,-2,-7,9,-9,6,4,18,4,0,-5,-5,2,-4,-6,-9,-4,10,-13,-2,-3,9,-12,0,-6,-6,-3,-4,3,5,8,-10,-4,-2,3,1,4,-7,6,1,10,-7,-3,1,-12,0,-14,-6,-2,-4,3,3,9,-2,10,-4,0,-3,7,4,7,1,7,5,16,2,4,9,7,8,-3,12,-1,12,0,10,7,1,-2],[1287,11,-1,-8,-5,1,-1,-7,4,-5,-3,-1,-4,6,-3,13,2,8,3,4,1,-6,6,-1,1,-4],[1058,-59,-11,0,-8,9,-13,8,-4,6,-8,8,-5,7,-8,14,-8,9,-3,8,-4,8,-9,7,-5,8,-8,6,-10,11,-1,5,6,-1,16,-2,9,-9,7,-7,6,-4,9,-11,11,0,8,-7,6,-8,7,-5,-4,-8,6,-4,4,0,1,-7,4,-5,7,-1,5,-7,-2,-12,-1,-16],[1179,18,11,-9,-12,-1,-3,-7,0,-9,-9,-7,-1,-10,-4,-15,-1,3,-11,-4,-4,6,-7,1,-5,3,-12,-4,-4,5,-7,0,-8,1,-1,13,-5,3,-5,8,-1,9,1,9,6,7,7,-3,8,2,2,8,4,2,12,2,7,8,5,6,4,4,9,5,7,7,5,8,4,0,5,-5,1,-4,6,-3,9,-3,-1,-4,-7,0,2,-5,-7,-4,-6,-9,7,-9,-1,-5],[1264,84,1,-6,0,-6,-3,-9,-4,10,-4,-5,3,-8,-3,-4,-12,6,-3,7,3,5,-6,4,-3,-4,-5,1,-7,-6,-2,3,4,8,6,3,6,4,3,-5,8,3,2,5,7,0,-1,8,8,-5,1,-5,1,-4],[812,62,-9,-2,-4,8,-2,14,4,16,7,-5,5,-7,5,-11,-2,-10,-4,-3],[-609,101,-9,-1,-2,1,3,3,0,4,6,1,2,0,0,-8],[1240,103,-4,-4,-3,-6,-3,-3,-6,7,2,3,2,3,1,6,6,0,-2,-6,8,9,-1,-9],[1185,93,-13,-9,5,7,7,6,6,7,5,10,2,-8,-7,-6,-5,-7],[1219,119,6,-3,6,0,0,-4,-5,-5,-6,-3,0,5,0,5,-1,5],[1255,122,3,-12,-8,3,0,-3,3,-6,-5,-3,0,7,-3,1,-2,6,6,-1,0,4,-6,8,9,-1,3,-3],[1215,131,-2,-9,-5,5,-5,8,9,-1,3,-3],[1213,185,6,-3,3,3,1,-3,-1,-4,3,-7,-2,-8,-6,-4,-2,-8,2,-8,6,-1,4,1,13,-5,-1,-6,3,-2,-1,-5,-8,5,-4,6,-2,-4,-7,6,-9,-2,-5,3,1,4,3,2,-3,3,-1,-4,-5,6,-2,4,0,10,4,-4,1,16,3,9,6,0],[-656,182,-2,-2,-8,0,-6,-1,0,5,1,1,8,0,5,-1,2,-2],[-769,179,-3,-2,-6,2,-5,3,1,3,4,0,2,0,7,-1,5,-2,2,-3,-7,0],[-726,199,9,-2,1,2,8,0,6,-3,2,0,2,-3,6,0,-1,-3,5,0,5,-4,-4,-4,-5,2,-4,0,-4,0,-1,-2,-4,0,-2,2,-3,-1,-4,-7,-3,2,0,2,-7,2,-4,-1,-7,1,-4,-2,-6,3,1,4,10,-2,7,-1,4,3,-5,4,0,4,-6,1,2,3,6,0],[1103,187,-8,-5,-8,3,-1,9,5,4,11,3,6,0,2,-4,-4,-4,-3,-6],[-1555,191,-2,-2,-2,2,0,2,-2,4,1,1,1,2,0,2,0,1,1,-1,4,-1,2,-1,1,-1,3,-4,-4,-3,-3,-1],[-1561,206,-3,0,-2,2,-1,1,1,1,3,-1,3,-1,-1,-2],[-1568,212,0,-1,-5,0,0,1,5,0],[-1577,213,-1,0,-3,0,-2,2,0,1,3,1,1,0,2,-4],[-1593,220,-2,-1,-3,2,1,0,1,1,2,0,1,-2],[-797,228,4,-4,10,1,3,-2,9,-6,6,-5,3,0,6,-2,-1,-3,8,0,7,-4,-1,-2,-7,-2,-6,0,-7,1,-15,-1,7,5,-4,3,-6,0,-4,3,-2,6,-6,0,-9,2,-3,2,-13,2,-4,2,4,2,-10,1,-7,-5,-4,0,-2,-3,-4,-1,-5,1,6,3,2,4,4,2,5,2,8,1,2,1,9,-1,8,0,9,-3],[-775,238,-3,-1,-2,6,-4,3,2,6,3,0,4,-9,0,-5],[1212,228,-5,-8,-5,8,-1,8,6,9,8,8,5,-3,-2,-6,-6,-16],[-778,266,-11,-2,-1,4,5,1,7,-1,0,-2],[-770,266,-2,-7,-2,1,1,5,-5,4,0,1,8,-4],[1346,341,2,-3,-6,-6,-4,3,-5,-2,-3,-6,-6,3,0,5,5,6,6,-2,4,5,7,-3],[346,357,-7,-5,1,-1,0,-1,-10,-4,-5,1,-2,4,4,0,1,0,1,3,8,0,9,3],[237,357,5,-3,8,0,8,0,-1,-2,6,1,-1,-3,-15,-1,0,2,-12,2,2,4],[155,382,-3,-8,1,-3,-2,-5,-8,4,-5,1,-14,5,2,5,11,-1,11,1,7,1],[92,412,6,-7,-1,-13,-5,0,-4,-3,-4,3,0,12,-2,6,5,-1,5,3],[1410,371,-4,-8,2,-5,-5,-7,-13,-4,-18,-1,-14,-11,-7,3,0,8,-18,-2,-11,-5,-12,0,10,-8,-7,-16,-6,-5,-5,4,2,9,-6,3,-4,7,10,3,5,6,10,6,7,6,20,3,11,-2,10,18,7,-5,15,10,5,4,7,12,-2,12,4,6,11,2,5,-14,0,-8,-9,-10,0,-11],[96,422,-4,-8,-4,2,-3,7,2,3,7,4,2,-8],[1439,442,7,-2,7,4,2,-11,-14,-3,-9,-10,-16,7,-5,-11,-11,0,-2,10,5,7,11,1,3,14,3,8,11,-11,8,-3],[-637,465,8,-1,9,0,-5,-4,-4,0,-12,4,-3,3,4,3,3,-5],[-618,491,-5,0,-13,3,-9,5,3,1,13,-3,11,-4,0,-2],[-1235,485,-5,-1,-17,4,-3,4,-8,3,-2,3,-11,2,-3,5,0,3,11,-2,6,-2,9,-1,4,-4,5,-4,10,-4,4,-6],[-561,507,-7,-9,7,3,6,-2,-3,-3,9,-3,4,3,10,-4,-3,-7,7,2,1,-5,4,-7,-5,-8,-4,-1,-7,2,2,8,-2,2,-12,-9,-6,0,7,5,-10,2,-10,0,-20,0,-1,3,6,4,-4,2,8,6,10,16,7,6,8,3,5,0,-2,-3,-5,-6],[-1327,540,10,1,-4,-11,9,-8,-4,0,-6,4,-4,5,-5,3,-1,5,0,3,5,-2],[1436,507,11,-17,-15,3,-6,-14,9,-11,0,-7,-8,6,-6,-7,-2,8,1,10,-1,11,2,7,1,14,-6,9,1,14,9,5,-4,4,5,2,2,-7,4,-10,-1,-9,4,-11],[-68,523,-18,-6,-14,1,8,11,-5,10,14,8,7,4,9,1,10,-6,-5,-7,2,-7,-8,-9],[127,556,-6,-8,-11,6,-1,4,15,3,3,-5],[-1530,571,-10,-4,-5,3,-2,5,9,3,6,2,6,-1,5,-3,-9,-5],[-30,586,-11,-10,10,1,11,0,-2,-8,-9,-9,10,-1,10,-13,7,-1,6,-12,3,-4,12,-2,-1,-6,-6,-3,4,-5,-9,-5,-13,0,-17,-3,-5,2,-6,-5,-9,1,-7,-3,-6,2,15,10,9,2,-16,2,-3,4,11,3,-6,5,2,7,15,-1,2,6,-7,6,-12,2,-3,3,4,4,-3,3,-6,-5,0,10,-6,5,4,10,8,8,8,0,12,0],[-1656,599,-6,-1,-6,1,-7,3,10,2,8,-1,1,-4],[-793,622,-4,-6,-4,1,-3,3,1,1,4,3,4,0,2,-2],[-819,627,-12,-5,-7,0,-2,3,8,4,13,0,0,-2],[-1717,638,6,-2,6,1,8,-3,10,-1,-1,-1,-7,-2,-8,2,-4,2,-9,-1,-2,1,1,4],[-852,657,2,-5,5,2,6,-3,11,-3,12,-3,0,-5,8,1,7,-4,-9,-3,-15,3,-6,4,-10,-5,-14,-5,-4,5,-13,-1,8,5,2,8,3,9,7,0],[-145,665,-2,-7,11,-7,-13,-7,-29,-7,-9,-2,-13,1,-28,4,10,4,-22,5,18,2,0,3,-21,2,6,7,16,1,15,-7,15,6,13,-3,16,5,17,0],[-759,671,-11,0,-2,5,4,5,9,2,8,-3,0,-4,-1,-2,-7,-3],[-1800,690,25,-8,26,-10,-1,-6,7,-3,-3,8,27,-2,20,-9,-10,-5,-16,-1,-1,-9,-4,-2,-9,0,-8,3,-13,3,-2,5,-10,1,-12,-1,-5,3,2,4,-12,-2,5,-5,-6,-4,3600,0,-13,-5,-13,1,9,-5,6,-8,5,-3,1,-4,-3,-3,-18,2,-28,-7,-9,-1,-16,-8,-14,-6,-4,-4,-14,7,-26,-8,-5,4,-9,-5,-14,2,-3,-7,-12,-10,1,-4,11,-2,-1,-14,-10,-1,-4,-8,4,-4,-17,-6,-4,-11,-15,-2,-3,-11,-14,-9,-4,7,-4,15,-6,22,5,14,9,6,0,4,16,3,17,12,18,10,18,8,8,15,-12,-1,-6,-9,-26,-11,-8,13,-26,-4,-25,-16,8,-7,-22,-2,-15,-1,0,7,-15,2,-13,-5,-30,1,-33,-3,-32,-19,-39,-24,16,-1,5,-6,10,-2,6,5,11,-1,14,-11,1,-9,-8,-10,-1,-12,-4,-16,-15,-14,-4,-7,-13,-12,-14,-11,-6,-6,-14,-6,-6,0,-6,5,-14,-7,-1,-4,-4,1,-4,-4,-3,-3,0,-7,-5,-2,-2,-2,-4,-3,-6,-2,-5,-2,0,-5,-1,-1,4,-1,6,-5,8,-12,3,-6,0,-12,-4,-5,-9,-2,-8,-4,-9,-1,-1,5,2,8,-5,10,8,2,-7,8,-5,2,-1,-1,-3,-1,-1,2,-2,0,-3,2,3,4,2,2,-1,1,3,6,-1,2,-6,1,-4,2,-14,-3,-8,-4,-10,-3,5,5,-2,4,8,6,-6,5,-8,-3,-12,-7,-6,-6,-10,-1,-5,-5,6,-6,8,-2,0,-5,8,-2,11,7,9,-4,7,0,1,-6,-14,-2,-5,-6,-9,-5,-5,-7,10,-5,4,-10,6,-9,7,-8,0,-8,-6,-2,2,-6,6,-3,-2,-8,-2,-8,-6,-1,-7,-10,-8,-14,-9,-12,-14,-9,-14,-8,-11,-1,-6,-5,-4,3,-6,-4,-14,-5,-10,-2,-4,-11,-5,0,-3,7,3,4,-14,3,-5,-1,-13,-9,-8,-9,-2,-7,7,-11,10,-13,9,-6,6,-8,4,-19,-1,-17,-8,-7,-12,-6,-8,-9,-12,-9,-4,6,3,7,-8,6,-8,1,-4,6,-5,10,-9,4,-9,0,2,8,-9,0,-1,-11,-5,-15,-3,-8,0,-8,7,0,4,-9,2,-9,5,-5,6,-2,5,-5,3,-1,6,-6,4,-6,0,-7,-1,-5,1,-3,1,-6,4,-3,3,-9,0,-3,-7,-1,-9,8,-12,8,-1,5,-6,6,-1,9,-4,5,1,7,-2,5,-4,3,-2,5,-5,6,-5,5,-2,-6,-2,5,2,7,3,9,-1,8,3,7,-4,6,1,11,-4,5,-3,12,-2,13,-4,8,-7,-5,-11,-7,-6,1,-6,2,3,13,-2,9,-8,12,2,3,-6,2,-7,8,-3,5,-1,5,-2,5,-4,6,-9,0,1,-4,-3,-6,-5,2,-1,-1,-3,1,-4,1,-1,-4,-7,0,-12,-2,0,-8,-5,-5,-14,-7,-12,-12,-7,-6,-10,-7,0,-4,-5,-3,-9,-3,-5,-1,-3,-8,2,-13,1,-8,-4,-9,0,-17,-6,-1,-4,-8,3,-3,-9,-3,-4,-6,-4,-3,-9,9,-5,14,-4,10,-3,5,-5,9,-3,13,-2,6,-9,14,-4,19,-3,13,0,12,-2,10,-14,-6,-7,1,-13,12,4,4,-3,3,-11,9,-8,2,-3,8,-7,7,-19,-2,-16,0,-14,-1,-19,3,-11,2,-11,1,-4,13,-5,1,-8,-1,-10,-5,-12,3,-10,8,-10,3,-6,9,-8,13,-5,-1,-7,3,-3,-4,-6,1,2,-5,-1,-2,3,-7,4,-9,5,-2,2,-4,7,-4,0,-4,-1,-4,1,-3,3,-3,2,-3,1,-2,-1,7,3,5,3,1,3,-3,0,-6,-2,-6,2,-4,2,1,0,-3,8,2,8,0,6,-1,7,7,7,6,7,7,3,3,1,-1,-1,-4,-1,-2,1,-8,4,-7,6,-3,7,-2,6,-1,5,-6,2,-3,4,-2,0,-2,-4,-6,-1,-3,-4,-3,-4,-7,-5,1,-2,-3,-1,-5,1,-6,-1,-2,-5,0,-6,-3,-1,-5,-2,-2,-6,0,-4,-3,0,-4,-5,-3,-6,1,-6,-3,-5,0,-7,-3,-2,-5,0,-3,-10,-4,-16,-5,-9,-7,-5,-1,-3,1,-5,-4,-7,-2,-8,-1,-3,0,-2,-3,-3,0,-1,-3,-5,0,-3,-1,-7,0,-3,6,1,6,-2,3,-2,7,-3,4,2,1,-1,4,1,2,0,4,-1,5,-4,3,0,4,-5,3,-6,9,-3,8,-7,7,-4,1,-7,10,-1,7,1,6,-6,11,-5,4,-5,2,-3,6,0,2,-3,5,-3,2,-3,8,-7,8,-5,7,-5,0,2,5,0,4,2,4,-1,1,-3,-4,-2,-8,-2,-5,-3,-2,-3,4,-5,4,-7,15,-1,-1,4,-11,6,-10,8,-16,4,-5,3,-6,9,-11,-2,-1,0,-7,12,-9,2,-2,3,-10,-2,-2,1,-10,4,-12,4,-2,5,-4,6,-12,3,-9,5,-5,14,-9,5,-6,6,-6,3,-3,5,-3,2,-3,0,-4,-6,-3,4,-2,4,-2,2,-4,4,-5,5,0,10,3,10,1,9,3,5,1,4,2,5,0,4,0,4,2,6,1,4,3,4,0,0,-3,-1,-5,0,-6,-2,-3,-2,-11,-5,-11,-6,-13,-9,-15,-9,-11,-11,-13,-10,-9,-15,-9,-10,-8,-11,-12,-2,-5,-2,-3,-7,-4,-3,-4,-3,-1,-2,-7,-3,-4,-2,-6,-4,-4,-5,-12,1,-6,6,-3,1,-3,-3,-6,1,-3,-1,-5,3,-6,5,-10,3,-2,2,-5,-1,-10,2,-8,0,-16,2,-5,-3,-7,-4,-7,-6,-6,-10,-4,-11,-5,-11,-11,-4,-1,-7,-8,-4,-2,-1,-7,5,-8,2,-5,0,-3,2,0,-1,-10,-1,-4,2,-2,-1,-4,-5,-4,-8,-3,-12,-6,-4,-3,1,-4,2,-1,-1,-5,-2,-8,-1,-8,-3,-5,-7,-5,-2,-1,-4,-5,-3,-5,-5,-7,-12,-11,-7,-6,-7,-4,-11,-4,-5,-1,-1,-2,-6,1,-5,-2,-11,2,-6,-1,-4,0,-11,-4,-8,-1,-6,-4,-5,0,-4,3,-3,1,-5,4,0,-1,-2,2,1,6,-4,7,3,2,0,7,-6,10,-5,8,-8,13,-7,8,-4,7,-2,10,-3,7,-3,15,0,12,-1,6,-4,4,-5,8,-6,12,-2,7,-8,9,-1,8,-1,6,2,9,3,9,1,5,3,9,2,4,6,6,3,5,1,7,0,6,-3,3,-3,6,-2,6,0,2,3,4,-3,10,-2,7,-5,6,1,2,-1,3,-3,8,-8,10,-10,10,-7,9,-6,10,0,3,2,3,3,8,2,7,-2,2,3,11,2,8,-4,6,-5,2,-2,5,-2,1,0,3,-10,-4,-4,1,-4,-3,-8,1,-5,6,-4,7,-7,7,-7,0,-9,0,-8,-2,-8,-2,-16,-6,-6,-3,-9,-3,-9,3,-4,0,-7,2,-6,0,-12,-2,-7,-3,-10,-4,-2,1,-3,0,-10,4,-9,8,-9,5,-6,7,-3,1,-7,4,-5,5,-2,4,-1,7,-5,6,-4,4,-2,1,-3,2,-1,5,-1,2,-3,1,-6,5,-4,0,-2,3,0,2,-3,2,-1,2,-1,8,1,4,-4,8,-5,3,4,2,5,7,2,5,-1,6,3,5,2,9,-2,10,-1,5,1,5,-2,5,-6,4,1,4,0,5,4,3,3,5,0,3,3,7,6,7,3,1,3,6,0,5,4,7,6,3,7,10,5,4,9,1,8,7,5,3,8,8,-2,13,4,8,1,6,6,6,10,5,8,4,7,10,3,7,7,0,6,-5,10,1,10,-2,4,0,10,5,11,2,6,4,10,3,17,2,16,1,5,-2,10,4,10,0,4,-2,7,0,11,5,7,-2,0,-5,8,4,1,-2,-5,-5,0,-5,3,-2,-1,-9,-6,-5,1,-5,6,0,2,-5,4,-2,12,-3,4,1,8,-2,13,-4,5,-9,9,-2,14,-4,11,-5,5,2,5,5,-3,8,3,4,8,5,6,1,14,-2,3,-4,4,0,3,-2,10,-1,3,-3,13,0,10,-3,9,-3,5,-1,8,3,4,3,9,1,7,-2,3,-5,2,4,8,-3,8,0,5,2,3,3,-1,1,3,5,2,7,1,3,4,8,5,7,-1,8,2,4,-3,5,4,4,-6,-1,-9,2,-7,-6,-15,-1,-8,5,-11,1,-2,-4,-7,-2,-10,6,-11,0,-6,10,-7,5,5,8,-6,5,11,9,15,1,4,7,19,-1,12,6,12,3,17,0,17,-7,14,-4,12,2,9,-1,12,5,1,5,-2,6,-6,4,-6,1,-3,3,-13,9,-12,4,-8,5,7,2,8,8,-5,4,14,4,0,3,-9,-2,-8,-1,-6,-3,-10,-1,-8,-3,0,-6,5,-3,10,1,-2,-4,-11,-2,-13,-5,-6,2,2,4,-10,3,1,2,10,4,-3,2,-16,2,0,4,-10,-1,-3,-6,-8,-7,0,-3,-5,-2,-3,1,-2,-12,-6,-4,-3,-7,3,-6,1,-4,9,-3,-2,-2,-12,-1,-4,-3,-8,-5,-4,4,1,2,-7,1,-5,0,-12,-2,7,-6,-5,-1,-6,0,-5,5,-2,-2,3,-6,5,-5,-4,-2,5,-5,5,-3,0,-5,-9,2,3,-5,-6,-1,4,-9,-7,0,-8,4,-4,8,-2,7,-4,5,-5,5,0,3,-2,1,0,2,-6,4,-1,4,1,7,1,3,-1,2,-2,1,-3,3,-5,2,-9,3,-6,4,-9,3,-8,7,2,1,-5,4,0,4,-6,1,-3,-4,-3,3,0,4,2,1,-8,1,-8,-3,1,-5,-1,-3,3,-5,9,-5,5,-8,11,-8,8,0,3,-3,-3,-2,9,-3,7,-3,9,-5,1,-2,-2,-4,-6,5,-8,1,-4,-6,7,-4,-1,-5,-5,-1,-5,-8,-4,-1,0,3,2,6,2,2,-4,5,-3,5,-4,2,-3,4,-6,2,-5,4,-7,1,-8,4,-9,7,-7,5,-3,10,-5,1,-8,4,-5,-2,-6,-4,-4,-1,-9,-6,-19,3,-15,-3,-1,-6,0,-6,-9,-7,-13,-2,-1,-3,-6,-6,-4,-8,4,-6,-6,-4,-2,-7,-7,-2,-7,-7,-13,0,-10,0,-6,-4,-4,-4,-5,1,-3,4,-3,5,-10,2,-4,-3,-5,2,-5,-1,2,8,-1,6,-5,1,-2,3,1,7,4,4,0,4,2,6,0,4,-2,3,0,4,0,7,-4,4,14,7,12,-1,14,0,11,-2,8,1,16,-1,5,6,2,20,-10,11,-8,5,-15,4,-1,7,13,2,17,-3,-3,12,9,-5,23,8,3,8,9,2,8,2,5,3,9,15,14,4,8,0,2,2,8,0,2,-2,7,5,-2,4,-1,6,-4,5,0,10,2,3,2,3,9,1,4,2,8,3,-1,-5,-2,-3,1,-3,5,-1,-2,-4,-3,1,-8,-7,3,-5,0,-4,10,-2,0,-4,11,2,5,3,11,-4,5,-3,7,3,16,4,12,4,10,-2,1,-3,10,0,2,5,14,3,-2,8,0,8,5,6,9,4,8,-8,8,0,2,8,1,6,-3,-1,-7,3,-1,6,13,3,13,1,10,-2,11,1,11,5,-10,5,-18,-1,-18,-3,-16,-3,-6,6,-10,3,2,10,-4,9,4,6,9,6,23,11,7,2,-1,4,-14,5,-17,-3,-10,-7,2,-6,-16,-8,-20,-9,-7,-14,7,-7,10,-5,-9,-11,-11,-3,-4,-17,-5,-9,-12,1,-6,-8,-12,0,-3,9,-8,11,-8,15,-6,6,-20,-12,-13,-2,-14,5,-4,11,-3,23,9,6,27,9,19,10,19,14,24,19,16,8,28,12,22,5,16,-1,15,8,19,0,18,2,31,-7,-13,-3,11,-6,10,3,17,-6,27,-2,38,-12,8,-4,0,-7,-11,-5,-16,-3,-45,8,-7,-2,16,-7,1,-15,13,-3,8,-2,1,4,-6,5,7,3,24,-6,8,3,-6,7,23,10,9,-1,10,-3,5,7,-8,6,5,6,-7,6,28,-4,5,-5,-12,-1,0,-6,7,-3,16,2,2,6,21,5,35,9,8,-1,-10,-6,12,-1,7,3,19,1,15,4,11,-6,12,6,-11,6,6,4,29,-4,14,-3,36,-11,7,5,-10,5,-1,3,-12,1,4,4,-6,8,0,3,18,9,7,9,7,2,27,-2,2,-6,-10,-8,7,-3,3,-7,-2,-14,11,-6,-5,-7,-19,-14,11,-1,4,3,11,3,3,5,9,5,-6,5,4,7,-11,1,-2,5,8,10,-13,8,18,7,-2,7,5,1,5,-6,-4,-10,11,-1,-5,7,17,4,21,0,18,-6,-9,9,-1,10,18,3,24,-1,21,1,-8,6,12,6,11,0,20,5,26,2,3,2,27,1,8,-2,22,5,19,0,2,5,10,4,24,4,17,-3,-14,-3,23,-1,2,-5,10,2,29,0,22,-5,8,-4,-2,-5,-11,-3,-26,-5,-8,-3,12,-2,15,-2,9,2,5,-7,5,3,16,2,32,-2,2,-5,42,-1,1,7,21,-1,16,0,16,-6,5,-6,-6,-4,12,-8,16,-4,10,10,16,-4,17,3,19,-4,7,3,17,-1,-8,9,14,4,90,-6,9,-6,26,-8,40,2,20,-1,8,-4,-1,-8,12,-3,14,2,18,1,18,-2,19,1,18,-9,12,3,-8,7,5,4,31,-3,21,1,29,-5,-3586,-4],[491,413,5,-7,5,-1,3,-2,-8,-1,-2,-8,-2,-4,-3,-2,0,-5,3,-7,9,-2,7,-5,15,-2,15,3,1,2,-2,7,2,11,-8,3,3,7,-7,0,2,9,10,-3,8,4,-7,6,-3,5,-8,-2,-1,-8,-3,7,-1,2,3,4,-2,4,-12,3,-4,9,-6,3,0,3,10,-1,0,7,9,2,8,-1,2,9,-2,7,-10,-1,-8,2,-12,-4,-9,-2,-5,-6,-9,-2,-10,-10,9,-9,-1,-7,11,-12,5,-5],[-956,691,-7,-3,-13,3,-8,-1,-14,4,9,3,7,4,10,-2,6,-2,3,-2,7,-4],[-1800,715,3600,-7,-11,0,-2,3,-3587,4],[-1800,715,1,1,9,0,14,-3,-1,-2,-10,-2,-13,-1,0,7],[-905,695,0,-10,13,8,12,-7,-3,-7,10,-7,10,7,7,9,1,11,14,-1,15,-1,13,-5,1,-5,-8,-6,7,-5,-1,-5,-19,-7,-14,-1,-11,3,-3,-5,-9,-9,-3,-4,-12,-7,-14,-1,-8,-4,-1,-6,-11,-2,-13,-8,-10,-11,-4,-8,-1,-12,15,-1,4,-10,5,-7,14,2,19,-4,10,-4,7,-5,12,-3,11,-4,16,-1,11,-1,-1,-8,3,-10,7,-11,15,-10,8,3,5,11,-5,15,-7,6,16,4,11,7,6,7,-1,7,-7,9,-12,7,12,11,-5,9,-3,15,7,3,17,-3,10,-1,9,2,9,-3,12,-6,3,-4,18,0,0,-9,3,-12,9,-2,7,-6,15,6,10,11,6,4,8,-9,13,-12,11,-12,-4,-7,13,-5,9,-6,16,-3,7,-3,4,-8,7,-2,4,-3,1,-12,-7,-3,-7,-4,-17,-3,-12,-9,-17,-1,-22,2,-15,0,-10,-1,-8,-7,-13,-4,-15,-14,-11,-9,8,2,16,13,21,8,15,1,9,-5,-9,-6,3,-11,3,-8,13,-5,17,2,10,11,0,-7,7,-4,-12,-6,-23,-6,-9,-4,-12,-8,-7,1,-1,9,18,8,-16,0,-11,-2,1,-3,-10,-5,-11,-3,-10,-3,-6,-7,-1,-1,0,-6,3,-5,4,0,-1,3,3,-2,-1,-3,-6,-1,-5,0,-8,-2,-4,0,-6,-1,-8,-3,15,2,3,-2,-14,-3,-7,0,0,2,-3,-3,3,-1,-2,-7,-7,-8,-1,3,-2,0,-3,3,2,-5,2,-2,0,-4,-3,-4,-5,-8,-1,1,3,6,-5,4,-2,8,-1,-4,2,-6,-7,1,7,-3,0,-9,3,-1,1,-3,2,-10,-7,-8,-10,-3,-7,-6,-5,0,-5,-4,-1,-3,-11,-7,-6,-5,-4,-6,-2,-7,2,-7,3,-8,5,-7,0,-5,4,-11,0,-7,0,-4,-3,-6,-3,-1,-5,1,-1,4,-4,3,-5,8,-5,8,-2,4,2,7,-2,5,-8,8,-4,2,-10,-5,-2,1,-5,5,-6,2,-11,-1,-9,1,-8,-1,-4,-1,2,-3,0,-4,2,-2,-2,-1,-4,1,-4,-2,-7,0,-7,6,-9,-1,-7,2,-6,-1,-9,-2,-9,-8,-10,-4,-5,-5,-3,-4,0,-7,1,-5,2,-3,-4,-9,-2,-7,-1,-14,-1,-5,2,-5,3,-5,2,-8,7,-7,2,-6,4,-5,11,-2,4,-5,9,3,7,1,8,2,6,2,6,4,3,6,0,8,2,3,7,3,11,2,8,0,6,0,3,-2,0,-5,-6,-5,-2,-7,2,-1,-2,-5,-2,-7,-3,2,-2,0,0,-1,2,-1,0,-2,-2,-5,1,-1,-1,-4,1,-1,-2,-5,-2,-2,-1,-1,-2,-3,3,-2,1,2,3,-2,1,0,2,2,3,0,1,-1,1,0,5,0,5,0,3,1,1,1,3,0,3,-1,2,0,2,1,5,-1,1,-1,3,-2,3,-2,4,-1,3,-3,-1,-1,-1,-2,1,-4,-2,-3,-1,-4,-1,-5,1,-2,0,-5,-1,-1,-1,-4,0,-3,-2,-2,1,-3,1,-2,3,-5,4,-4,5,-4,3,-4,0,-2,4,0,1,0,3,-2,5,1,4,2,6,2,3,3,6,0,-1,-1,6,-1,4,-2,4,-3,3,-2,6,-1,7,7,4,1,0,4,2,8,6,5,6,0,1,2,8,-1,8,5,4,3,4,4,4,0,3,-3,-2,-3,-1,-3,-5,-1,3,-4,0,-6,-5,-5,4,-8,4,0,3,8,-4,3,0,8,12,4,-1,4,4,4,3,-7,7,-1,7,-5,0,-3,9,-1,11,1,5,-4,8,-1,6,3,0,2,12,1,12,0,-8,-3,3,-5,8,0,8,-5,1,-8,5,0,4,-2,7,-4,6,-7,0,-5,4,0,6,-5,4,-3,12,-2,1,2,8,0,10,-2,4,-2,7,-2,11,-8,1,-4,4,0,2,-6,6,-17,5,-2,1,-7,-8,-8,3,-3,18,-1,0,-10,8,6,12,-3,17,-7,5,-5,-2,-6,12,3,19,-5,15,0,15,-8,13,-11,7,-3,9,0,4,-4,3,-12,2,-6,-4,-17,-5,-6,-14,-14,-7,-12,-7,-8,-3,-1,-3,-7,1,-19,-3,-15,-1,-7,-3,-4,-2,-13,-10,-13,-1,-10,-9,-5,-2,-6,-11,0,-15,-4,-8,-4,-11,-3,-11,-8,-9,-10,-1,-7,1,-6,-2,-10,-2,-5,-7,-5,-11,-18,-9,-8,-7,-4,-4,-10,-7,-6,-4,-6,-11,-6,-8,2,-5,-1,-9,5,-7,-1,-6,6,-1,-5,13,-9,-2,-7,7,-4,-1,-5,-9,-13,-15,-5,-20,-2,-11,1,2,-6,-2,-8,2,-5,-6,-3,-11,-2,-9,4,-4,-3,1,-10,7,-3,5,4,3,-6,-9,-3,-8,-6,-1,-10,-3,-5,-9,0,-8,-6,-3,-7,10,-7,10,-2,-4,-9,-12,-6,-6,-12,-9,-4,-4,-4,3,-11,6,-6,-4,1,-9,0,-4,-2,-9,-4,-2,-9,-4,-1,-12,4,-11,7,-12,5,-4,7,3,6,-5,6,-1,17,4,10,11,8,-15,3,9,8,3,17,12,-4,5,21,-7,3,-3,-13,-6,2,3,14,3,19,5,6,-3,10,-1,11,4,1,6,16,7,16,5,15,-3,15,3,8,-1,12,6,13,2,19,3,21,3,22,-1,16,-2,15,-10,5,-1,4,-19,10,-18,11,-8,7,-4,8,1,3,-8,13,-10,18,-9,20,-4,5,-4,7,-7,7,-8,4,4,4,-5,10,3,7,8,6,5,7,-2,5,-4,-5,-6,5,2,2,-1,9,3,2,2,6,4,7,-1,4,6,2,6,4,-1,3,4,1,-1,5,3,3,5,1,4,6,4,5,-4,3,2,6,-2,9,2,2,-2,9,-4,5,-3,3,-2,6,2,2,-2,1,-2,3,-5,3,-5,-1,-2,-3,-4,-3,-2,0,-1,-2,5,-6,-3,-1,-1,-1,-5,-1,-2,6,-1,-2,-3,1,-2,4,-4,1,-3,1,-4,0,0,-2,-2,1,-5,2,-2,3,1,1,0,3,-3,2,-4,2,-3,1,-1,3,-3,2,1,-3,-2,-2,-2,2,-4,1,-1,2,0,3,1,4,-2,1,2,2,-4,3,-4,4,-2,3,-5,4,-5,4,1,2,2,-2,1,1,-2,3,-3,1,-1,-3,-6,1,-3,1,-5,2,-5,0,-3,2,-5,2,-6,0,-5,2,-5,4,-12,11,-5,3,-8,3,-6,-1,-8,-3,-5,-1,-7,2,-7,2,-9,5,-8,1,-11,5,-9,4,-2,3,-6,1,-10,3,-4,4,-11,6,-5,6,-2,5,3,1,-1,3,2,3,0,3,-3,5,-1,4,-3,5,-9,10,-10,7,-5,7,-9,4,-1,2,1,6,-5,3,-6,5,-2,7,-6,0,-6,6,-4,5,-1,3,-5,7,-4,8,1,4,-8,4,-3,-1,-6,3,-1,-4,1,-5,1,-7,4,-4,7,-7,2,-3,1,0,2,-4,1,0,2,-6,3,-3,3,-3,6,-5,3,-10,3,-4,3,-5,0,-5,5,0,4,-5,4,-4,0,-2,-5,-4,-1,0,-3,6,-7,6,-7,5,-5,2,0,8,-1,5,-5,3,-7,5,-1,-2,-2,3,-7,2,-6,6,1,1,4,-1,4,4,0,5,-7,7,-6,3,-4,6,-4,6,-4,8,-4,9,-2,5,-6,6,-5,1,-1,3,-6,1,-3,2,-10,1,-2,2,-1,6,-10,10,-8,14,0,2,-5,3,-7,9,-2,8,-5,5,2,8,0,9,-3,8,4,9,2,18,-2,14,-3,8,-3,5,1,2,15,-4,5,-9,3,3,-2,8,-3,8,-2,0,-19,10,-7,4,-18,4,-6,9,2,6,-13,5,-2,8,-12,7,0,5,-6,4,-9,3,-2,9,-13,8,-6,9,-9,1,-16,0,-12,3,-21,10,-9,2,-18,4,-14,-1,-19,5,-12,4,-11,-2,2,-7,-6,-1,-11,-2,-9,-3,-11,-2,-2,5,5,10,11,3,-3,3,-13,-6,-7,-6,-14,-7,7,-5,-9,-8,-11,-4,-10,-3,-3,-4,-15,-5,-3,-5,-12,-4,-7,0,-9,-2,-10,-4,-9,-3,-17,-3,-1,2,11,4,9,3,11,6,12,1,5,4,14,6,2,2,8,4,1,7,6,6,-12,-3,-3,2,-6,-4,-6,5,-3,-3,-4,5,-10,-4,-6,0,-1,6,2,3,-6,4,-13,-2,-9,5,-6,2,-1,6,-7,4,4,6,8,5,3,5,8,1,7,-1,8,4,8,0,7,3,-2,4,-5,2,7,4,-6,0,-11,-2,-3,-3,-7,3,-15,-2,-14,3,-4,4,-13,6,14,4,22,5,8,0,-1,-5,21,0,-8,6,-12,4,-7,5,-10,4,-14,4,6,5,18,0,12,5,3,5,10,4,10,1,19,5,9,-1,15,6,15,-3,8,-4,4,2,17,-1,-1,-2,16,-2,10,1,21,-3,19,-1,8,-1,13,2,15,-3,11,-2,19,-2,16,-5,10,-1,9,4,12,3,15,-1,15,4,16,3,7,-4,7,2,3,5,7,-1,16,-9,14,7,1,-8,12,2,4,3,12,-1,16,-4,23,-4,14,-2,10,1,13,-5,-14,-5,18,-2,27,1,9,2,10,-6,11,5,-10,4,6,4,12,0,9,1,8,-2,10,-6,11,1,17,-5,16,2,15,0,-2,6,9,2,16,-4,0,-9,6,8,8,0,5,10,-11,6,-12,4,1,11,12,7,13,-1,10,-5,14,-11,-9,-5,19,-2],[-1142,731,-5,-4,23,3,13,-5,12,5,9,-4,8,-9,5,4,-7,10,9,1,10,-1,11,-4,6,-10,3,-7,17,-5,18,-5,-1,-4,-16,-1,6,-4,-3,-3,-18,1,-18,3,-11,-1,-19,-3,-30,-2,-13,-1,-6,5,-13,3,-9,-1,-12,8,6,1,16,1,14,0,13,2,-19,2,-22,-1,-14,0,-5,4,23,4,-16,0,-17,3,8,7,7,4,27,6,10,-2],[-1045,734,-9,-6,-15,7,3,1,13,0,8,-2],[-763,731,0,-3,-10,1,-11,0,-11,-2,-3,1,-11,5,1,4,4,1,23,-1,18,-6],[-866,732,8,-7,9,8,26,5,17,-11,-2,-6,20,3,10,4,22,-6,14,-4,1,-5,19,3,10,-7,24,-4,9,-4,9,-9,-18,-5,23,-6,16,-3,15,-9,15,0,-3,-7,-17,-12,-12,4,-16,10,-13,-1,-1,-6,10,-6,14,-5,4,-2,6,-10,-3,-7,-13,2,-25,8,14,-8,11,-6,1,-4,-27,4,-21,6,-12,5,3,3,-15,5,-14,5,0,-3,-29,-2,-9,4,7,7,19,0,20,2,-3,3,4,5,12,10,-2,4,-4,4,-15,5,-21,3,7,2,-11,7,-9,0,-8,4,-5,-3,-18,-2,-36,3,-22,3,-16,1,-8,4,10,4,-14,0,-3,10,8,9,10,4,26,3,-8,-6],[-1004,738,12,-2,18,2,3,-3,-10,-5,16,-4,-2,-9,-17,-4,-9,1,-7,3,-25,8,0,3,21,-1,-11,7,11,4],[1436,732,-15,0,-21,1,-1,1,9,4,13,1,14,-4,1,-3],[-932,728,-11,-8,-11,1,-6,8,0,5,5,5,10,2,21,0,19,-2,-15,-9,-12,-2],[-1205,714,-26,-5,-5,4,-23,6,3,3,8,8,9,7,-10,6,34,1,14,-2,25,0,10,-3,11,-4,-13,-3,-24,-7,-13,-7,0,-4],[1507,751,-11,-4,-16,1,-19,4,3,3,18,-2,25,-2],[-936,750,-6,-4,-14,1,-12,2,5,5,14,2,9,-3,4,-3],[1451,756,-8,-8,-37,0,-16,-2,-20,7,5,6,13,2,27,0,36,-5],[-985,767,8,-4,0,-6,-5,-7,-16,-1,-11,2,0,5,-16,0,-1,7,11,0,15,3,14,0,1,1],[-1082,762,4,-4,9,2,10,0,2,-5,-6,-5,-34,-1,-25,-5,-15,0,-2,3,21,5,-45,-2,-14,2,14,10,9,3,28,-4,18,-6,17,0,-14,9,9,4,10,-1,4,-5],[575,707,-6,-1,-32,2,-3,4,-18,3,-1,5,10,2,-1,6,20,8,-9,2,24,8,-3,5,23,5,33,7,33,1,17,4,20,1,7,-4,-7,-3,-36,-5,-30,-4,-31,-10,-15,-10,-16,-9,2,-9,19,-8],[-947,771,11,-3,20,0,9,-3,-3,-4,12,-3,6,-2,14,0,14,-1,16,2,20,1,17,-1,10,-4,3,-4,-7,-2,-14,-3,-13,2,-29,-2,-20,0,-17,1,-26,3,-4,6,-1,5,-10,4,-21,1,-11,4,4,4,20,-1],[-1162,776,-1,-7,-8,-4,-9,0,-19,-4,-16,-2,-14,2,17,8,21,6,15,0,14,1],[-938,775,-5,0,-19,1,-2,2,20,0,7,-2,-1,-1],[-1102,777,-19,-3,-14,3,8,4,14,1,14,-2,-3,-3],[247,779,-22,-5,-18,3,7,2,-6,4,21,2,4,-4,14,-2],[-1097,786,-12,-2,-16,0,0,2,10,3,5,-1,13,-2],[-958,781,-15,-3,-8,3,-5,4,0,4,13,-1,5,0,12,-4,-2,-3],[-1001,783,4,-4,-16,1,-16,3,-23,1,10,3,-12,2,-1,4,20,-1,27,-4,7,-5],[1051,783,-57,-4,19,13,8,1,7,0,26,-6,-3,-4],[183,797,32,-7,-25,-4,-5,-8,-9,-2,-5,-8,-12,0,-21,6,9,3,-15,3,-20,9,-8,8,28,3,5,-3,14,0,4,3,15,1,13,-4],[254,804,20,-3,-15,-6,-29,-1,-29,2,-2,2,-14,1,-11,4,31,3,14,-2,10,3,25,-3],[511,805,-13,-1,-9,-1,-1,-1,-12,-2,-11,2,6,4,-23,0,20,2,15,0,2,-3,6,3,9,1,15,-2,-4,-2],[999,789,-21,-1,-28,2,-17,4,-8,7,-13,2,26,7,21,3,20,-6,23,-9,-3,-9],[-870,797,12,-4,-14,-3,-18,-7,-18,-1,-21,1,-11,5,1,3,8,3,-19,0,-11,3,-6,5,7,4,7,3,10,1,-4,2,23,1,13,-6,17,-2,16,-2,8,-6],[-685,831,27,-1,21,-1,18,-3,0,-2,-24,-5,-25,-2,-9,-2,22,0,-23,-6,-17,-3,-17,-8,-20,-2,-7,-2,-30,-1,14,-1,-7,-2,8,-5,-9,-3,-16,-3,-5,-4,-14,-3,2,-2,17,0,0,-2,-27,-6,-26,3,-29,-2,-15,1,-19,1,-1,5,18,2,-5,7,7,1,26,-5,-13,7,-17,2,8,4,18,2,3,3,-14,4,-4,6,27,-1,8,-1,16,4,-23,1,-35,-1,-18,4,-8,4,-12,3,-2,3,15,2,12,0,19,2,15,4,12,-1,11,-3,8,6,13,1,18,1,30,1,6,-1,29,1,21,0,22,-1],[-271,835,63,-8,-19,-4,-38,0,-54,-1,5,-2,35,1,31,-3,19,3,8,-4,-11,-5,26,3,48,4,30,-2,6,-4,-41,-7,-5,-3,-32,-1,23,-1,-12,-7,-8,-6,0,-12,12,-6,-15,-1,-17,-3,19,-5,2,-9,-11,0,13,-9,-22,-1,12,-4,-4,-3,-14,-2,-14,0,13,-7,0,-4,-20,4,-5,-3,14,-2,13,-6,3,-8,-17,-2,-8,4,-12,5,3,-6,-12,-6,27,0,14,-1,-27,-8,-27,-8,-30,-4,-11,0,-10,-4,-14,-10,-22,-7,-6,-1,-14,-2,-14,-2,-9,-7,0,-7,-5,-6,-16,-8,4,-8,-5,-8,-5,-10,-14,-1,-15,9,-20,0,-9,5,-7,10,-17,12,-5,7,-2,9,-14,9,4,7,-7,4,10,12,15,3,4,4,2,8,-11,-3,-6,-2,-9,-1,-12,3,-1,7,4,5,10,0,20,-2,-17,6,-9,3,-10,-1,-8,3,11,9,-6,4,-8,7,-12,10,-13,4,0,4,-27,6,-21,1,-27,-1,-24,0,-12,3,-17,6,26,3,20,1,-42,2,-23,4,1,4,38,5,37,5,4,4,-27,3,9,4,34,7,15,1,-4,5,23,2,31,2,31,0,11,-3,26,5,24,-3,14,-1,21,-3,-24,5,1,4,34,6,35,0,13,3,35,1,80,-1]],"regions":{"iberia":{"box":[-13,29,9,47],"rings":[[126,1592,4,-2,4,1,2,0,2,-1,0,-2,-1,-3,-3,-3,-2,-3,-2,-4,-4,-2,-3,-1,-7,3,-4,0,-1,1,-1,4,-2,2,-3,0,-2,-1,-3,-2,-2,2,-2,1,-1,1,0,2,16,9,5,2,10,3,2,-1,-1,-1,0,-1,1,0,0,-2,-2,-1,0,-1],[360,1560,-1,-1,-4,-2,-3,-1,-3,1,-3,0,-2,2,-2,2,-3,3,-2,4,-1,4,0,7,1,2,1,1,0,4,0,3,1,1,1,-1,2,0,-1,2,1,3,-2,2,-4,1,0,2,0,3,2,1,1,2,0,7,-3,2,-1,4,-1,2,-2,2,-3,2,-1,2,-1,5,1,4,1,2,1,-1,2,-2,3,0,4,-1,4,1,5,2,5,2,7,6,0,-84],[360,1659,-4,2,-2,1,-2,2,1,1,2,2,0,1,-4,2,-2,0,0,2,1,3,0,2,-3,0,-2,0,0,1,1,2,2,2,0,2,-2,1,-2,1,-1,3,1,1,3,1,-2,3,-1,0,-1,0,1,1,2,2,3,5,4,2,7,2,0,-47],[360,1880,0,-720,-783,0,4,3,11,12,8,11,6,6,4,6,3,6,2,10,-1,4,-5,6,-3,2,-1,3,2,5,0,9,1,14,5,11,13,15,3,7,1,9,0,4,17,14,9,11,4,2,8,5,30,11,16,7,10,6,6,6,16,26,16,36,1,4,7,2,5,0,4,1,5,3,5,-1,-2,-2,0,-4,3,-5,6,-6,11,-8,8,-3,12,-2,14,4,7,0,4,1,4,-2,8,-1,8,2,6,3,3,3,1,-1,0,-2,1,-2,2,-4,1,-2,5,0,4,0,8,0,8,-1,8,-1,4,1,10,3,8,5,6,3,5,5,4,3,7,4,20,7,3,1,6,-2,6,0,4,3,4,7,6,3,9,4,11,4,7,4,11,3,29,2,15,1,10,0,10,6,5,1,22,1,10,4,39,0,5,-1,5,-3,8,-5,4,-1,5,1,12,5,14,3,7,3,3,4,6,1,4,-3,14,-3,9,1,4,1,-2,5,9,-2,7,-2,8,-5,4,-1,9,2,18,2,10,2,7,5,0,290,-3,1,-6,1,-9,-3,-10,-9,-9,-8,-3,-2,-11,-3,-9,-1,-9,-3,-4,-2,-12,-8,-6,-3,-2,-2,-1,-3,-3,-2,-3,-1,-8,-1,-7,-3,-4,1,-9,0,-5,3,-11,2,-3,5,-5,0,-3,0,-2,1,-1,1,0,2,-3,-1,-3,0,-1,-1,-1,0,-2,0,-1,0,1,-1,-4,0,-3,0,-9,3,-1,0,-6,1,-2,1,-2,3,-2,0,-1,1,-6,-1,-2,-2,-3,-3,-21,-10,-3,-5,-5,-6,0,-3,2,-10,4,-6,1,-1,1,-2,2,-1,0,-2,-3,-2,-2,0,-1,-3,1,-2,2,-1,1,-1,0,-5,-4,-4,-6,-3,-28,-12,-6,-6,-3,-1,-20,-4,-15,-4,-7,-2,-8,-6,-4,-3,3,-1,4,-3,-2,-2,-5,-2,-3,0,-1,0,-1,0,-9,-12,-9,-9,-4,-3,-5,-6,-10,-14,0,-4,5,-15,3,-3,4,-3,7,-3,2,-3,-3,-2,-7,-5,-13,-6,-6,-4,-1,-5,-4,-2,-1,-6,-3,-5,0,-1,-3,-3,0,-3,4,-3,-2,-1,-2,-1,-5,0,-15,-1,-13,-7,-6,-6,-6,-11,-6,-7,-3,-1,-5,3,-6,0,-6,-1,-3,-2,-5,-1,-4,1,-10,0,-4,0,-7,-2,-6,2,-10,0,-22,-1,-2,-1,-3,-3,-7,-5,-10,0,-10,-3,-2,-2,-4,-6,-1,-4,-1,0,-1,1,-2,0,-1,-3,-3,-1,-3,-1,-7,3,-6,3,-4,1,-5,5,-2,4,-2,4,1,2,-1,1,-4,1,-2,4,4,5,3,2,1,1,-4,-1,-3,-3,-4,5,-15,10,1,2,-1,1,-2,-2,-2,-1,-8,0,-9,-1,-4,0,-13,-7,-5,0,-8,3,-13,1,-5,1,-6,-2,-4,0,-3,-2,-3,0,3,6,4,10,0,7,1,5,-1,6,-2,3,3,9,0,5,-3,6,8,-1,-2,2,-3,2,-2,-1,-3,0,-7,-2,-3,-1,-2,1,1,4,-2,4,3,1,3,1,3,2,2,2,-1,4,3,4,5,3,-3,0,-3,-2,-6,-8,-1,-3,-5,-1,-4,-1,-2,0,-3,1,0,3,0,2,2,4,0,7,3,5,0,1,-1,3,2,2,3,1,4,5,6,11,7,12,-1,1,-1,1,0,3,4,14,2,2,2,4,0,7,1,4,0,2,-1,3,-3,5,-2,11,0,4,2,2,-4,0,-1,3,0,2,4,5,-3,-1,-1,1,0,6,4,4,3,3,-1,0,-4,0,1,2,1,1,2,2,-2,1,-1,2,0,3,0,2,0,2,-7,-3,-2,1,0,3,4,4,0,1,-5,1,-3,2,-2,1,-2,3,0,2,2,6,3,2,3,1,6,3,8,0,6,0,4,2,3,1,4,2,0,2,-2,2,2,1,4,2,6,3,6,0,6,3,4,-2,4,1,4,-2,5,-4,9,-2,6,1,11,1,6,-1,10,1,6,0,9,2,7,-3,14,-1,9,-2,23,-3,9,0,11,2,5,1,5,-1,7,2,3,-1,4,-2,15,-3,4,3,3,0,11,-1,10,-4,6,0,8,1,7,2,1,0,7,1,6,6,5,18,4,21,3,4,4,2,-3,3,-2,-2,-1,-2,-1,0,2,19,2,8,3,7,5,-3,5,-3,2,-2,3,-9,3,-2,3,-2,-1,2,-3,2,-3,11,-3,4,-3,3,-12,5,-1,2,0,2,3,0,4,-1,-1,1,-1,1,-1,5,-1,11,0,2,-1,2,-4,1,-2,0,-4,1,-15,7,-6,6,-5,5,-2,3,0,2,2,3,442,0],[-47,1836,-2,-3,-2,3,-4,3,-1,2,0,1,5,-2,4,-4],[339,1563,-2,-4,-3,3,0,2,1,1,3,-1,1,-1],[331,1642,-1,-2,-2,0,1,1,2,3,2,1,1,-1,-1,-2,-2,0],[172,1594,-1,-1,-12,5,-4,0,-1,1,0,2,0,1,8,1,7,-2,4,-4,0,-1,-1,-2],[64,1547,-1,-1,-3,1,-4,0,0,1,1,2,0,1,3,-3,4,0,0,-1],[58,1557,-2,-3,-6,1,-1,1,1,3,2,0,0,2,2,2,9,2,2,-2,0,-1,-5,-5,-2,0]]},"china":{"box":[106,17,130,43],"rings":[[4844,745,6,-2,14,-8,5,-2,5,-1,4,-1,4,2,1,2,3,4,3,1,2,-2,1,-2,1,-3,-1,-4,-3,-3,-2,-3,-1,-13,0,-3,1,-4,2,-6,2,-1,4,-2,1,-2,0,-2,0,-3,3,-1,2,-1,-1,-3,-1,-2,-83,0,1,4,-1,7,1,4,0,3,-2,3,-1,5,6,21,2,4,1,4,1,5,4,2,5,2,2,0,2,-1,5,2,2,0],[5200,1310,-2,-1,-4,-4,-3,-2,1,3,1,3,-2,2,-3,4,-1,2,-1,3,1,2,4,-3,2,-3,3,-2,4,0,-3,6,-1,1,-4,2,-5,4,-4,2,1,5,2,1,2,-1,6,-1,0,2,-1,1,0,2,4,1,3,1,0,-30],[4840,905,-2,-5,-2,-5,-1,-5,0,-4,0,-5,-1,-4,-4,1,-2,3,-1,5,-3,6,-1,2,-4,4,-4,1,-2,3,-2,3,-2,4,-3,10,-1,2,-2,3,0,2,0,3,2,3,1,4,-1,5,0,5,1,2,19,31,5,7,3,3,3,4,3,4,3,4,2,2,11,3,3,4,3,1,3,0,2,-2,1,-2,2,-1,5,-2,2,-2,1,-3,-3,-3,-1,-3,0,-3,0,-4,0,-5,-4,-10,-3,-6,-1,-3,-2,-8,-2,-7,-2,-10,-3,-10,-2,-4,-2,-4,-6,-8,-6,-6],[4436,800,1,-2,2,-3,1,-4,1,-5,-5,-3,-3,-1,-7,-10,-2,-4,-1,-1,0,-2,0,-1,-2,-5,-2,-7,-1,-2,-2,-2,-3,-1,-1,0,-2,-1,-4,-3,-4,-3,1,-1,0,-1,-2,-1,-2,0,-6,-1,-3,-2,-2,-4,-1,0,-3,-1,-3,0,-5,2,-2,1,-7,1,-6,2,-4,2,-9,4,-1,9,-2,5,0,1,1,15,1,1,1,2,4,3,4,2,6,6,5,2,4,3,-2,0,-2,1,2,3,2,1,2,1,4,0,4,0,2,3,3,0,10,0,7,1,4,2,2,0,5,0,2,-3,0,2,0,1,1,0,7,-3,0,4,0,1,2,2,1,-1,3,-3,2,-1,4,-1],[5200,1720,0,-41,-3,-3,-2,-4,-5,-4,-3,-4,0,-4,3,-4,1,-4,-3,-7,2,-8,-2,-3,-14,-5,-4,-3,-6,-6,-6,-3,-4,-3,-6,-1,-4,-5,-4,-3,-4,-1,-4,-3,-8,0,-5,-1,-4,-4,-12,-5,-2,-3,1,-6,0,-4,-1,-3,-3,1,-1,-1,-2,-3,1,-4,4,-1,3,-1,5,-1,3,-2,8,-7,6,-3,2,-2,3,-1,3,-3,2,-2,10,-18,9,-12,8,-8,11,-16,4,-9,0,-5,2,-7,-2,-5,1,-6,-1,-4,-1,-2,0,-5,0,-3,0,-3,1,-1,1,-1,2,2,3,0,0,-4,-4,-10,-2,-8,-4,-7,-4,-6,-6,-2,-4,-1,-7,0,-6,1,-6,-1,-2,-1,-1,-2,1,-4,0,-2,-3,0,-4,1,-5,1,-2,0,-3,4,-2,0,-4,-2,-6,-1,-3,-1,0,-1,1,-2,3,-3,-1,-2,-4,-1,-2,3,-2,3,-2,0,-3,-1,0,-3,1,-2,2,-3,-3,-3,-1,-2,-2,-1,-6,3,1,2,2,2,1,3,-1,1,-9,-6,-5,-6,-3,0,-1,2,-2,0,-6,-4,-1,-3,-2,0,-1,1,0,3,-1,3,-6,4,-2,3,1,2,5,-1,4,0,-1,2,-1,0,3,1,2,2,-2,0,-3,-1,-2,1,-1,4,-3,5,-1,4,2,3,2,4,2,5,2,2,3,1,2,2,-2,1,-4,0,1,2,2,1,2,2,5,2,1,4,-1,1,-3,1,1,2,1,2,-1,1,-3,2,-2,3,0,2,0,5,0,3,0,2,-2,4,0,5,-3,-1,-1,-1,-7,2,-2,0,-1,3,3,4,5,3,3,1,2,1,4,1,4,-3,4,0,3,-4,1,-1,0,2,3,1,1,2,-1,0,-3,1,-3,5,-1,2,-1,2,2,4,-4,4,-2,2,0,4,-2,3,-1,1,0,3,0,1,2,0,0,1,0,1,-2,0,-8,3,-7,-2,-2,-2,-1,-1,-3,5,-4,0,-7,4,-3,0,-1,-2,-4,-4,-5,-4,-2,0,-2,0,1,1,-3,4,-8,1,-3,2,-1,0,8,5,2,0,-2,1,-1,1,-7,-1,-4,2,-5,-1,-3,1,7,4,0,3,0,2,4,5,4,3,9,5,5,0,3,0,2,0,-2,2,-3,1,-5,0,-5,2,-1,3,10,17,1,1,-2,4,-1,4,-7,2,-3,1,-9,4,-4,2,-1,0,-1,-4,-1,-1,-2,0,-2,4,-2,3,-6,3,-2,1,1,4,-1,0,-3,-3,-7,-3,-14,-1,-4,2,-1,-1,-2,-3,-3,0,-6,0,-3,-2,-2,-2,-8,0,-3,-2,-4,-1,-21,-9,-4,-4,-4,-5,-3,-2,-3,-2,-2,-1,-2,-1,-3,0,-2,0,-3,0,-2,-2,2,-2,-1,-1,-5,-2,-8,-1,-4,-1,-1,-1,-1,-1,-2,3,-1,5,4,1,2,0,17,6,-2,5,2,2,3,3,3,1,-2,1,-10,-1,-7,0,-3,0,1,3,-1,3,0,1,5,3,3,1,2,0,0,1,-2,3,2,4,11,4,3,4,4,3,9,9,0,2,3,4,0,2,-4,2,-1,3,-12,7,-1,5,-1,0,-1,-4,-2,-1,-5,0,-3,1,-14,1,-4,-2,-3,-4,-3,-3,-3,-1,-3,-2,-12,-15,-4,-1,-21,-8,-10,-4,-8,-6,-3,-4,-3,-4,-1,-6,-7,-7,-3,-2,-3,0,-3,0,-3,-1,-5,1,-6,-2,-7,-2,-6,5,-4,1,-7,-1,-4,-3,-6,-11,-3,-6,0,-3,4,-8,5,-5,10,-5,21,-3,5,1,5,0,6,-3,3,-6,0,-4,0,-1,2,-1,0,-2,-2,-2,-1,0,-2,-6,0,-7,2,-2,5,-3,7,-2,6,-1,12,1,5,4,0,2,0,2,11,6,6,5,-1,1,-1,1,1,1,4,0,15,5,12,-4,7,-5,7,-1,4,-2,6,-3,7,0,6,0,1,2,2,1,2,0,3,-3,7,-2,6,0,4,1,3,-1,-4,-3,0,-6,-2,-2,-3,-2,1,-2,2,-1,0,-2,-3,-1,-4,-4,-3,0,-1,1,-1,1,-1,2,-2,1,-4,1,-5,-1,-10,-5,-10,-3,-11,-4,-4,-2,-2,0,-5,1,-3,0,0,-1,3,-2,1,-3,0,-1,-2,-1,-3,1,-3,-1,-1,-3,0,-7,-1,-2,-5,-1,-5,-2,-2,1,-1,1,1,4,-1,1,-2,0,-4,-1,-2,-2,-1,-1,3,-4,4,-1,0,-1,-2,-2,-7,-3,-1,-2,-2,-2,-3,-2,-1,-2,-3,-1,-3,-1,-5,-5,-3,-5,-4,-2,-3,-7,-5,-5,-2,-6,1,-4,6,0,3,-1,6,-6,8,-3,7,-2,10,-5,3,-2,2,-4,4,-12,3,-6,0,-4,5,-5,4,-11,6,-8,1,-7,-2,-3,0,-5,6,-3,12,-5,2,-1,2,-2,0,-7,2,-2,2,-1,7,-3,3,-2,3,-4,1,-3,1,-5,-5,0,-3,0,-13,6,-3,1,-5,-1,-7,1,-7,6,-6,2,-5,1,-14,-5,-3,0,-1,-1,-2,-1,7,-1,6,2,6,3,9,-2,1,-2,1,-4,7,-3,4,-1,6,-4,6,-6,12,-6,5,-6,2,-5,2,-5,-4,-2,-4,0,-6,-1,-4,-2,-5,-4,-12,-6,-2,-3,-2,-3,-3,-2,-8,2,-7,0,-8,-5,-2,-1,1,0,1,1,4,-1,6,2,5,-7,11,1,10,6,4,0,4,-1,3,-2,10,-10,6,-1,5,-2,3,0,2,-1,-7,-4,-9,-8,-4,-2,-3,-2,8,1,5,4,3,1,2,-1,1,-4,-2,-15,-3,0,-2,4,-3,1,-3,-1,-5,0,-1,-1,-2,-3,3,0,6,-5,0,-2,-1,-1,-4,0,4,-3,-1,-3,-1,-2,-3,0,-2,-3,3,-5,2,-6,0,-3,-4,1,-6,-4,-3,0,-2,5,-3,-1,-2,-1,-3,-6,-3,-5,-2,-1,-4,1,-2,-1,1,-1,2,-1,0,-2,-6,-6,-1,-2,1,-2,-3,-3,1,-4,-1,-3,-2,-3,-3,-3,-4,-4,-4,-2,-5,-9,-2,-4,0,-4,-2,-2,-3,-2,-4,1,0,3,-1,1,-1,1,0,3,0,2,-1,-1,-1,-2,-3,-2,-2,1,-2,1,0,-2,1,-2,1,-2,3,-1,2,-2,2,-4,1,-1,1,-2,0,-2,-3,-1,-4,-3,-5,-4,-5,-3,-3,0,-2,1,-4,1,-3,1,5,-6,2,-1,4,0,3,2,5,0,1,-3,-1,-4,-3,-5,0,-4,3,-6,0,-2,-1,-1,-4,1,-3,2,-3,0,-3,1,-4,-1,-1,-1,1,-3,3,-2,1,-3,-2,-1,-8,1,-2,-1,-2,-3,1,-5,-2,-3,-3,-1,-5,-2,-3,-1,1,-1,2,-1,1,-1,-3,-5,-4,-2,-6,1,-4,-1,-4,2,-5,0,-2,-3,-1,-3,-3,0,-1,0,-2,0,0,-2,1,-1,6,-1,1,-2,0,-3,-6,-6,-2,-3,-4,0,-3,-3,-2,-5,-2,1,-4,0,-2,-2,1,-1,1,-2,-2,-4,-2,-1,-1,1,-1,3,-1,1,-3,-3,-3,-2,-3,-1,-2,2,-5,1,-1,-8,-5,-3,-2,-1,-3,0,2,-1,1,-2,-1,-2,-4,0,-1,-2,-1,-7,-2,-2,-5,0,-4,1,-1,-1,-1,-1,-2,-1,-3,-1,-9,-3,-4,1,-4,1,-4,-1,-1,-2,-1,-2,-5,0,-3,2,-4,2,-4,-2,-4,-3,-3,-1,-1,-1,-2,-1,-4,0,-2,5,-2,0,-2,-2,-1,-2,-1,-1,0,-4,-2,0,-3,2,-3,1,-3,-2,1,-2,-1,-2,2,-1,0,-1,-1,-1,0,-2,-1,-1,-6,2,-4,1,-4,0,-1,1,0,1,4,2,1,1,-4,1,-4,3,-3,5,-4,3,-1,2,-1,5,-1,2,1,2,1,2,-4,-1,-3,-2,0,-2,0,-2,-5,-2,1,0,0,-1,3,-3,1,-3,1,-1,3,-4,0,-8,2,-2,-1,-2,-1,-3,-2,-1,-3,-1,-2,0,-2,-1,-2,-2,-5,-1,-2,5,-4,-3,-1,-7,-1,-2,-2,-1,-4,3,-3,-2,-3,-2,-1,-1,-2,-2,-3,2,-3,2,1,2,-1,1,-1,1,-2,0,1,-2,1,-5,-2,-1,-2,-1,-4,1,-3,1,-4,2,-3,0,-1,-3,-2,-2,-2,-1,-2,1,-3,-3,-1,-2,-3,-2,-8,-1,-3,-2,-4,1,-3,-1,-2,0,-1,1,-2,0,-1,-3,-5,-1,-4,-1,-5,-4,-3,-2,-3,-1,-2,1,-1,4,-1,1,0,-4,-1,-3,-2,-2,-5,-3,-2,-4,1,-4,8,0,1,-2,-1,-2,-2,-1,0,-2,7,-6,1,-3,-2,-1,-1,-3,-4,-2,-9,-1,-7,1,-3,3,0,2,2,-1,2,0,0,2,-1,1,-4,2,-2,4,0,3,-1,3,-2,3,-2,1,-1,2,2,5,-1,3,3,4,1,5,6,1,0,4,-4,0,-3,3,0,-1,-2,0,-4,6,-1,1,-2,0,1,-7,-5,-2,-3,-1,-5,0,-3,-1,-3,1,1,1,1,3,-1,2,-3,1,-4,0,-3,0,-3,0,-1,1,-3,3,-2,2,-1,2,1,2,-1,1,-5,0,0,-3,1,-3,1,-3,-1,-2,-2,-1,-3,3,-1,1,-1,0,-1,-3,-2,-3,-4,1,-3,-2,-4,-1,-2,0,-5,0,-4,-4,-3,-1,-4,-2,-5,-2,-1,-3,0,-3,-1,-3,-7,-4,-3,0,-1,2,-2,0,-2,-1,-2,0,-2,-1,-2,0,-3,2,-1,0,-2,0,0,-2,2,-6,1,-3,-8,-8,1,-5,-2,-4,-5,-4,-9,-8,-5,-1,-2,-1,0,-63,3,-2,3,-3,4,-1,6,-7,4,-4,-2,-3,1,-6,-5,2,1,-1,6,-3,8,-12,8,-6,8,-7,1,-2,-46,0,0,1040,960,0],[4569,888,-1,0,-3,3,0,1,3,0,2,-1,0,-2,-1,-1],[5070,1374,1,-2,-3,0,-2,2,0,2,2,0,2,-2],[4877,756,-3,-3,-1,1,1,3,2,3,2,0,2,-2,-3,-2],[4850,763,0,-2,-2,1,-1,2,1,2,0,1,2,-1,0,-3],[4861,774,0,-3,-2,0,-4,2,0,1,0,1,1,1,5,-2],[4878,815,0,-1,-1,0,1,4,2,1,1,0,-3,-4],[4875,831,-2,-3,-1,0,0,2,2,4,1,0,0,-3],[4972,981,-3,-7,-2,-1,-2,1,-2,3,2,2,2,-1,1,0,4,6,1,-1,-1,-2],[4956,971,-3,0,-3,0,-3,0,0,2,3,1,0,2,1,1,6,-3,0,-1,-1,-2],[5018,990,-4,-1,-3,0,0,6,2,-1,0,-2,3,-1,2,-1],[5130,1066,-3,-2,-2,-2,-4,-1,-3,-3,-3,0,0,-3,1,-2,-2,0,-2,-3,-1,-2,1,-1,0,-1,-3,-2,-3,0,0,2,0,2,3,4,0,5,3,1,1,1,4,3,1,2,-2,1,0,2,0,1,4,-1,1,-1,1,0,2,1,1,1,4,4,1,3,3,-3,-1,-3,-2,-3],[5160,1109,-2,-1,-2,1,-1,5,1,2,2,0,2,-4,1,-1,-1,-2],[5178,1128,-3,-3,-4,3,-4,2,2,1,1,0,0,2,3,1,6,2,1,0,2,1,1,1,1,1,4,2,1,-2,-1,-2,-2,-1,-3,-2,-2,-2,-3,-1,-1,-1,1,-2],[5173,1124,0,-1,-4,1,-1,4,2,-1,1,-1,2,-2],[5147,1311,1,-1,2,1,2,0,2,-1,1,-2,1,-2,-3,0,-1,-1,-2,-2,-2,1,-2,1,0,1,1,5],[5200,1288,0,1,-2,1,2,1,0,2,-1,1,1,2,0,-8],[5163,1314,-1,-1,-1,4,-1,1,1,1,3,6,1,-2,1,-3,1,0,-1,-2,-2,-1,-1,-3],[5180,1329,-3,-2,-2,0,2,2,0,1,2,3,3,1,1,0,-3,-3,0,-2],[5192,1350,-3,-2,-2,2,1,3,1,1,2,-1,1,-3],[5171,1365,-2,-2,-2,3,2,7,4,-2,0,-2,-2,-4],[5175,1374,0,-2,-3,2,-1,1,2,6,0,2,0,1,5,3,1,0,0,-1,0,-1,0,-3,-4,-5,0,-3],[4736,981,2,-3,-1,-1,-5,0,0,2,2,0,2,2],[4727,980,-1,-3,-2,1,0,2,-1,0,1,2,3,-1,0,-1],[5150,1392,-4,-3,-5,4,-1,2,3,2,4,3,2,1,1,-9],[5123,1392,-1,-4,-3,0,-1,3,-2,-2,-1,0,-1,4,-1,2,4,2,2,-1,2,-1,2,-3],[5112,1385,0,-2,-2,2,2,2,0,-2],[5053,1329,-2,-1,-1,1,-1,0,-2,2,0,2,1,2,6,3,14,4,2,0,6,-1,1,-3,-1,-3,-1,-1,-7,-3,-5,-1,-10,-1],[5049,1375,-2,-1,-2,2,-1,0,1,2,4,3,1,2,4,-1,1,-2,-2,-3,-4,-2],[5061,1509,0,-5,-3,0,-1,1,-1,1,-1,5,1,2,4,-2,1,-2],[4875,1260,-4,-1,-10,3,-8,4,-4,4,-1,2,5,0,6,-2,1,-2,2,-1,1,-1,9,-4,2,-1,1,-1],[4892,1199,-1,-1,-5,2,-5,1,-2,2,0,3,5,0,7,-3,2,-2,-1,-2],[4887,1187,0,-1,-4,3,-1,0,0,2,3,0,2,-3,0,-1],[4896,1196,0,-2,-1,0,-2,3,1,1,2,0,0,-2],[4793,1018,-3,-2,-2,1,0,3,1,2,-1,2,1,2,2,0,1,-1,1,-1,1,0,0,-2,-2,-2,1,-1,0,-1],[4415,844,2,-2,4,1,1,-1,-1,-1,-1,-2,-3,1,-3,0,-3,0,0,1,1,2,3,1],[4304,849,-6,-5,-2,0,2,5,1,2,4,-2,1,0],[4301,837,-2,-1,-3,0,3,2,2,3,1,0,0,-2,-1,-2],[4281,830,-1,0,-4,3,2,2,4,-2,1,0,0,-1,-1,-2,-1,0],[4275,833,-1,-1,-2,2,-1,1,1,2,2,-3,1,-1],[5189,1266,-2,0,1,3,3,2,1,-1,-3,-4],[5057,1460,-1,-3,-2,2,-1,6,3,-2,1,-3],[4996,1581,-2,-1,0,2,2,2,1,0,-1,-3],[4850,1123,-3,0,-2,0,0,2,3,3,1,-1,1,-1,0,-3],[4542,912,1,-2,-4,3,-2,1,-1,2,3,0,2,-2,1,-2],[4512,864,-1,-1,-1,2,-1,2,-1,1,2,1,1,2,3,0,1,-1,-2,-1,-1,-1,0,-4],[4506,866,-4,-1,-1,0,1,2,4,1,0,-2],[4560,888,-5,0,-1,1,0,1,1,1,7,2,-2,-2,0,-3],[5047,1389,-1,-1,-1,1,-2,2,-1,2,-2,2,3,2,4,-4,0,-4],[4990,1519,0,-1,-1,-1,-1,0,-2,0,-1,1,0,1,1,0,3,1,1,-1]]},"africa":{"box":[27,-11,45,7],"rings":[[1800,280,0,-206,-3,-2,-24,-16,-12,-12,-12,-10,-10,-9,-30,-32,-4,-3,-3,-3,-3,-5,-3,-2,-7,-9,-5,-5,-5,-5,-2,-3,-1,-4,-2,-2,-5,-9,-4,-6,-4,-5,-5,-7,-5,-3,-7,-1,-2,0,-2,1,-1,-2,-1,-2,-1,0,-1,1,0,-5,1,-2,-1,-3,-3,-2,-1,-3,-6,-6,-10,0,-5,-3,-2,-3,-2,-5,1,-8,-3,-6,0,-3,-5,-4,-3,-4,-1,-3,-2,-2,-1,-8,-3,-5,0,-2,-1,-2,-1,-3,-2,-2,0,-1,-6,-13,-5,-6,-3,1,-3,-3,0,-1,-1,-3,-3,-8,0,-4,-2,-4,-1,-2,-3,-12,-3,-4,-3,-10,-1,-8,2,-5,1,-5,4,-5,4,-2,2,-2,4,-5,3,-6,7,-2,3,-6,-1,-4,-4,-3,-3,-6,-2,-7,-1,-10,2,1,4,-3,1,-7,-4,-10,-2,-4,0,-4,3,-11,4,-5,0,-2,-1,-2,8,-10,-1,-8,3,-7,1,-6,2,-4,0,-4,-2,-3,6,-1,3,-3,1,-2,4,0,3,-2,3,-2,6,-4,2,-2,1,-2,1,-1,2,-4,3,-3,-2,-3,-2,-2,4,-2,-3,-4,-1,-3,-540,0,0,720,720,0],[1588,-319,-2,-1,-1,1,-1,2,2,1,3,3,5,4,2,2,0,1,0,-3,-3,-7,-3,0,-2,-3],[1640,-86,-2,-1,1,3,4,3,2,-1,1,-1,-1,0,0,-1,-5,-2],[1580,-247,3,-9,0,-1,-3,-1,-1,0,-1,1,-1,3,-2,-1,-2,4,-3,0,-3,4,1,4,0,6,3,3,1,5,2,-3,1,-6,2,-7,2,-2,1,0],[1595,-196,0,-2,-1,-2,0,-6,0,-4,-2,-6,-2,-2,-2,1,-1,1,-1,1,2,10,-1,8,4,-1,4,2]]}}};
+/* ---------------------------------------------------------------
+   3D kit: materials, lofting helpers, the freighter, the ramp scene
+   Units are metres. Nose points to +X, ground is y = 0.
+---------------------------------------------------------------- */
+const V = (x, y, z) => new THREE.Vector3(x, y, z);
+const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+const lerp = (a, b, t) => a + (b - a) * t;
+const ease = t => { t = clamp(t); return t * t * (3 - 2 * t); };
+const span = (t, a, b) => ease((t - a) / (b - a));
+const PAINT = { petrol: '#0f4a5a', deep: '#0a3340', yellow: '#ffc21a', white: '#f4f5f2', steel: '#aeb6b8', rubber: '#1b1e20', concrete: '#c4bfb4' };
+
+function makeCanvas(w, h, draw) {
+  const c = document.createElement('canvas'); c.width = w; c.height = h;
+  draw(c.getContext('2d'), w, h); return c;
+}
+function canvasTexture(c, repeat) {
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8;
+  if (repeat) { t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(repeat[0], repeat[1]); }
+  return t;
+}
+const seeded = s => () => ((s = Math.imul(s ^ (s >>> 15), 1 | s) + 0x6D2B79F5 | 0, (s ^ (s >>> 14)) >>> 0) / 4294967296);
+
+/* rings: array of equal-length arrays of Vector3. keep(i,j) can drop quads. */
+function loft(rings, keep, uvOf) {
+  const m = rings[0].length, pos = [], uv = [], idx = [];
+  rings.forEach((r, i) => r.forEach((p, j) => {
+    pos.push(p.x, p.y, p.z);
+    const q = uvOf ? uvOf(i, j) : [i / (rings.length - 1), j / (m - 1)]; uv.push(q[0], q[1]);
+  }));
+  for (let i = 0; i < rings.length - 1; i++) for (let j = 0; j < m - 1; j++) {
+    if (keep && !keep(i, j)) continue;
+    const a = i * m + j, b = a + 1, c = a + m, d = c + 1; idx.push(a, c, b, b, c, d);
+  }
+  const g = new THREE.BufferGeometry();
+  g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
+  g.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2));
+  g.setIndex(idx); g.computeVertexNormals();
+  if (rings[0][0].distanceTo(rings[0][m - 1]) < 1e-4) {           // smooth the seam
+    const n = g.attributes.normal;
+    for (let i = 0; i < rings.length; i++) {
+      const a = i * m, b = a + m - 1, v = V(n.getX(a) + n.getX(b), n.getY(a) + n.getY(b), n.getZ(a) + n.getZ(b)).normalize();
+      n.setXYZ(a, v.x, v.y, v.z); n.setXYZ(b, v.x, v.y, v.z);
+    }
+  }
+  return g;
+}
+const foil = (x, t) => 5 * t * (.2969 * Math.sqrt(x) - .126 * x - .3516 * x * x + .2843 * x ** 3 - .1036 * x ** 4);
+/* sections: {x,y,z,chord,t,twist}; x is the leading edge; axis 'z' (wing) or 'y' (fin) */
+function airfoilLoft(sections, axis = 'z', n = 36) {
+  const rings = sections.map(s => {
+    const r = [];
+    for (let i = 0; i <= n; i++) {
+      const a = i / n * Math.PI * 2, xc = .5 * (1 + Math.cos(a)), h = foil(xc, s.t) * (a < Math.PI ? 1 : -1) * s.chord;
+      const tw = s.twist || 0, dx = -xc * s.chord, ox = dx * Math.cos(tw) - h * Math.sin(tw), oy = dx * Math.sin(tw) + h * Math.cos(tw);
+      r.push(axis === 'z' ? V(s.x + ox, s.y + oy, s.z) : V(s.x + ox, s.y, s.z + oy));
+    }
+    return r;
+  });
+  const cap = r => { const c = r.reduce((a, p) => a.add(p), V(0, 0, 0)).divideScalar(r.length); return r.map(() => c.clone()); };
+  return loft([cap(rings[0]), ...rings, cap(rings[rings.length - 1])]);
+}
+function roundedBox(w, h, d, r = .06) {
+  const s = new THREE.Shape(), a = w / 2 - r, b = h / 2 - r;
+  s.absarc(a, b, r, 0, Math.PI / 2); s.absarc(-a, b, r, Math.PI / 2, Math.PI);
+  s.absarc(-a, -b, r, Math.PI, Math.PI * 1.5); s.absarc(a, -b, r, Math.PI * 1.5, Math.PI * 2);
+  const g = new THREE.ExtrudeGeometry(s, { depth: d - 2 * r, bevelEnabled: true, bevelSize: r * .6, bevelThickness: r, bevelSegments: 2, curveSegments: 4 });
+  g.translate(0, 0, -(d - 2 * r) / 2); return g;
+}
+const mesh = (g, m, x = 0, y = 0, z = 0, parent) => {
+  const o = new THREE.Mesh(g, m); o.position.set(x, y, z); o.castShadow = o.receiveShadow = true; if (parent) parent.add(o); return o;
+};
+
+/* ---------- materials, shared by every scene ---------- */
+const MAT = {};
+function buildMaterials() {
+  const P = (color, o = {}) => new THREE.MeshPhysicalMaterial({ color, roughness: .42, metalness: 0, clearcoat: .55, clearcoatRoughness: .25, side: THREE.DoubleSide, ...o });
+  const S = (color, o = {}) => new THREE.MeshStandardMaterial({ color, roughness: .7, ...o });
+  Object.assign(MAT, {
+    white: P(PAINT.white), petrol: P(PAINT.petrol), yellow: P(PAINT.yellow, { roughness: .5 }), deep: P(PAINT.deep),
+    steel: S(PAINT.steel, { metalness: .75, roughness: .35 }), dark: S('#24292b', { roughness: .6 }), rubber: S(PAINT.rubber, { roughness: .92 }),
+    glass: P('#0c1a20', { roughness: .08, clearcoat: 1 }), cabin: S('#8f9896', { side: THREE.BackSide, roughness: .9, emissive: '#ffe9c4', emissiveIntensity: .1 }),
+    floor: S('#7d8587', { metalness: .4, roughness: .55 }), grey: S('#8b9395', { roughness: .8 }), skin: S('#8d5f45'), red: S('#c9412c'),
+  });
+}
+
+/* ---------- the freighter ---------- */
+const FUS = { R: 1.45, nose: 13.5, tail: -13.5, door: [5, 8.25], doorV: [.60, .83] };
+function fusProfile(x) {
+  if (x > 9.6) { const s = clamp((13.5 - x) / 3.9), r = FUS.R * Math.pow(1 - Math.pow(1 - s, 2.0), .60); return [r, -.42 * Math.pow(1 - s, 1.7)]; }
+  if (x < -3) { const t = clamp((-3 - x) / 10.5); return [FUS.R * (1 - .945 * Math.pow(t, 1.65)), 1.02 * Math.pow(t, 1.6)]; }
+  return [FUS.R, 0];
+}
+function fusPoint(x, v, inset = 0) {
+  const [r, cy] = fusProfile(x), a = v * Math.PI * 2, q = Math.max(.001, r - inset);
+  return V(x, cy - Math.cos(a) * q, Math.sin(a) * q);
+}
+function liveryCanvas(low) {
+  const W = low ? 1024 : 4096, H = low ? 512 : 2048, len = 27;
+  return makeCanvas(W, H, (g) => {
+    const X = x => (x + 13.5) / len * W, Y = v => (1 - v) * H, px = W / 4096;
+    g.fillStyle = PAINT.white; g.fillRect(0, 0, W, H);
+    // belly
+    g.fillStyle = '#d5d9d8'; g.fillRect(0, Y(.115), W, H * .115); g.fillRect(0, 0, W, H * .115);
+    // tail paint sweeps forward toward the belly, same curve on both sides
+    const sweep = (off, col) => {
+      g.fillStyle = col; g.beginPath(); g.moveTo(0, 0);
+      const N = 80; for (let i = 0; i <= N; i++) { const v = 1 - i / N, up = (1 - Math.cos(v * Math.PI * 2)) / 2; g.lineTo(X(off + 3.6 * Math.pow(1 - up, 1.5) - 7.2), Y(v)); }
+      g.lineTo(0, H); g.fill();
+    };
+    sweep(1.15, PAINT.yellow); sweep(.55, PAINT.white); sweep(.3, PAINT.petrol);
+    // skin joints
+    g.strokeStyle = 'rgba(20,40,48,.13)'; g.lineWidth = 2 * px;
+    for (let x = -12; x < 12; x += 1.5) { g.beginPath(); g.moveTo(X(x), 0); g.lineTo(X(x), H); g.stroke(); }
+    for (const v of [.18, .36, .64, .82]) { g.beginPath(); g.moveTo(0, Y(v)); g.lineTo(X(11), Y(v)); g.stroke(); }
+    // door outlines
+    g.strokeStyle = 'rgba(16,40,48,.6)'; g.lineWidth = 5 * px;
+    g.strokeRect(X(5), Y(.83), X(8.25) - X(5), Y(.60) - Y(.83));
+    for (const v of [[.17, .38], [.62, .83]]) { g.strokeRect(X(-7), Y(v[1]), X(-6.2) - X(-7), Y(v[0]) - Y(v[1])); }
+    // name on both sides
+    const name = (v, rot) => {
+      g.save(); g.translate(X(-1.5), Y(v)); if (rot) g.rotate(Math.PI);
+      g.fillStyle = PAINT.petrol; g.textAlign = 'center'; g.textBaseline = 'middle';
+      // text is wider than tall in texture space, so correct for the wrap
+      g.scale(1, (H / (2 * Math.PI * FUS.R)) / (W / len));
+      g.font = `800 ${Math.round(188 * px)}px Archivo, "Arial Black", sans-serif`; try { g.letterSpacing = 6 * px + 'px'; } catch (e) {}
+      g.fillText('TUFFAIR', 0, 0); g.restore();
+    };
+    name(.285, false); name(.715, true);
+    // flight-deck windows, drawn in fuselage space
+    const quad = pts => { g.beginPath(); pts.forEach((p, i) => g[i ? 'lineTo' : 'moveTo'](X(p[0]), Y(p[1]))); g.closePath(); g.fill(); };
+    g.fillStyle = '#10181c';
+    for (const s of [1, -1]) {
+      const m = v => .5 + s * v;
+      quad([[12.18, m(.012)], [11.45, m(.012)], [11.5, m(.085)], [12.28, m(.115)]]);
+      quad([[12.24, m(.126)], [11.46, m(.096)], [11.22, m(.158)], [11.86, m(.186)]]);
+      quad([[11.7, m(.186)], [11.12, m(.160)], [10.66, m(.165)], [10.78, m(.196)]]);
+    }
+  });
+}
+function wingCanvas() {
+  return makeCanvas(256, 1024, (g, w, h) => {
+    g.fillStyle = '#e9ecea'; g.fillRect(0, 0, w, h);
+  });
+}
+function makePropDisc() {
+  return canvasTexture(makeCanvas(256, 256, (g, w) => {
+    const c = w / 2; g.translate(c, c);
+    const rad = g.createRadialGradient(0, 0, 10, 0, 0, c); rad.addColorStop(0, 'rgba(20,26,28,.5)'); rad.addColorStop(.5, 'rgba(30,38,42,.2)'); rad.addColorStop(.9, 'rgba(40,48,52,.12)');
+    rad.addColorStop(.905, 'rgba(255,205,60,.5)'); rad.addColorStop(.965, 'rgba(255,205,60,.4)'); rad.addColorStop(.98, 'rgba(255,205,60,0)');
+    g.fillStyle = rad; g.beginPath(); g.arc(0, 0, c, 0, 7); g.fill();
+    for (let i = 0; i < 6; i++) { g.rotate(Math.PI / 3); const s = g.createLinearGradient(0, -22, 0, 22); s.addColorStop(0, 'rgba(15,20,22,0)'); s.addColorStop(.5, 'rgba(15,20,22,.26)'); s.addColorStop(1, 'rgba(15,20,22,0)'); g.fillStyle = s; g.fillRect(0, -22, c * .9, 44); }
+  }));
+}
+function buildAircraft(low = false) {
+  const root = new THREE.Group(), body = new THREE.Group(); root.add(body); body.position.y = 2.42;
+  const skin = MAT.white.clone(); skin.map = canvasTexture(liveryCanvas(low));
+  // fuselage
+  const xs = []; const step = low ? 1 : .25; for (let x = FUS.tail; x < 9.6; x += step) xs.push(+x.toFixed(3));
+  if (low) xs.push(5, 8.25), xs.sort((a, b) => a - b);
+  for (let i = 0; i <= (low ? 8 : 26); i++) xs.push(13.5 - 3.9 * Math.pow(1 - i / (low ? 8 : 26), 1.6));
+  const seg = low ? 24 : 100, ring = (x, ins) => Array.from({ length: seg + 1 }, (_, j) => fusPoint(x, j / seg, ins));
+  const uvOf = (i, j) => [(xs[i] + 13.5) / 27, j / seg];
+  const [dx0, dx1] = FUS.door, [dv0, dv1] = FUS.doorV;
+  const inDoor = (i, j) => !low && xs[i] >= dx0 - .01 && xs[i + 1] <= dx1 + .01 && j / seg >= dv0 - .001 && (j + 1) / seg <= dv1 + .001;
+  mesh(loft(xs.map(x => ring(x)), (i, j) => !inDoor(i, j), uvOf), skin, 0, 0, 0, body);
+  let door = null;
+  if (!low) {
+    // cargo door hinges at its top edge
+    const dx = xs.filter(x => x >= dx0 - .01 && x <= dx1 + .01), js = []; for (let j = Math.round(dv0 * seg); j <= Math.round(dv1 * seg); j++) js.push(j);
+    const hinge = fusPoint(6.5, dv0); door = new THREE.Group(); door.position.set(0, hinge.y, hinge.z); body.add(door);
+    const mk = ins => loft(dx.map(x => js.map(j => { const p = fusPoint(x, j / seg, ins); p.y -= hinge.y; p.z -= hinge.z; return p; })), null, (i, j) => [(dx[i] + 13.5) / 27, js[j] / seg]);
+    mesh(mk(0), skin, 0, 0, 0, door); mesh(mk(.09), MAT.grey, 0, 0, 0, door);
+    // hold
+    const hx = []; for (let x = -6; x <= 9.5; x += .5) hx.push(x);
+    const hold = loft(hx.map(x => Array.from({ length: 41 }, (_, j) => fusPoint(x, j / 40, .1))), (i, j) => !(hx[i] >= 5 && hx[i + 1] <= 8.5 && j / 40 >= .575 && (j + 1) / 40 <= .85));
+    const hm = mesh(hold, MAT.cabin, 0, 0, 0, body); hm.castShadow = false; hm.material = MAT.cabin.clone(); hm.material.side = THREE.DoubleSide;
+    mesh(new THREE.BoxGeometry(15, .06, 2.3), MAT.floor, 2, -.72, 0, body);
+    for (const z of [-.7, 0, .7]) mesh(new THREE.BoxGeometry(15, .05, .1), MAT.steel, 2, -.67, z, body);
+  }
+  // wing, with de-ice boots along the leading edge
+  const wingMat = MAT.white.clone(); wingMat.color.set('#e9ecea');
+  const S = z => { const a = Math.abs(z), k = a < 4.6 ? 0 : (a - 4.6) / 9, c = 2.75 - 1.2 * k; return { x: 1.7 - .42 * k, y: 1.42 + a * .012, z, chord: c, t: .17 - .04 * k }; };
+  const zs = [-13.55, -13.4, -9, -4.6, 0, 4.6, 9, 13.4, 13.55];
+  const secs = zs.map(z => { const s = S(z); if (Math.abs(z) > 13.5) { s.chord *= .72; s.x -= .18; s.t *= .5; } return s; });
+  mesh(airfoilLoft(secs, 'z', low ? 14 : 44), wingMat, 0, 0, 0, body);
+  if (!low) {
+    const boot = [-13.2, -4.6, 4.6, 13.2].map(z => { const s = S(z); return { ...s, x: s.x + .018, y: s.y, chord: .2, t: s.t * 3.1 * (s.chord / 2.75) }; });
+    mesh(airfoilLoft([boot[0], { ...boot[1], z: -4.75 }], 'z', 20), MAT.dark, 0, 0, 0, body); mesh(airfoilLoft([{ ...boot[2], z: 4.75 }, boot[3]], 'z', 20), MAT.dark, 0, 0, 0, body);
+    for (const z of [2.6, 6.5, 10]) for (const s of [1, -1]) { const q = S(z), f = mesh(new THREE.SphereGeometry(1, 12, 8), wingMat, q.x - q.chord * .86, q.y - .14, z * s, body); f.scale.set(.85, .1, .09); }
+  }
+  for (const s of [1, -1]) { // coloured tips
+    const a = S(12.2 * s), b = S(13.42 * s); mesh(airfoilLoft([a, b].map(q => ({ ...q, x: q.x + .012, chord: q.chord + .024, t: q.t * 1.05 })), 'z', low ? 14 : 40), MAT.petrol, 0, 0, 0, body);
+    const l = mesh(new THREE.SphereGeometry(.09, 8, 8), new THREE.MeshBasicMaterial({ color: s > 0 ? '#38e08a' : '#ff4a36' }), S(13.4).x - .1, S(13.4).y, 13.5 * s, body); l.castShadow = false;
+  }
+  const fair = mesh(new THREE.SphereGeometry(1, 32, 20), MAT.white, .35, 1.2, 0, body); fair.scale.set(3.1, .56, 1.12);
+  // engines and propellers
+  const props = [], blurs = [], discTex = low ? null : makePropDisc();
+  const nac = [[3.05, .40, .02], [2.9, .5, .02], [2.3, .6, 0], [1, .64, 0], [-.4, .58, .05], [-1.8, .4, .16], [-2.9, .1, .3]];
+  for (const s of [1, -1]) {
+    const e = new THREE.Group(); e.position.set(0, 1.12, 4.05 * s); body.add(e);
+    mesh(loft(nac.map(([x, r, cy]) => Array.from({ length: 29 }, (_, j) => { const a = j / 28 * Math.PI * 2; return V(x, cy - Math.cos(a) * r * 1.12, Math.sin(a) * r * .84); }))), MAT.white, 0, 0, 0, e);
+    const band = mesh(loft([[2.95, .505], [2.45, .60]].map(([x, r]) => Array.from({ length: 29 }, (_, j) => { const a = j / 28 * Math.PI * 2; return V(x, .012 - Math.cos(a) * r * 1.13, Math.sin(a) * r * .85); }))), MAT.petrol, 0, 0, 0, e); band.castShadow = false;
+    const intake = mesh(new THREE.SphereGeometry(.2, 16, 12), MAT.dark, 3.0, -.36, 0, e); intake.scale.set(.5, .62, 1.35);
+    const ex = mesh(new THREE.CylinderGeometry(.13, .15, .5, 14), MAT.steel, -.9, .1, .55 * s, e); ex.rotation.z = Math.PI / 2.2;
+    const hub = new THREE.Group(); hub.position.set(3.1, .04, 0); e.add(hub);
+    const cone = mesh(loft([[0, .36], [.18, .35], [.42, .28], [.6, .16], [.7, .01]].map(([x, r]) => Array.from({ length: 21 }, (_, j) => V(x, Math.cos(j / 20 * 6.2832) * r, Math.sin(j / 20 * 6.2832) * r)))), MAT.yellow, 0, 0, 0, hub);
+    const blades = new THREE.Group(); hub.add(blades);
+    const bladeG = airfoilLoft([[.28, .2, .5, 1.1], [.8, .33, .16, .75], [1.35, .36, .1, .5], [1.7, .31, .08, .4], [1.93, .2, .07, .35]].map(([z, c, t, tw]) => ({ x: .22 + c * .5 * Math.cos(tw + 1.2), y: c * .5, z, chord: c, t, twist: tw + 1.0 })), 'z', 14);
+    const tipG = new THREE.BoxGeometry(.13, .24, .16);
+    for (let i = 0; i < 6; i++) { const b = new THREE.Group(); b.rotation.x = i * Math.PI / 3; blades.add(b); mesh(bladeG, MAT.dark, 0, 0, 0, b); if (!low) { const t = mesh(tipG, MAT.yellow, .2, .06, 1.84, b); t.rotation.z = -.3; t.scale.set(.6, .75, 1); } }
+    props.push(hub);
+    if (!low) { const d = new THREE.Mesh(new THREE.CircleGeometry(1.98, 48), new THREE.MeshBasicMaterial({ map: discTex, transparent: true, depthWrite: false, side: THREE.DoubleSide, opacity: 0 })); d.rotation.y = Math.PI / 2; d.position.x = .22; hub.add(d); blurs.push({ disc: d, blades }); }
+  }
+  // T-tail
+  const fin = [{ x: -7.6, y: .95, z: 0, chord: 5.2, t: .07 }, { x: -8.9, y: 1.9, z: 0, chord: 4.0, t: .1 }, { x: -9.75, y: 3.4, z: 0, chord: 3.25, t: .11 }, { x: -10.75, y: 5.35, z: 0, chord: 2.4, t: .11 }];
+  mesh(airfoilLoft(fin, 'y', low ? 14 : 32), MAT.petrol, 0, 0, 0, body);
+  const cut = k => ({ x: lerp(-9.75, -10.75, k) + .012, y: lerp(3.4, 5.35, k), z: 0, chord: lerp(3.25, 2.4, k) + .024, t: .116 });
+  mesh(airfoilLoft([cut(.42), cut(.62)], 'y', low ? 14 : 32), MAT.yellow, 0, 0, 0, body);
+  const hs = z => ({ x: -10.7 - Math.abs(z) * .12, y: 5.42, z, chord: 1.75 - Math.abs(z) * .19, t: .11 });
+  mesh(airfoilLoft([-3.85, -3.7, 0, 3.7, 3.85].map(z => { const q = hs(z); if (Math.abs(z) > 3.8) { q.chord *= .7; q.t *= .5; } return q; }), 'z', low ? 14 : 28), wingMat, 0, 0, 0, body);
+  const bullet = mesh(new THREE.SphereGeometry(1, 20, 14), MAT.petrol, -11.3, 5.42, 0, body); bullet.scale.set(1.2, .17, .19);
+  // landing gear
+  if (!low) {
+    const wheel = (x, z, r, w) => { const k = new THREE.Group(); k.position.set(x, -2.42 + r, z); body.add(k); const t = mesh(new THREE.TorusGeometry(r * .7, r * .32, 12, 26), MAT.rubber, 0, 0, 0, k); t.scale.z = w / r; const h = mesh(new THREE.CylinderGeometry(r * .52, r * .52, w * .8, 18), MAT.steel, 0, 0, 0, k); h.rotation.x = Math.PI / 2; };
+    for (const s of [1, -1]) {
+      const pod = mesh(new THREE.SphereGeometry(1, 28, 18), MAT.white, -.9, -1.12, 1.18 * s, body); pod.scale.set(2.7, .52, .74);
+      wheel(-.9, 1.62 * s, .44, .3); wheel(-.9, 2.12 * s, .44, .3);
+      const leg = mesh(new THREE.CylinderGeometry(.08, .1, 1.0, 12), MAT.steel, -.9, -1.6, 1.78 * s, body); leg.rotation.x = -.25 * s;
+    }
+    wheel(9.7, .23, .33, .22); wheel(9.7, -.23, .33, .22); mesh(new THREE.CylinderGeometry(.07, .08, 1.0, 12), MAT.steel, 9.7, -1.68, 0, body);
+    for (const s of [1, -1]) { const d = mesh(new THREE.BoxGeometry(1.1, .4, .03), MAT.white, 10.2, -1.5, .33 * s, body); d.rotation.x = .12 * s; }
+    const bl = new THREE.Mesh(new THREE.SphereGeometry(.1, 8, 8), new THREE.MeshBasicMaterial({ color: '#ff3b2a' })); bl.position.set(-4, 1.62, 0); body.add(bl); root.userData.beacon = bl;
+  }
+  root.userData = { ...root.userData, body, door, props, blurs };
+  return root;
+}
+function spinProps(ac, angle, speed) {
+  ac.userData.props.forEach(p => { p.rotation.x = angle; });
+  ac.userData.blurs.forEach(b => { b.disc.material.opacity = clamp(speed * 1.4 - .3); b.blades.visible = speed < .75; });
+}
+
+/* ---------- sky ---------- */
+const SUN = V(-.55, .34, -.76).normalize();
+function makeSky(radius = 1800) {
+  return new THREE.Mesh(new THREE.SphereGeometry(radius, 40, 24), new THREE.ShaderMaterial({
+    side: THREE.BackSide, depthWrite: false, fog: false, toneMapped: false, uniforms: { sun: { value: SUN } },
+    vertexShader: 'varying vec3 d;void main(){d=normalize(position);gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
+    fragmentShader: `varying vec3 d;uniform vec3 sun;void main(){vec3 n=normalize(d);float h=n.y;
+      vec3 zen=vec3(.055,.27,.36),mid=vec3(.24,.55,.62),low=vec3(.93,.80,.60),gnd=vec3(.55,.56,.50);
+      vec3 c=mix(low,mid,smoothstep(-.01,.20,h));c=mix(c,zen,smoothstep(.12,.62,h));
+      c=mix(c,gnd,smoothstep(0.,-.12,h));
+      float s=max(dot(n,normalize(sun)),0.);c+=vec3(1.,.74,.40)*(pow(s,7.)*.28+pow(s,90.)*.5);
+      gl_FragColor=vec4(pow(c,vec3(.92)),1.);}`
+  }));
+}
+function makeCloudTexture(seed) {
+  const R = seeded(seed);
+  return canvasTexture(makeCanvas(512, 256, (g) => {
+    for (let i = 0; i < 90; i++) {
+      const u = R() * 2 - 1, x = 256 + u * 190, y = 168 - R() * 96 * (1 - u * u), r = 20 + R() * 46 * (1 - Math.abs(u) * .7), a = .05 + R() * .09;
+      const lit = y < 120 ? '255,250,240' : '205,222,226', q = g.createRadialGradient(x, y - r * .2, 0, x, y, r);
+      q.addColorStop(0, `rgba(${lit},${a * 2.2})`); q.addColorStop(1, `rgba(${lit},0)`); g.fillStyle = q; g.fillRect(x - r, y - r, 2 * r, 2 * r);
+    }
+  }));
+}
+
+/* non-uniform cubic through keyframes: [t, [values...]] */
+function track(keys) {
+  const m = keys.map((k, i) => k[1].map((v, d) => { const a = keys[i - 1] || k, b = keys[i + 1] || k; return b[0] === a[0] ? 0 : (b[1][d] - a[1][d]) / (b[0] - a[0]); }));
+  return t => {
+    if (t <= keys[0][0]) return keys[0][1]; if (t >= keys[keys.length - 1][0]) return keys[keys.length - 1][1];
+    let i = 0; while (keys[i + 1][0] < t) i++;
+    const h = keys[i + 1][0] - keys[i][0], u = (t - keys[i][0]) / h, u2 = u * u, u3 = u2 * u;
+    return keys[i][1].map((p, d) => (2 * u3 - 3 * u2 + 1) * p + (u3 - 2 * u2 + u) * h * m[i][d] + (-2 * u3 + 3 * u2) * keys[i + 1][1][d] + (u3 - u2) * h * m[i + 1][d]);
+  };
+}
+
+/* ---------- the ramp ---------- */
+class RampScene {
+  constructor(canvas) {
+    this.canvas = canvas; this.T = this.goal = -4; this.yaw = 0; this.yawGoal = 0; this.shift = [0, 0]; this.dist = 1; this.angle = 0; this.time = 0; this.mode = 'story';
+    const r = this.renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' });
+    r.shadowMap.enabled = true; r.shadowMap.type = THREE.PCFSoftShadowMap; r.toneMapping = THREE.ACESFilmicToneMapping; r.toneMappingExposure = 1.02;
+    const s = this.scene = new THREE.Scene(); s.fog = new THREE.Fog('#e3cfa9', 160, 1500);
+    this.camera = new THREE.PerspectiveCamera(32, 1, 1, 4000);
+    this.sky = makeSky(); s.add(this.sky);
+    // reflections come from the same sky
+    const pm = new THREE.PMREMGenerator(r), es = new THREE.Scene(); es.add(makeSky(50)); const gd = new THREE.Mesh(new THREE.CircleGeometry(49, 32), new THREE.MeshBasicMaterial({ color: '#9b988c' })); gd.rotation.x = -Math.PI / 2; gd.position.y = -2; es.add(gd);
+    s.environment = pm.fromScene(es, .02).texture;
+    const sun = this.sun = new THREE.DirectionalLight('#ffe0ae', 3.3); sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048);
+    Object.assign(sun.shadow.camera, { left: -30, right: 30, top: 24, bottom: -24, near: 10, far: 220 }); sun.shadow.bias = -.0004; sun.shadow.normalBias = .04; s.add(sun, sun.target);
+    s.add(new THREE.HemisphereLight('#e6e2d6', '#a39a82', .7));
+    this.buildGround(); this.buildBuildings(); this.buildClouds(); this.buildGear();
+    this.ac = buildAircraft(); s.add(this.ac);
+    this.cam = track([
+      [-4, [22, -3.6, -21, .6, 2.5, 0, 34]], [-2.6, [24, 3.5, -24, 1, 2.2, 0, 34]], [-1.2, [25, 3.2, -24, 1, 2, 0, 34]], [0, [25, 6, -22, 2.5, 2, -1, 32]],
+      [3, [21.5, 7, -20, 6.6, 1.8, -3, 32]], [8, [19.5, 5.6, -19.5, 7.4, 1.7, -4, 30]], [14, [22.5, 8.6, -20, 7.6, 1.5, -4, 32]], [20, [18.5, 5.4, -20, 7.6, 1.7, -4, 30]],
+      [26, [21, 6.5, -20, 6, 2, -3, 32]], [29.6, [25, 4.6, -23, 1.5, 2.3, 0, 32]], [31.6, [6, 2.6, -31, 1, 2.6, 0, 34]], [34, [-24, -3.5, -21, 1, 3.4, 0, 34]]]);
+    this.resize();
+  }
+  buildGround() {
+    const s = this.scene, R = seeded(7);
+    const slab = canvasTexture(makeCanvas(1024, 1024, (g, w) => {
+      g.fillStyle = PAINT.concrete; g.fillRect(0, 0, w, w);
+      for (let i = 0; i < 4; i++) for (let j = 0; j < 4; j++) { g.fillStyle = `rgba(${R() > .5 ? '255,250,240' : '60,66,66'},${R() * .07})`; g.fillRect(i * 256, j * 256, 256, 256); }
+      for (let i = 0; i < 9000; i++) { g.fillStyle = `rgba(${R() > .5 ? '255,255,250' : '40,44,44'},${R() * .09})`; g.fillRect(R() * w, R() * w, 1 + R() * 3, 1 + R() * 3); }
+      for (let i = 0; i < 10; i++) { const x = R() * w, y = R() * w, r = 20 + R() * 70, q = g.createRadialGradient(x, y, 0, x, y, r); q.addColorStop(0, 'rgba(40,40,36,.13)'); q.addColorStop(1, 'rgba(40,40,36,0)'); g.fillStyle = q; g.fillRect(x - r, y - r, 2 * r, 2 * r); }
+      g.strokeStyle = 'rgba(50,52,50,.55)'; g.lineWidth = 3; for (let i = 0; i <= 4; i++) { g.beginPath(); g.moveTo(i * 256, 0); g.lineTo(i * 256, w); g.moveTo(0, i * 256); g.lineTo(w, i * 256); g.stroke(); }
+    }), [80, 3.2]);
+    const flat = (w, d, m, x, y, z) => { const o = new THREE.Mesh(new THREE.PlaneGeometry(w, d), m); o.rotation.x = -Math.PI / 2; o.position.set(x, y, z); o.receiveShadow = true; s.add(o); return o; };
+    const grass = canvasTexture(makeCanvas(512, 512, (g, w) => { g.fillStyle = '#8b8c5c'; g.fillRect(0, 0, w, w); for (let i = 0; i < 9000; i++) { g.fillStyle = `rgba(${['92,104,62', '170,158,104', '70,88,58'][i % 3]},${.1 + R() * .3})`; g.fillRect(R() * w, R() * w, 2 + R() * 5, 1 + R() * 3); } }), [120, 120]);
+    flat(5000, 5000, new THREE.MeshStandardMaterial({ map: grass, roughness: 1, envMapIntensity: .5 }), 0, -.05, 0);
+    flat(1600, 64, new THREE.MeshStandardMaterial({ map: slab, roughness: .9, envMapIntensity: .5 }), 100, 0, 6);
+    const paint = (c, o = 1) => new THREE.MeshStandardMaterial({ color: c, roughness: .8, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2, transparent: o < 1, opacity: o });
+    flat(1500, .52, paint('#2b2d2c'), 100, .012, 0); flat(1500, .3, paint('#f2b80c'), 100, .02, 0);
+    for (const z of [-25.4, 37.4]) flat(1600, .4, paint('#efeee6', .9), 100, .015, z);
+    for (let i = 0; i < 8; i++) { flat(26, 1.7, paint('#efeee6', .88), -190, .016, -12 + i * 3.4 + (i > 3 ? 1.4 : 0)); }
+    // stand box and van bay
+    const box = (x0, x1, z0, z1, c, w) => { flat(x1 - x0, w, paint(c), (x0 + x1) / 2, .018, z0); flat(x1 - x0, w, paint(c), (x0 + x1) / 2, .018, z1); flat(w, z1 - z0, paint(c), x0, .018, (z0 + z1) / 2); flat(w, z1 - z0, paint(c), x1, .018, (z0 + z1) / 2); };
+    box(-15.5, 15.5, -15.5, 15.5, '#c8492f', .16); box(9.2, 15, -6.4, -3.1, '#efeee6', .14);
+    const num = canvasTexture(makeCanvas(256, 256, g => { g.fillStyle = '#1d2021'; g.fillRect(0, 0, 256, 256); g.fillStyle = PAINT.yellow; g.font = '800 200px Archivo, Arial'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText('4', 128, 140); }));
+    const n = flat(2.4, 2.4, new THREE.MeshStandardMaterial({ map: num, roughness: .8, polygonOffset: true, polygonOffsetFactor: -3 }), 17.5, .022, -3.2); n.rotation.z = Math.PI;
+    // hills
+    for (const [d, h, col, sd] of [[1250, 120, '#a9b7a6', 3], [980, 62, '#8a9a80', 9]]) {
+      const Q = seeded(sd), pts = []; const N = 90, ph = [Q() * 6, Q() * 6, Q() * 6];
+      for (let i = 0; i <= N; i++) { const a = i / N * Math.PI * 2; pts.push(h * (.35 + .3 * Math.sin(a * 5 + ph[0]) ** 2 + .25 * Math.sin(a * 11 + ph[1]) ** 2 + .1 * Math.sin(a * 23 + ph[2]))); } pts[N] = pts[0];
+      const ringPts = [0, 1].map(k => pts.map((p, i) => { const a = i / N * Math.PI * 2; return V(Math.cos(a) * d * (1 + k * .22), k ? p : -4, Math.sin(a) * d * (1 + k * .22)); }));
+      const m = new THREE.Mesh(loft(ringPts), new THREE.MeshStandardMaterial({ color: col, roughness: 1, side: THREE.DoubleSide, flatShading: false })); s.add(m);
+    }
+  }
+  buildBuildings() {
+    const s = this.scene, hang = (x, z, w, d, h, wall) => {
+      const g = new THREE.Group(); g.position.set(x, 0, z); s.add(g);
+      const n = 24, prof = [V(0, 0, -w / 2), V(0, h * .72, -w / 2)]; for (let i = 1; i < n; i++) { const a = i / n * Math.PI; prof.push(V(0, h * .72 + Math.sin(a) * h * .34, -Math.cos(a) * w / 2)); } prof.push(V(0, h * .72, w / 2), V(0, 0, w / 2));
+      const sh = new THREE.Shape(prof.map(p => new THREE.Vector2(p.z, p.y))), geo = new THREE.ExtrudeGeometry(sh, { depth: d, bevelEnabled: false }); mesh(geo, wall, 0, 0, 0, g);
+      const doorW = w * .82, nP = 6; for (let i = 0; i < nP; i++) { const open = i === 2 || i === 3; mesh(new THREE.BoxGeometry(doorW / nP - .1, h * .68, .2), open ? MAT.dark : MAT.petrol, -doorW / 2 + (i + .5) * doorW / nP, h * .34, open ? 0 : -.15, g); }
+      mesh(new THREE.BoxGeometry(doorW, .5, .3), MAT.yellow, 0, h * .71, -.2, g); return g;
+    };
+    const wall = new THREE.MeshStandardMaterial({ color: '#dcdad1', roughness: .85, side: THREE.DoubleSide });
+    hang(-16, 48, 40, 34, 15, wall); hang(34, 50, 30, 30, 11, wall);
+    const sign = canvasTexture(makeCanvas(1024, 160, g => { g.fillStyle = PAINT.petrol; g.fillRect(0, 0, 1024, 160); g.fillStyle = '#fff'; g.font = '800 112px Archivo, Arial'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.translate(1024, 0); g.scale(-1, 1); g.translate(512, 84); g.scale(-1, 1); g.fillText('Regional freight', 0, 0); }));
+    const sp = mesh(new THREE.PlaneGeometry(15, 2.3), new THREE.MeshStandardMaterial({ map: sign, roughness: .6 }), 34, 9.1, 49.6, s); sp.rotation.y = Math.PI; sp.castShadow = false;
+    // low office with lit windows
+    const off = canvasTexture(makeCanvas(1024, 128, g => { g.fillStyle = '#e8e5db'; g.fillRect(0, 0, 1024, 128); for (let i = 0; i < 20; i++) { g.fillStyle = i % 5 === 1 || i % 7 === 3 ? '#ffdf9a' : '#28515d'; g.fillRect(14 + i * 50, 34, 40, 58); } }));
+    mesh(new THREE.BoxGeometry(34, 5, 10), [wall, wall, wall, wall, wall, new THREE.MeshStandardMaterial({ map: off, roughness: .5 })], 74, 2.5, 50, s);
+    mesh(new THREE.BoxGeometry(35, .5, 11), MAT.petrol, 74, 5.2, 50, s);
+    // tower
+    mesh(new THREE.CylinderGeometry(1.7, 2.2, 17, 20), wall, 98, 8.5, 60, s); mesh(new THREE.CylinderGeometry(3.6, 2.6, 3, 8), MAT.glass, 98, 18.4, 60, s); mesh(new THREE.CylinderGeometry(3.9, 3.9, .5, 8), MAT.petrol, 98, 20.1, 60, s);
+    for (const x of [-46, 14, 58, 120]) { mesh(new THREE.CylinderGeometry(.12, .2, 14, 8), MAT.steel, x, 7, 38, s); const l = mesh(new THREE.BoxGeometry(2.6, .35, .5), MAT.dark, x, 14, 37.7, s); l.rotation.x = .5; }
+    // stacked air containers along the fence
+    const R = seeded(21), cg = roundedBox(2.4, 1.6, 1.6, .05), cols = [MAT.steel, MAT.white, MAT.petrol, MAT.steel, MAT.yellow];
+    for (let i = 0; i < 16; i++) mesh(cg, cols[Math.floor(R() * 5)], 2 + (i % 8) * 2.8, .82 + (i > 7 ? 1.64 : 0), 33 + (i > 7 ? R() * .2 : 0), s).visible = !(i > 7 && R() > .72);
+    // cones at wingtips, nose and tail
+    const cone = new THREE.ConeGeometry(.2, .62, 16), base = new THREE.BoxGeometry(.46, .05, .46), orange = new THREE.MeshStandardMaterial({ color: '#e0561f', roughness: .6 }); this.cones = new THREE.Group(); s.add(this.cones);
+    for (const [x, z] of [[1, -14.6], [1, 14.6], [14.9, 0], [-14.6, 1.2], [4, -14.4], [4, 14.4]]) { mesh(cone, orange, x, .33, z, this.cones); mesh(base, MAT.dark, x, .03, z, this.cones); }
+    // trees and brush
+    const tg = new THREE.IcosahedronGeometry(1, 1), tm = new THREE.MeshStandardMaterial({ color: '#66734a', roughness: 1, flatShading: true }), T = new THREE.InstancedMesh(tg, tm, 420), M = new THREE.Matrix4(), q = new THREE.Quaternion();
+    for (let i = 0; i < 420; i++) { const side = R() > .22 ? 1 : -1, z = side > 0 ? 78 + R() * 170 : -62 - R() * 160, k = 1.4 + R() * 3.4; q.setFromEuler(new THREE.Euler(0, R() * 6, 0)); M.compose(V(-560 + R() * 1200, k * .55, z), q, V(k * 1.15, k * (.8 + R() * .5), k)); T.setMatrixAt(i, M); } T.castShadow = false; s.add(T);
+  }
+  buildClouds() {
+    this.clouds = new THREE.Group(); this.scene.add(this.clouds); const R = seeded(5), tex = [1, 2, 3, 4].map(k => makeCloudTexture(k * 31));
+    for (let i = 0; i < 34; i++) { const m = new THREE.SpriteMaterial({ map: tex[i % 4], transparent: true, depthWrite: false, opacity: .85, fog: false }), sp = new THREE.Sprite(m), k = 60 + R() * 110; sp.scale.set(k, k * .42, 1); sp.userData = { x: R() * 700 - 350, y: -26 + R() * 74, z: 60 + R() * 260, k }; this.clouds.add(sp); }
+  }
+  buildGear() {
+    const s = this.scene;
+    // high loader
+    const L = this.loader = new THREE.Group(); s.add(L);
+    const hazard = canvasTexture(makeCanvas(256, 32, g => { g.fillStyle = PAINT.yellow; g.fillRect(0, 0, 256, 32); g.fillStyle = '#1d2021'; for (let i = -1; i < 9; i++) { g.beginPath(); g.moveTo(i * 32, 32); g.lineTo(i * 32 + 16, 32); g.lineTo(i * 32 + 40, 0); g.lineTo(i * 32 + 24, 0); g.fill(); } })), hz = new THREE.MeshStandardMaterial({ map: hazard, roughness: .6 });
+    mesh(roundedBox(3.5, .42, 4.1, .06), MAT.yellow, 0, .55, 0, L);
+    for (const x of [-1.35, 1.35]) for (const z of [-1.45, 1.45]) { const w = mesh(new THREE.CylinderGeometry(.34, .34, .3, 20), MAT.rubber, x, .34, z, L); w.rotation.z = Math.PI / 2; const h = mesh(new THREE.CylinderGeometry(.17, .17, .32, 14), MAT.steel, x, .34, z, L); h.rotation.z = Math.PI / 2; }
+    this.deck = new THREE.Group(); L.add(this.deck);
+    mesh(new THREE.BoxGeometry(3.3, .14, 4.2), MAT.yellow, 0, -.07, 0, this.deck); mesh(new THREE.BoxGeometry(3.32, .15, .02), hz, 0, -.07, -2.11, this.deck);
+    for (let i = 0; i < 13; i++) { const r = mesh(new THREE.CylinderGeometry(.05, .05, 3.0, 8), MAT.steel, 0, .02, -1.92 + i * .32, this.deck); r.rotation.z = Math.PI / 2; }
+    for (let i = 0; i < 4; i++) mesh(new THREE.CylinderGeometry(.025, .025, 1.05, 8), MAT.yellow, -1.62, .5, -1.95 + i * 1.3, this.deck);
+    for (const y of [.55, 1.02]) { const r = mesh(new THREE.CylinderGeometry(.03, .03, 4.0, 8), MAT.yellow, -1.62, y, 0, this.deck); r.rotation.x = Math.PI / 2; }
+    this.arms = []; for (const x of [-1.2, 1.2]) for (const k of [1, -1]) { const a = mesh(new THREE.BoxGeometry(.1, .14, 1), MAT.steel, x, 1, 0, L); a.userData.k = k; this.arms.push(a); }
+    // vans
+    const van = (paint, accent) => {
+      const g = new THREE.Group(); s.add(g); const w = 2.05;
+      const box = new THREE.Shape(); box.moveTo(-3.0, .5); box.lineTo(1.35, .5); box.lineTo(1.35, 2.62); box.quadraticCurveTo(1.3, 2.75, 1.1, 2.75); box.lineTo(-2.9, 2.75); box.quadraticCurveTo(-3, 2.75, -3, 2.65); box.closePath();
+      const T = .07, side = z => { const m = mesh(new THREE.ExtrudeGeometry(box, { depth: T, bevelEnabled: false }), paint, 0, 0, z, g); return m; }; side(-w / 2); side(w / 2 - T);
+      mesh(new THREE.BoxGeometry(4.1, .08, w - .16), paint, -.85, 2.69, 0, g); mesh(new THREE.BoxGeometry(4.2, .16, w - .18), MAT.dark, -.85, .6, 0, g); mesh(new THREE.BoxGeometry(5.6, .14, w - .3), MAT.dark, .1, .44, 0, g); mesh(new THREE.BoxGeometry(.08, 2.1, w - .18), MAT.grey, 1.27, 1.6, 0, g);
+      mesh(new THREE.BoxGeometry(4.1, .28, .02), accent, -.85, 1.0, -w / 2 - .012, g); mesh(new THREE.BoxGeometry(4.1, .28, .02), accent, -.85, 1.0, w / 2 + .012, g);
+      const cab = new THREE.Shape(); cab.moveTo(1.36, .5); cab.lineTo(3.1, .5); cab.quadraticCurveTo(3.24, .5, 3.24, .7); cab.lineTo(3.2, 1.18); cab.quadraticCurveTo(3.15, 1.36, 2.95, 1.42); cab.lineTo(2.35, 2.24); cab.quadraticCurveTo(2.25, 2.4, 2.0, 2.4); cab.lineTo(1.36, 2.4); cab.closePath();
+      const cg = new THREE.ExtrudeGeometry(cab, { depth: w - .2, bevelEnabled: true, bevelSize: .05, bevelThickness: .06, bevelSegments: 3 }); mesh(cg, paint, 0, 0, -w / 2 + .1, g);
+      const win = new THREE.Shape(); win.moveTo(1.62, 1.45); win.lineTo(2.78, 1.45); win.lineTo(2.28, 2.16); win.lineTo(1.62, 2.16); win.closePath(); for (const z of [-w / 2 + .03, w / 2 - .055]) mesh(new THREE.ExtrudeGeometry(win, { depth: .03, bevelEnabled: false }), MAT.glass, 0, 0, z, g);
+      const ws = mesh(new THREE.BoxGeometry(.05, .92, w - .34), MAT.glass, 2.74, 1.86, 0, g); ws.rotation.z = .63;
+      for (const z of [-.72, .72]) { const h = mesh(new THREE.BoxGeometry(.05, .16, .34), new THREE.MeshBasicMaterial({ color: '#fff3cf' }), 3.25, .96, z, g); h.castShadow = false; mesh(new THREE.BoxGeometry(.05, .4, .12), MAT.red, -3.0, 1.3, z * 1.32, g); }
+      for (const x of [-1.9, 2.3]) for (const z of [-w / 2 + .1, w / 2 - .1]) { const t = mesh(new THREE.CylinderGeometry(.37, .37, .26, 24), MAT.rubber, x, .37, z, g); t.rotation.x = Math.PI / 2; const h = mesh(new THREE.CylinderGeometry(.2, .2, .28, 16), MAT.steel, x, .37, z, g); h.rotation.x = Math.PI / 2; }
+      for (const k of [1, -1]) { const d = mesh(new THREE.BoxGeometry(.96, 2.0, .05), paint, -3.44, 1.66, k * (w / 2 + .06), g); d.rotation.y = -k * .12; }
+      return g;
+    };
+    this.vanA = van(MAT.white, MAT.petrol); this.vanB = van(MAT.petrol, MAT.yellow);
+    // cargo: cool box, crate, stillage
+    const label = (big, small, bg = '#fff', fg = '#12323c') => canvasTexture(makeCanvas(256, 160, g => { g.fillStyle = bg; g.fillRect(0, 0, 256, 160); g.fillStyle = fg; g.font = '800 50px Archivo, Arial'; g.fillText(big, 16, 62); g.font = '600 27px Archivo, Arial'; g.fillText(small, 16, 104); for (let i = 0; i < 32; i++) g.fillRect(16 + i * 7, 122, 1 + (i * 7 % 5), 26); }));
+    const wood = new THREE.MeshStandardMaterial({ color: '#b98b56', roughness: .85 });
+    const item = (kind) => {
+      const g = new THREE.Group(); s.add(g);
+      mesh(new THREE.BoxGeometry(1.36, .12, 1.36), kind === 1 ? wood : MAT.dark, 0, .06, 0, g);
+      const mats = [MAT.white, wood, MAT.petrol][kind], h = [1.15, .95, 1.05][kind]; mesh(roundedBox(1.26, h, 1.26, .05), mats, 0, .14 + h / 2, 0, g);
+      if (kind === 0) { mesh(new THREE.BoxGeometry(1.29, .1, 1.29), new THREE.MeshStandardMaterial({ color: '#3aa7c0', roughness: .5 }), 0, .14 + h * .78, 0, g); }
+      if (kind === 1) for (const x of [-.52, 0, .52]) mesh(new THREE.BoxGeometry(.13, h + .03, 1.31), new THREE.MeshStandardMaterial({ color: '#8f6737', roughness: .9 }), x, .14 + h / 2, 0, g);
+      if (kind !== 1) for (const x of [-.34, .34]) mesh(new THREE.BoxGeometry(.06, h + .02, 1.29), kind === 2 ? MAT.yellow : MAT.dark, x, .145 + h / 2, 0, g);
+      const t = kind === 0 ? label('2–8°C', 'Pharma', '#fff', '#0e6b84') : kind === 1 ? label('AOG', 'Aircraft part', '#ffc21a') : label('LINE 3', 'Auto part');
+      const pl = mesh(new THREE.PlaneGeometry(.62, .39), new THREE.MeshStandardMaterial({ map: t, roughness: .6 }), 0, .14 + h * .42, -.662, g); pl.rotation.y = Math.PI; pl.castShadow = false;
+      const p2 = mesh(new THREE.PlaneGeometry(.62, .39), pl.material, .662, .14 + h * .42, 0, g); p2.rotation.y = Math.PI / 2; p2.castShadow = false; return g;
+    };
+    this.inItems = [0, 1, 2].map(item); this.outItems = [2, 0, 1].map(item);
+    // crew
+    const vest = new THREE.MeshStandardMaterial({ color: '#d8e02a', roughness: .7, emissive: '#5a6000', emissiveIntensity: .25 });
+    const person = (x, z, ry) => { const g = new THREE.Group(); g.position.set(x, 0, z); g.rotation.y = ry; s.add(g); for (const k of [-.1, .1]) mesh(new THREE.CapsuleGeometry(.085, .62, 4, 10), MAT.deep, 0, .42, k, g); const t = mesh(new THREE.CapsuleGeometry(.2, .38, 6, 14), vest, 0, 1.13, 0, g); t.scale.set(.8, 1, 1.05); mesh(new THREE.BoxGeometry(.345, .06, .43), MAT.steel, 0, 1.08, 0, g); mesh(new THREE.SphereGeometry(.125, 16, 12), MAT.skin, 0, 1.6, 0, g); mesh(new THREE.SphereGeometry(.14, 16, 10, 0, 7, 0, 1.6), MAT.white, 0, 1.63, 0, g); const arms = [-1, 1].map(k => { const a = new THREE.Group(); a.position.set(0, 1.34, .25 * k); g.add(a); mesh(new THREE.CapsuleGeometry(.055, .46, 4, 8), vest, 0, -.24, 0, a); return a; }); g.userData.arms = arms; return g; };
+    this.crew = [person(3.9, -5.3, -.5), person(9.6, -7.4, 2.4), person(19, 1.2, 3.1)];
+  }
+  /* where the aircraft is at clock minute T */
+  pose(T) {
+    if (T < 0) { const a = -T / 4, x = -720 * Math.pow(a, 1.7), k = clamp((a - .36) / .64); return { x, y: 92 * Math.pow(k, 1.25), pitch: a > .36 ? lerp(.05, .012, k) : .03 * clamp((a - .28) / .08), air: ease(k * 3) }; }
+    if (T > 30) { const b = (T - 30) / 4, k = clamp((b - .36) / .64); return { x: 620 * b * b, y: 84 * Math.pow(k, 1.35), pitch: .17 * ease(k * 3), air: ease(k * 3) }; }
+    return { x: 0, y: 0, pitch: 0, air: 0 };
+  }
+  itemPath(g, i, T, t0, out, dx) { // rides hold > deck > van (or the reverse)
+    const deckHi = 1.76, deckLo = .66, inHold = V(6.6, deckHi, -.1), onDeck = V(6.6, deckHi, -3.9), low = V(6.6, deckLo, -4.5), inVan = V(10.2 + (2 - i) * 1.42, .64, -4.75);
+    let k = T - t0; if (out) k = 3 - k; let p;
+    const away = V(6.6 - (i + (out ? 0 : 0)) * 1.55, deckHi, .1);
+    if (k <= -1) p = away; else if (k < 0) p = away.clone().lerp(inHold, ease(k + 1)); else if (k < .9) p = inHold.clone().lerp(onDeck, ease(k / .9)); else if (k < 1.8) p = onDeck.clone().lerp(low, ease((k - .9) / .9)); else p = low.clone().lerp(inVan, ease((k - 1.8) / 1.2));
+    const riding = k > 1.8 ? ease((k - 1.8) / .5) : 0; g.position.copy(p); g.position.x += k >= 3 ? dx : 0; return { k, deck: k < .9 ? deckHi : k < 1.8 ? lerp(deckHi, deckLo, ease((k - .9) / .9)) : k < 2.6 ? deckLo : lerp(deckLo, deckHi, ease((k - 2.6) / .4)), active: k > -.6 && k < 3 };
+  }
+  update(dt) {
+    this.time += dt; this.T += (this.goal - this.T) * (1 - Math.exp(-dt * 5.5)); if (Math.abs(this.goal - this.T) < .0005) this.T = this.goal;
+    const T = this.T, p = this.pose(T), t = this.time, A = this.ac, still = this.still;
+    A.position.set(p.x, p.y + (still ? 0 : Math.sin(t * .9) * .22 * p.air), 0); A.rotation.set(still ? 0 : Math.sin(t * .6) * .012 * p.air, 0, p.pitch);
+    const spin = T < 0 ? 1 : T < 1.6 ? 1 - span(T, .1, 1.6) : span(T, 27.6, 29.2); this.angle += dt * (spin * 26); spinProps(A, this.angle, spin);
+    A.userData.beacon.visible = spin > .05 && (t * 1.3 % 1) < .18;
+    A.userData.door.rotation.x = -2.2 * (span(T, 2, 3.4) - span(T, 26.2, 27.4));
+    this.cones.visible = T > .8 && T < 28.6;
+    // loader
+    const gone = 1 - span(T, .9, 2.8) + span(T, 26.9, 28.6); this.loader.position.set(6.6, 0, -4.2 - gone * 15);
+    let deck = 1.76, act = null; const A0 = i => 4 + i * 3.1, B0 = i => 16.6 + i * 3.1;
+    const vanAx = lerp(60, 0, span(T, .6, 3)) + 60 * Math.pow(span(T, 13.6, 16), 1), vanBx = lerp(60, 0, span(T, 14.4, 16.4)) + 60 * span(T, 26, 28.6);
+    this.vanA.position.set(12.4 + vanAx, 0, -4.75); this.vanB.position.set(12.4 + vanBx, 0, -4.75); this.vanA.visible = T > .4 && T < 16.2; this.vanB.visible = T > 14.2 && T < 28.8;
+    this.inItems.forEach((g, i) => { const r = this.itemPath(g, i, T, A0(i), false, vanAx); g.visible = T < 16.2 && !(p.air > 0); if (r.active) { deck = r.deck; act = { g, set: 'in', i }; } });
+    this.outItems.forEach((g, i) => { const r = this.itemPath(g, i, T, B0(i), true, vanBx); g.visible = T > 14.2 && T < 29; if (r.active) { deck = r.deck; act = { g, set: 'out', i }; } });
+    this.active = act; this.deck.position.y = deck;
+    const top = deck - .14, h = Math.max(.12, top - .76), len = Math.sqrt(3.3 ** 2); this.arms.forEach(a => { const an = Math.asin(clamp(h / len, 0, .95)); a.scale.z = len; a.position.y = .76 + h / 2; a.rotation.x = a.userData.k * an; });
+    this.crew.forEach((c, i) => { c.visible = T > 1 && T < 29.4; const on = i === 2 ? (T > 27.5 || T < 2) : act; c.userData.arms.forEach((a, k) => { a.rotation.z = on && !still ? (i === 2 ? 2.4 + Math.sin(t * 4) * .5 : .5 + Math.sin(t * 2.4 + k * 2 + i) * .35) : .08; }); });
+    // clouds stream past while airborne
+    const cl = p.air; this.clouds.visible = cl > .02 || true; this.clouds.position.set(p.x, 0, 0);
+    this.clouds.children.forEach(c => { const d = c.userData; let x = ((d.x - (still ? 0 : t * 13) + 350) % 700 + 700) % 700 - 350; c.position.set(x, 92 + d.y + 30 * (1 - cl), d.z + 90 * (1 - cl)); c.material.opacity = .85 * ease(cl * 1.2) * clamp((350 - Math.abs(x)) / 90) + .0; });
+    // camera
+    this.yaw += (this.yawGoal - this.yaw) * (1 - Math.exp(-dt * 7));
+    const c = this.cam(T), cam = this.camera, off = V(c[0] - c[3], c[1] - c[4], c[2] - c[5]).multiplyScalar(this.dist).applyAxisAngle(V(0, 1, 0), this.yaw + (still ? 0 : Math.sin(t * .22) * .025)); const tgt = V(p.x + c[3], p.y + c[4], c[5]);
+    cam.position.copy(tgt).add(off); cam.position.y = Math.max(cam.position.y, 1.1); cam.fov = c[6]; if (this.mode === 'story') { const w = this.w, h = this.h; cam.setViewOffset(w, h, this.wide ? -w * .215 : 0, this.wide ? h * .02 : h * lerp(-.2, .12, span(T, -3.4, -2.2)), w, h); } cam.lookAt(tgt); cam.updateProjectionMatrix();
+    this.sky.position.copy(cam.position); this.sky.position.y = Math.min(cam.position.y, 30) * .0 + cam.position.y;
+    this.sun.target.position.set(p.x + 3, p.y, 0); this.sun.position.copy(this.sun.target.position).addScaledVector(SUN, 95);
+  }
+  resize() {
+    const el = this.canvas.parentElement; if (!el) return; const w = el.clientWidth, h = el.clientHeight; if (!w || !h) return; this.w = w; this.h = h;
+    this.renderer.setPixelRatio(Math.min(devicePixelRatio || 1, this.cap || 2)); this.renderer.setSize(w, h, false); this.camera.aspect = w / h;
+    const story = this.mode === 'story', wide = w > 900;
+    this.dist = story ? (wide ? clamp(1.25 * 1.6 / (w / h), 1.06, 1.6) : clamp(1.55 / (w / h) * .95, 1.2, 2.5)) : clamp(1.35 / (w / h) * 1.05, .9, 2);
+    this.wide = wide; if (!story) this.camera.clearViewOffset();
+  }
+  project(v) { const q = v.clone().project(this.camera); return { x: (q.x + 1) / 2 * this.w, y: (1 - q.y) / 2 * this.h, ok: q.z < 1 && q.z > -1 }; }
+  render(dt) { this.update(Math.min(dt, .05)); this.renderer.render(this.scene, this.camera); }
+}
+
+/* ---------------------------------------------------------------
+   Network globe. Radius 5. Coastlines: Natural Earth (public domain)
+---------------------------------------------------------------- */
+const GR = 5;
+const ll = (lon, lat, r = GR) => { const a = lon * Math.PI / 180, b = lat * Math.PI / 180; return V(Math.cos(b) * Math.cos(a) * r, Math.sin(b) * r, -Math.cos(b) * Math.sin(a) * r); };
+const LAKE = [[31.8, -.9], [31.7, .1], [32.6, .15], [33.2, .4], [34, .2], [34.2, -.3], [34.7, -.15], [34.1, -.6], [33.9, -1.4], [33.3, -2.1], [32.9, -2.5], [32.3, -2.35], [31.9, -2.7], [31.7, -2]];
+function landTexture(rings, k, box, W, H, detail) {
+  return canvasTexture(makeCanvas(W, H, g => {
+    const [w, s, e, n] = box, X = x => (x - w) / (e - w) * W, Y = y => (n - y) / (n - s) * H;
+    const sea = '#0c3f4e', land = '#3b7480';
+    g.fillStyle = sea; g.fillRect(0, 0, W, H);
+    g.beginPath();
+    for (const r of rings) { let x = 0, y = 0; for (let i = 0; i < r.length; i += 2) { x += r[i]; y += r[i + 1]; g[i ? 'lineTo' : 'moveTo'](X(x / k), Y(y / k)); } g.closePath(); }
+    const lw = W / (detail ? 2048 : 4096);
+    g.lineJoin = 'round'; for (const [a, b] of detail ? [[34, .05], [20, .07], [9, .1]] : [[8, .1]]) { g.strokeStyle = `rgba(140,205,212,${b})`; g.lineWidth = a * lw; g.stroke(); }
+    g.fillStyle = land; g.fill('evenodd');
+    g.save(); g.clip('evenodd'); const R = seeded(11); for (let i = 0; i < (detail ? 900 : 1600); i++) { g.fillStyle = `rgba(${R() > .5 ? '150,196,196' : '14,60,72'},.022)`; const q = (detail ? 90 : 46) * R() * lw * 1.6; g.beginPath(); g.ellipse(R() * W, R() * H, q * 1.7, q, R() * 3, 0, 7); g.fill(); } g.restore();
+    if (detail) { g.fillStyle = sea; g.beginPath(); LAKE.forEach((p, i) => g[i ? 'lineTo' : 'moveTo'](X(p[0]), Y(p[1]))); g.closePath(); g.fill(); }
+    g.strokeStyle = 'rgba(190,226,228,.55)'; g.lineWidth = (detail ? 1.6 : 1.4) * lw;
+    g.beginPath(); for (const r of rings) { let x = 0, y = 0; for (let i = 0; i < r.length; i += 2) { x += r[i]; y += r[i + 1]; const edge = detail && (Math.abs(x / k - w) < .03 || Math.abs(x / k - e) < .03 || Math.abs(y / k - s) < .03 || Math.abs(y / k - n) < .03); g[i && !edge ? 'lineTo' : 'moveTo'](X(x / k), Y(y / k)); } } g.stroke();
+    g.strokeStyle = 'rgba(190,226,228,.09)'; g.lineWidth = lw; const st = detail ? 5 : 15;
+    for (let x = Math.ceil(w / st) * st; x <= e; x += st) { g.beginPath(); g.moveTo(X(x), 0); g.lineTo(X(x), H); g.stroke(); } for (let y = Math.ceil(s / st) * st; y <= n; y += st) { g.beginPath(); g.moveTo(0, Y(y)); g.lineTo(W, Y(y)); g.stroke(); }
+  }));
+}
+const VIEWS = { all: { lon: 62, lat: 24, d: 17.2, tilt: 0 }, iberia: { lon: -3.6, lat: 38.4, d: 2.15, tilt: .62 }, china: { lon: 118.2, lat: 29.2, d: 3.0, tilt: .55 }, africa: { lon: 35.4, lat: -1.6, d: 1.35, tilt: .62 } };
+class GlobeScene {
+  constructor(canvas) {
+    this.canvas = canvas; this.time = 0; this.spin = 0; this.view = { ...VIEWS.all }; this.goal = 'all'; this.drag = [0, 0]; this.dragGoal = [0, 0]; this.mode = 'story';
+    const r = this.renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true }); r.toneMapping = THREE.ACESFilmicToneMapping; r.toneMappingExposure = 1.05;
+    const s = this.scene = new THREE.Scene(); this.camera = new THREE.PerspectiveCamera(34, 1, .02, 60);
+    const pm = new THREE.PMREMGenerator(r), es = new THREE.Scene(); es.add(makeSky(50)); s.environment = pm.fromScene(es, .03).texture;
+    this.key = new THREE.DirectionalLight('#fff0d2', 2.6); s.add(this.key, this.key.target); s.add(new THREE.HemisphereLight('#ffffff', '#6d8f96', .7));
+    const g = this.globe = new THREE.Group(); s.add(g);
+    const base = o => new THREE.MeshPhysicalMaterial({ roughness: .95, clearcoat: 0, specularIntensity: .25, envMapIntensity: .5, ...o });
+    const tex = landTexture(LAND.world, 10, [-180, -90, 180, 90], 4096, 2048); g.add(new THREE.Mesh(new THREE.SphereGeometry(GR, 128, 80), base({ map: tex })));
+    for (const k in LAND.regions) { // sharper coastlines where TUFFAIR flies
+      const { box: [w, so, e, n], rings } = LAND.regions[k], N = 48, rs = []; for (let i = 0; i <= N; i++) rs.push(Array.from({ length: N + 1 }, (_, j) => ll(lerp(w, e, i / N), lerp(so, n, j / N), GR * 1.0012)));
+      const geo = loft(rs, null, (i, j) => [i / N, j / N]), nn = geo.attributes.normal, pp = geo.attributes.position; for (let i = 0; i < pp.count; i++) { const q = V(pp.getX(i), pp.getY(i), pp.getZ(i)).normalize(); nn.setXYZ(i, q.x, q.y, q.z); }
+      const alpha = makeCanvas(256, 256, c => { c.fillStyle = '#000'; c.fillRect(0, 0, 256, 256); c.filter = 'blur(7px)'; c.fillStyle = '#fff'; c.fillRect(20, 20, 216, 216); });
+      g.add(new THREE.Mesh(geo, base({ map: landTexture(rings, 40, [w, so, e, n], 2048, Math.round(2048 * (n - so) / (e - w))), alphaMap: new THREE.CanvasTexture(alpha), transparent: true })));
+    }
+    this.lanes = new THREE.Group(); this.planes = new THREE.Group(); g.add(this.lanes, this.planes); this.model = buildAircraft(true); this.model.userData.props.forEach(h => { h.name = 'hub'; }); this.model.userData = {}; this.tracked = []; this.resize();
+  }
+  arc(a, b, lift) { const p = ll(a[0], a[1]).normalize(), q = ll(b[0], b[1]).normalize(), w = Math.acos(clamp(p.dot(q), -1, 1)); return u => { const k = Math.sin(w) || 1e-6, v = p.clone().multiplyScalar(Math.sin((1 - u) * w) / k).add(q.clone().multiplyScalar(Math.sin(u * w) / k)).normalize(); return v.multiplyScalar(GR * (1.004 + lift * Math.sin(Math.PI * u))); }; }
+  setLanes(flights, trunks, airports) {
+    this.lanes.clear(); const curve = (f, n) => new THREE.CatmullRomCurve3(Array.from({ length: n }, (_, i) => f(i / (n - 1))));
+    const ym = new THREE.MeshStandardMaterial({ color: PAINT.yellow, emissive: PAINT.yellow, emissiveIntensity: .45, roughness: .6 }), wm = new THREE.MeshStandardMaterial({ color: '#fff', emissive: '#fff', emissiveIntensity: .3, roughness: .6 });
+    this.fine = []; this.wide = [];
+    for (const t of trunks) { const m = new THREE.Mesh(new THREE.TubeGeometry(curve(this.arc(t[0], t[1], .16), 60), 90, .012, 8), wm); this.lanes.add(m); this.wide.push(m); }
+    this.fl = flights.map(f => { const fn = this.arc(f.from, f.to, .012 + Math.hypot(f.from[0] - f.to[0], f.from[1] - f.to[1]) * .0012); for (const [rad, set] of [[.0052, this.fine], [.028, this.wide]]) { const m = new THREE.Mesh(new THREE.TubeGeometry(curve(fn, 30), 40, rad, 8), ym); this.lanes.add(m); set.push(m); } return { ...f, fn }; });
+    this.pins = airports.map(a => { const p = ll(a.at[0], a.at[1], GR * 1.003), o = new THREE.Group(); o.position.copy(p); o.quaternion.setFromUnitVectors(V(0, 0, 1), p.clone().normalize()); const d = new THREE.Mesh(new THREE.CircleGeometry(.019, 28), new THREE.MeshBasicMaterial({ color: '#fff' })), d2 = new THREE.Mesh(new THREE.CircleGeometry(.0105, 24), new THREE.MeshBasicMaterial({ color: '#0a3340' })); d2.position.z = .0008; o.add(d, d2); this.lanes.add(o); return { ...a, o, p }; });
+  }
+  setPlanes(list) { // [{id, u, flight}]
+    while (this.planes.children.length < list.length) { const c = this.model.clone(); c.userData.hubs = []; c.traverse(o => { o.castShadow = false; if (o.name === 'hub') c.userData.hubs.push(o); }); this.planes.add(c); }
+    this.planes.children.forEach((c, i) => { const it = list[i]; c.visible = !!it; if (!it) return; const f = this.fl.find(q => q.id === it.flight); const u = clamp(it.u, .0005, .9995), p = f.fn(u), a = f.fn(Math.max(0, u - .004)), b = f.fn(Math.min(1, u + .004)); const up = p.clone().normalize(), x = b.sub(a).normalize(), z = x.clone().cross(up).normalize(), y = z.clone().cross(x); c.position.copy(p).addScaledVector(up, .006); c.quaternion.setFromRotationMatrix(new THREE.Matrix4().makeBasis(x, y, z)); c.userData.it = it; });
+    this.tracked = list;
+  }
+  look(k) { this.goal = k; this.dragGoal = [0, 0]; if (this.still) this.view = { ...VIEWS[k] }; }
+  resize() { const el = this.canvas.parentElement; if (!el) return; const w = el.clientWidth, h = el.clientHeight; if (!w || !h) return; this.w = w; this.h = h; this.renderer.setPixelRatio(Math.min(devicePixelRatio || 1, this.cap || 2)); this.renderer.setSize(w, h, false); this.camera.aspect = w / h; }
+  render(dt) {
+    dt = Math.min(dt, .05); this.time += dt; const v = this.view, g = VIEWS[this.goal], k = this.still ? 1 : 1 - Math.exp(-dt * 2.4);
+    const all = this.goal === 'all'; if (all && !this.still && !this.held) this.spin += dt * 1.6;
+    const sway = all ? Math.sin(this.spin * .035) * 34 : 0; v.lon += (g.lon + sway - v.lon) * k; v.lat += (g.lat - v.lat) * k; v.d *= Math.pow(g.d / v.d, k); v.tilt += (g.tilt - v.tilt) * k;
+    for (const i of [0, 1]) this.drag[i] += (this.dragGoal[i] - this.drag[i]) * (this.still ? 1 : 1 - Math.exp(-dt * 8));
+    const fit = Math.max(1.04, 1.1 / Math.max(.42, this.camera.aspect)), f = clamp((v.d - 3.2) / 9), ds = lerp(.18 * v.d / 2.2, 1, f);
+    const lon = v.lon + this.drag[0] * ds, lat = clamp(v.lat + this.drag[1] * ds, -70, 78), c = ll(lon, lat), up = c.clone().normalize(), east = V(0, 1, 0).cross(up).normalize(), north = up.clone().cross(east), d = v.d * fit;
+    const tgt = c.clone().multiplyScalar(1 - f), cam = this.camera; cam.position.copy(tgt).addScaledVector(up, Math.cos(v.tilt) * d).addScaledVector(north, -Math.sin(v.tilt) * d); cam.up.copy(north); cam.lookAt(tgt); cam.updateProjectionMatrix();
+    this.key.position.copy(tgt).addScaledVector(up, 10).addScaledVector(east, -9).addScaledVector(north, 7); this.key.target.position.copy(tgt);
+    this.fine.forEach(m => { m.visible = f < .5; }); this.wide.forEach(m => { m.visible = f >= .5; });
+    const ps = lerp(.0042 * v.d / 2.2, .021, f); this.planes.children.forEach(p => { p.scale.setScalar(ps); p.userData.hubs.forEach(h => { h.rotation.x = this.time * 20; }); });
+    this.pins.forEach(p => p.o.scale.setScalar(lerp(v.d / 2.3, 3.2, f))); this.far = f;
+    this.renderer.render(this.scene, cam);
+  }
+  project(p) { const q = p.clone().project(this.camera), n = p.clone().normalize(), vis = n.dot(this.camera.position.clone().sub(p).normalize()) > .08; return { x: (q.x + 1) / 2 * this.w, y: (1 - q.y) / 2 * this.h, ok: vis && Math.abs(q.x) < 1 && Math.abs(q.y) < 1 }; }
+}
+
+/* ---------------------------------------------------------------
+   Sample day. Times are minutes after 00:00 UTC. Every figure shown
+   in the control room is computed from these records.
+---------------------------------------------------------------- */
+const AIRPORTS = {
+  ZAZ: { name: 'Zaragoza', at: [-1.04, 41.67], reg: 'iberia' }, VIT: { name: 'Vitoria', at: [-2.72, 42.88], reg: 'iberia' }, VLC: { name: 'Valencia', at: [-.48, 39.49], reg: 'iberia' },
+  SVQ: { name: 'Seville', at: [-5.89, 37.42], reg: 'iberia' }, TNG: { name: 'Tangier', at: [-5.92, 35.73], reg: 'iberia' },
+  NGB: { name: 'Ningbo', at: [121.46, 29.83], reg: 'china' }, ZUH: { name: 'Zhuhai', at: [113.38, 22.01], reg: 'china' }, WUX: { name: 'Wuxi', at: [120.43, 31.49], reg: 'china' }, YNT: { name: 'Yantai', at: [120.99, 37.66], reg: 'china' },
+  EDL: { name: 'Eldoret', at: [35.24, .40], reg: 'africa' }, MWZ: { name: 'Mwanza', at: [32.93, -2.44], reg: 'africa' }, JRO: { name: 'Kilimanjaro', at: [37.07, -3.43], reg: 'africa' },
+};
+const REGIONS = { all: 'Whole network', iberia: 'Spain and Morocco', china: 'East China', africa: 'East Africa' };
+const TRUNKS = [['ZAZ', 'NGB'], ['SVQ', 'EDL'], ['EDL', 'ZUH']];
+const LEGS = [ // std / sta are scheduled; late is minutes behind on arrival
+  { id: 'TUF 214', ac: 'Aircraft 1', from: 'ZAZ', to: 'TNG', std: 505, sta: 600 }, { id: 'TUF 215', ac: 'Aircraft 1', from: 'TNG', to: 'SVQ', std: 630, sta: 665 }, { id: 'TUF 216', ac: 'Aircraft 1', from: 'SVQ', to: 'VIT', std: 695, sta: 770 },
+  { id: 'TUF 221', ac: 'Aircraft 2', from: 'VIT', to: 'VLC', std: 515, sta: 570 }, { id: 'TUF 222', ac: 'Aircraft 2', from: 'VLC', to: 'ZAZ', std: 600, sta: 635 }, { id: 'TUF 223', ac: 'Aircraft 2', from: 'ZAZ', to: 'VIT', std: 665, sta: 695 },
+  { id: 'TUF 341', ac: 'Aircraft 3', from: 'NGB', to: 'ZUH', std: 455, sta: 595, late: 17 }, { id: 'TUF 342', ac: 'Aircraft 3', from: 'ZUH', to: 'WUX', std: 625, sta: 765 },
+  { id: 'TUF 351', ac: 'Aircraft 4', from: 'WUX', to: 'YNT', std: 550, sta: 635 }, { id: 'TUF 352', ac: 'Aircraft 4', from: 'YNT', to: 'NGB', std: 665, sta: 770 },
+  { id: 'TUF 461', ac: 'Aircraft 5', from: 'EDL', to: 'MWZ', std: 545, sta: 595 }, { id: 'TUF 462', ac: 'Aircraft 5', from: 'MWZ', to: 'JRO', std: 625, sta: 680 },
+];
+const SHIPMENTS = [ // road: van minutes to the door, due: promised by
+  { id: 'TA-4471', what: 'Landing-gear actuator', kind: 'Aircraft part', leg: 'TUF 214', road: 25, due: 675, kg: 86, so: 'SO 10231', to: 'Maintenance hangar, Tangier' },
+  { id: 'TA-4472', what: 'Insulin, 40 cartons', kind: 'Pharma', leg: 'TUF 214', road: 55, due: 690, kg: 212, so: 'SO 10232', to: 'Hospital pharmacy, Tétouan', temp: 4.6 },
+  { id: 'TA-4475', what: 'Brake control modules', kind: 'Auto part', leg: 'TUF 215', road: 30, due: 735, kg: 340, so: 'SO 10236', to: 'Assembly plant, Seville' },
+  { id: 'TA-4480', what: 'Brake calipers', kind: 'Auto part', leg: 'TUF 221', road: 20, due: 640, kg: 410, so: 'SO 10240', to: 'Assembly plant, Valencia' },
+  { id: 'TA-4481', what: 'Vaccines, 12 cool boxes', kind: 'Pharma', leg: 'TUF 221', road: 35, due: 645, kg: 148, so: 'SO 10241', to: 'Regional clinic, Valencia', temp: 5.1 },
+  { id: 'TA-4482', what: 'Hydraulic pump', kind: 'Aircraft part', leg: 'TUF 221', road: 25, due: 640, kg: 47, so: 'SO 10242', to: 'Maintenance hangar, Valencia' },
+  { id: 'TA-4486', what: 'Wiring harnesses', kind: 'Auto part', leg: 'TUF 222', road: 20, due: 710, kg: 295, so: 'SO 10247', to: 'Assembly plant, Zaragoza' },
+  { id: 'TA-4487', what: 'Asthma inhalers, 30 cartons', kind: 'Pharma', leg: 'TUF 222', road: 35, due: 705, kg: 120, so: 'SO 10248', to: 'Pharmacy depot, Zaragoza', temp: 6.2 },
+  { id: 'TA-4488', what: 'Nose-wheel tyres', kind: 'Aircraft part', leg: 'TUF 222', road: 15, due: 690, kg: 102, so: 'SO 10249', to: 'Line maintenance, Zaragoza' },
+  { id: 'TA-4502', what: 'Turbine blade set', kind: 'Aircraft part', leg: 'TUF 341', road: 30, due: 650, kg: 124, so: 'SO 10260', to: 'Engine shop, Zhuhai' },
+  { id: 'TA-4503', what: 'Fuel pump sensors', kind: 'Auto part', leg: 'TUF 341', road: 45, due: 700, kg: 96, so: 'SO 10261', to: 'Assembly plant, Zhongshan' },
+  { id: 'TA-4507', what: 'Antibody therapy, 6 boxes', kind: 'Pharma', leg: 'TUF 342', road: 40, due: 850, kg: 72, so: 'SO 10266', to: 'Cancer centre, Wuxi', temp: 3.9 },
+  { id: 'TA-4510', what: 'Cockpit display unit', kind: 'Aircraft part', leg: 'TUF 351', road: 20, due: 720, kg: 31, so: 'SO 10270', to: 'Line maintenance, Yantai' },
+  { id: 'TA-4520', what: 'Blood plasma, 8 boxes', kind: 'Pharma', leg: 'TUF 461', road: 25, due: 655, kg: 64, so: 'SO 10281', to: 'Referral hospital, Mwanza', temp: 4.2 },
+  { id: 'TA-4521', what: 'Avionics cooling fan', kind: 'Aircraft part', leg: 'TUF 461', road: 35, due: 690, kg: 18, so: 'SO 10282', to: 'Charter operator, Mwanza' },
+  { id: 'TA-4524', what: 'Gearbox bearings', kind: 'Auto part', leg: 'TUF 462', road: 30, due: 765, kg: 58, so: 'SO 10285', to: 'Truck depot, Arusha' },
+];
+const DAY0 = 580, DAY1 = 730, HANDLE = 15, FAST = 5;   // 09:40 to 12:10; ramp-to-van minutes, normal and priority
+const S = { now: DAY0, speed: 20, playing: true, fix: false, region: 'all', turn: 'TUF 341', ship: 'TA-4502', filter: 'All', find: '', what: { turn: 30, leg: 'TUF 222', delay: 0, van: false } };
+
+function plan(o = {}) { // o: turn length, extra delay on one flight, vans at every stand, priority unload
+  const turn = o.turn || 30, last = {}, legs = {};
+  for (const l of LEGS) { const p = last[l.ac], etd = p ? Math.max(l.std, p.eta + turn) : l.std, eta = etd + (l.sta - l.std) + (l.late || 0) + (o.leg === l.id ? o.delay || 0 : 0); legs[l.id] = last[l.ac] = { ...l, etd, eta }; }
+  const ships = SHIPMENTS.map(s => { const l = legs[s.leg], fast = o.van || (o.fix && s.id === 'TA-4502'), van = l.eta + (fast ? FAST : HANDLE), eta = van + s.road; return { ...s, l, van, eta, gap: s.due - eta, late: eta > s.due, fast }; });
+  const seq = Object.values(legs), turns = seq.map((l) => { const n = seq.find(q => q.ac === l.ac && q.std > l.std); return n && { id: l.id, next: n.id, ac: l.ac, at: l.to, on: l.eta, off: n.etd, plan: l.sta, mins: turn }; }).filter(Boolean).sort((a, b) => a.on - b.on);
+  return { legs, ships, turns };
+}
+const live = () => plan({ fix: S.fix });
+const hm = m => { m = Math.round(m); return String(Math.floor(m / 60) % 24).padStart(2, '0') + ':' + String(((m % 60) + 60) % 60).padStart(2, '0'); };
+const mins = m => { m = Math.max(0, Math.ceil(m)); return m < 60 ? m + ' min' : Math.floor(m / 60) + ' h ' + String(m % 60).padStart(2, '0'); };
+const city = c => AIRPORTS[c].name;
+function stage(s, t) { return t >= s.eta ? 'Delivered' : t >= s.van ? 'On the van' : t >= s.l.eta ? 'Being unloaded' : t >= s.l.etd ? 'In the air' : 'Waiting to load'; }
+const TURN_STEPS = [['Parking and opening up', 0, 4], ['Unloading', 4, 14], ['Swapping vans', 14, 16.5], ['Loading', 16.5, 26], ['Closing up', 26, 30]];
+const turnState = (t, now) => now < t.on ? 'Lands in ' + mins(t.on - now) : now >= t.off ? 'Gone at ' + hm(t.off) : TURN_STEPS.find(q => (now - t.on) / t.mins * 30 < q[2])[0];
+
+/* ---------------------------------------------------------------
+   Page logic: scroll story, control room views, answers
+---------------------------------------------------------------- */
+const $ = id => document.getElementById(id), qa = (s, r = document) => [...r.querySelectorAll(s)];
+const esc = s => String(s).replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
+const calm = matchMedia('(prefers-reduced-motion:reduce)').matches;
+/* update in place, so a button is never swapped out under a click or loses focus */
+function patch(a, b) {
+  const A = [...a.childNodes], B = [...b.childNodes];
+  B.forEach((n, i) => {
+    const o = A[i]; if (!o) return a.append(n);
+    if (o.nodeName !== n.nodeName) return o.replaceWith(n);
+    if (n.nodeType !== 1) { if (o.data !== n.data) o.data = n.data; return; }
+    for (const t of [...o.attributes]) if (!n.hasAttribute(t.name)) o.removeAttribute(t.name);
+    for (const t of n.attributes) if (o.getAttribute(t.name) !== t.value) o.setAttribute(t.name, t.value);
+    patch(o, n);
+  });
+  A.slice(B.length).forEach(n => n.remove());
+}
+const html = (id, h) => { const e = $(id); if (e._h === h) return; e._h = h; const t = document.createElement('template'); t.innerHTML = h; patch(e, t.content); };
+const text = (id, t) => { const e = $(id); if (e.textContent !== t) e.textContent = t; };
+let ramp = null, globe = null, view = 'home', toastT;
+const toast = t => { $('toast').textContent = t; $('toast').hidden = false; clearTimeout(toastT); toastT = setTimeout(() => { $('toast').hidden = true; }, 3800); };
+const WARN = '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path fill="#c2371f" d="M12 2 23 21H1z"/><path fill="#fff" d="M11 9h2v6h-2zM11 16.8h2v2h-2z"/></svg>', TICK = '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#0f4a5a"/><path d="m7 12 3.4 3.5L17 9" fill="none" stroke="#fff" stroke-width="2.4"/></svg>';
+
+/* ---------- story ---------- */
+const STORY = [
+  [-2.7, 'The crew knows before you do', 'FlightAware has TUF 221 minutes out. The ramp crew and both vans get their call time now, not when the wheels touch.'],
+  [-.15, 'Wheels stop, the clock starts', 'The landing time arrives by itself, so nobody types it in. From here every step is measured against your 30 minutes.'],
+  [4, 'Every part is scanned off', 'One scan updates the Odoo order and the customer’s ETA. The freight with the least time to spare comes off first.'],
+  [13.8, 'One van leaves, the next is there', 'Both drivers were timed to the aircraft. The first is already on the road to the clinic, the hangar and the plant.'],
+  [16.6, 'The next load goes on', 'What is due first at the next stop goes on last, so it is the first thing off when the doors open again.'],
+  [26, 'Doors shut, propellers turning', 'If a turnaround is going to run over, you hear about it early enough to do something about it.'],
+  [30.3, 'Gone', 'The next station has its ETA. So does the person waiting for the part.']];
+const STEPS = [['Land', -1.4, '09:30'], ['Unload', 6.1, '4 min'], ['Swap vans', 15, '14 min'], ['Load', 19.6, '17 min'], ['Gone', 31.4, '30 min']];
+const MAP = [[0, -4], [.05, -3.85], [.2, 0], [.86, 30], [1, 34]];
+const toT = s => { for (let i = 1; i < MAP.length; i++) if (s <= MAP[i][0]) return lerp(MAP[i - 1][1], MAP[i][1], (s - MAP[i - 1][0]) / (MAP[i][0] - MAP[i - 1][0])); return 34; };
+const toS = T => { for (let i = 1; i < MAP.length; i++) if (T <= MAP[i][1]) return lerp(MAP[i - 1][0], MAP[i][0], (T - MAP[i - 1][1]) / (MAP[i][1] - MAP[i - 1][1])); return 1; };
+const storyScroll = () => { const r = $('story').getBoundingClientRect(); return clamp(-r.top / (r.height - innerHeight)); };
+$('track').innerHTML = STEPS.map((s, i) => `<button data-s="${i}">${s[0]}<small>${s[2]}</small><i></i></button>`).join('');
+const EDGE = [-4, 4, 14, 16.5, 26, 34];
+let auto = null;
+const stopAuto = () => { if (auto) { cancelAnimationFrame(auto.id); auto = null; } $('play').textContent = 'Watch one turnaround'; };
+function playTo(target, speed) { // speed in story-minutes per second
+  stopAuto(); const sec = $('story'), H = sec.offsetHeight - innerHeight, top = sec.offsetTop; let T = toT(storyScroll()), prev = performance.now(); auto = {};
+  const go = n => { T += (n - prev) / 1000 * speed * (T < 0 ? .75 : 1); prev = n; if (T >= target) { scrollTo(0, top + toS(target) * H); auto = null; return; } scrollTo(0, top + toS(T) * H); auto.id = requestAnimationFrame(go); }; auto.id = requestAnimationFrame(go);
+}
+$('play').onclick = () => { if (calm) scrollTo(0, $('story').offsetTop + toS(6) * ($('story').offsetHeight - innerHeight)); else playTo(33.4, 1.15); };
+for (const e of ['wheel', 'touchstart', 'keydown', 'pointerdown']) addEventListener(e, ev => { if (auto && !(ev.target.closest && ev.target.closest('#play'))) stopAuto(); }, { passive: true });
+$('track').onclick = e => { const b = e.target.closest('button'); if (b) scrollTo({ top: $('story').offsetTop + toS(STEPS[b.dataset.s][1]) * ($('story').offsetHeight - innerHeight), behavior: calm ? 'auto' : 'smooth' }); };
+function storyUI() {
+  const T = ramp && ramp.mode === 'story' ? ramp.T : toT(storyScroll()), intro = T < -2.9;
+  $('hero').classList.toggle('off', !intro); $('hud').classList.toggle('off', T < -2.7);
+  let k = -1; STORY.forEach((s, i) => { if (T >= s[0]) k = i; }); $('cap').classList.toggle('off', k < 0);
+  if (k >= 0 && $('cap')._k !== k) { $('cap')._k = k; $('cap').children[0].textContent = STORY[k][1]; $('cap').children[1].textContent = STORY[k][2]; }
+  const m = clamp(T, 0, 30); text('clk', T < 0 ? '−' + clockOf(-T * 1.5) : clockOf(m)); text('clkl', T < 0 ? 'to landing' : T >= 30 ? 'and away' : 'on the ground');
+  qa('button', $('track')).forEach((b, i) => { b.classList.toggle('now', T >= EDGE[i] && (T < EDGE[i + 1] || i === 4)); b.lastChild.style.transform = `scaleX(${clamp((T - EDGE[i]) / (EDGE[i + 1] - EDGE[i]))})`; });
+  $('top').classList.toggle('solid', !intro || scrollY > $('story').offsetHeight * .1);
+}
+const clockOf = m => { const s = Math.floor(m * 60 + .001); return String(Math.floor(s / 60)).padStart(2, '0') + ':' + String(s % 60).padStart(2, '0'); };
+const KIND = ['Pharma', 'Aircraft part', 'Auto part'];
+function cargoTag() {
+  const el = $('tag'); if (!ramp) return; const host = ramp.mode === 'story' ? qa('.stage')[0] : $('rampRoom'); if (el.parentElement !== host) host.append(el);
+  const a = ramp.active, story = ramp.mode === 'story'; let s = null;
+  if (a) { const P = live(), kind = (a.set === 'in' ? KIND : [KIND[2], KIND[0], KIND[1]])[a.i]; const t = P.turns.find(q => q.id === (story ? 'TUF 221' : S.turn)); const leg = a.set === 'in' ? t.id : t.next; s = P.ships.find(q => q.leg === leg && q.kind === kind); }
+  const p = s && ramp.project(a.g.position.clone().add(V(0, 1.45, 0))); const show = !!p && p.ok && p.x > (story && innerWidth > 900 ? innerWidth * .32 : 10) && p.x < ramp.w - 200 && p.y > 110;
+  el.classList.toggle('off', !show); if (!show) return;
+  const h = `<b>${esc(s.what)}</b>${s.temp ? s.temp + ' °C, ' : ''}due ${hm(s.due)}`; if (el._h !== h) { el._h = h; el.innerHTML = h; } el.style.transform = `translate(${p.x - 20}px,${p.y - 78}px)`;
+}
+
+/* ---------- static bits ---------- */
+$('rec').innerHTML = [['Promised by', '10:45', 'o', 'Odoo'], ['Customer', 'Regional clinic, Valencia', 'o', 'Odoo'], ['Landed', '09:30, on schedule', 'f', 'FlightAware'], ['Scanned off', '09:37, first of three', 's', 'Ramp scan'], ['Box temperature', '5.1 °C, inside 2 to 8', 's', 'Box sensor'], ['Arrives', '10:20', 's', 'Worked out from all three']].map(r => `<div><dt>${r[0]}</dt><dd>${r[1]}</dd><span class="from ${r[2]}">${r[3].startsWith('Worked') ? '' : '<i class="dot"></i>'}${r[3]}</span></div>`).join('');
+{ // days counted from 29 December 2026
+  const N = 154, pc = d => (d / N * 100).toFixed(2) + '%';
+  $('gantt').innerHTML = `<div class="months">${[['January', 3], ['February', 34], ['March', 62], ['April', 93], ['May', 123]].map(m => `<span style="left:${pc(m[1])}">${m[0]}</span>`).join('')}</div>` +
+    [['Launch features, ready to test', 0, 34, 'y', 'Tracking, live ETAs, turnaround clock, late alerts'], ['Full core platform, 60 days', 0, 60, '', 'What-if planning, questions, results by customer'], ['Launch', 27, 41, 'y', 'Late January to early February'], ['<span>Pilots, 30 to 90 days</span>', 41, 131, 'h', ''], ['Fine-tune', 123, 154, '', '']].map(r => `<div class="gr"><b class="${r[3]}" style="left:${pc(r[1])};width:${pc(r[2] - r[1])}">${r[0]}</b>${r[4] ? `<em style="left:calc(${pc(r[2])} + 14px)">${r[4]}</em>` : ''}</div>`).join('');
+}
+qa('[data-go]').forEach(b => { b.onclick = () => { stopAuto(); $(b.dataset.go).scrollIntoView({ behavior: calm ? 'auto' : 'smooth' }); }; });
+const regBtns = () => Object.entries(REGIONS).map(([k, n]) => `<button class="chip" data-r="${k}" aria-pressed="${S.region === k}">${n}</button>`).join('');
+function setRegion(k) { S.region = k; html('homeRegs', regBtns()); html('roomRegs', regBtns()); if (globe) globe.look(k); }
+for (const id of ['homeRegs', 'roomRegs']) $(id).onclick = e => { const b = e.target.closest('button'); if (b) setRegion(b.dataset.r); };
+
+/* ---------- control room ---------- */
+const VIEW = [['network', 'Network'], ['turnarounds', 'Turnarounds'], ['shipments', 'Shipments'], ['connections', 'Connections'], ['what-if', 'What if'], ['ask', 'Ask'], ['results', 'Results']];
+const margin = g => g < 0 ? `<span class="bad">${-g} min late</span>` : `${g} min spare`;
+function drawBar() {
+  text('now', hm(S.now)); const r = $('scrub'); if (document.activeElement !== r || S.playing) r.value = S.now; r.style.setProperty('--p', (S.now - DAY0) / (DAY1 - DAY0) * 100 + '%');
+  html('pp', S.playing ? '<svg viewBox="0 0 16 16"><path d="M3 2h4v12H3zM9 2h4v12H9z"/></svg>' : '<svg viewBox="0 0 16 16"><path d="M4 1.5 14 8 4 14.500z"/></svg>'); $('pp').setAttribute('aria-label', S.playing ? 'Pause the sample day' : 'Play the sample day');
+}
+function drawNetwork(P) {
+  const late = P.ships.filter(s => s.late), up = Object.values(P.legs).filter(l => S.now >= l.etd && S.now < l.eta), grd = P.turns.filter(t => S.now >= t.on && S.now < t.off), done = P.ships.filter(s => S.now >= s.eta).length;
+  text('nh', late.length ? (late.length === 1 ? 'One delivery needs a decision' : late.length + ' deliveries need a decision') : 'Every delivery is on time');
+  html('kp', `<div><output>${P.ships.length - late.length}<small> of ${P.ships.length}</small></output><span>on time</span></div><div><output>${up.length}</output><span>in the air, ${grd.length} on a ramp</span></div><div><output>${done}</output><span>delivered so far</span></div>`);
+  const s = P.ships.find(q => q.id === 'TA-4502'), gone = S.now >= s.l.eta;
+  $('alert').classList.toggle('done', S.fix);
+  html('alert', S.fix ? `<h3>${TICK}Turbine blades will make it</h3><p>TA-4502 comes off first in Zhuhai and goes straight to a waiting van. New ETA ${hm(s.eta)}, ${s.gap} minutes before the promise.</p><button class="lnk" data-a="undo">Undo</button>`
+    : gone ? `<h3>${WARN}Turbine blades will be late</h3><p>TUF 341 landed at ${hm(s.l.eta)} before anyone approved the change, so TA-4502 arrives at ${hm(s.eta)}, ${-s.gap} minutes after the promise.</p><button class="btn s" data-a="rewind">Go back to 09:40</button>`
+    : `<h3>${WARN}Turbine blades, ${-s.gap} min late</h3><p>TUF 341 is 17 minutes behind into Zhuhai. Take <span style="white-space:nowrap">TA-4502</span> off first and have a van at the stand: that saves ${HANDLE - FAST} minutes and it arrives at ${hm(s.eta - HANDLE + FAST)}.</p><div class="acts"><button class="btn s" data-a="fix">Approve</button><button class="lnk" data-a="see">See the shipment</button></div>`);
+  html('fl', Object.values(P.legs).filter(l => S.now < l.eta + 8 && S.now > l.etd - 60).sort((a, b) => a.eta - b.eta).slice(0, 6).map(l => { const u = clamp((S.now - l.etd) / (l.eta - l.etd)), d = l.eta - l.sta; return `<li><button data-f="${l.id}"><span class="num">${l.id}</span><span>${city(l.from)} to ${city(l.to)}</span><span class="num ${d > 5 ? 'bad' : ''}">${S.now >= l.eta ? 'Landed' : hm(l.eta)}${d > 5 ? ' (+' + Math.round(d) + ')' : ''}</span><u><i style="width:${(u * 100).toFixed(1)}%"></i></u></button></li>`; }).join(''));
+}
+$('alert').onclick = e => { const a = e.target.closest('[data-a]'); if (!a) return; const k = a.dataset.a; if (k === 'fix') { S.fix = true; toast('Approved. Ramp crew and van in Zhuhai have the change.'); } if (k === 'undo') { S.fix = false; toast('Change undone.'); } if (k === 'rewind') S.now = DAY0; if (k === 'see') { S.ship = 'TA-4502'; location.hash = 'shipments'; } draw(); };
+$('fl').onclick = e => { const b = e.target.closest('button'); if (b) setRegion(AIRPORTS[LEGS.find(l => l.id === b.dataset.f).from].reg); };
+const G0 = 560, G1 = 735, gx = m => (clamp((m - G0) / (G1 - G0)) * 100).toFixed(2) + '%';
+function drawTurns(P) {
+  const t = P.turns.find(q => q.id === S.turn), m = S.now - t.on, over = t.off - t.plan - 30;
+  html('rinfo', `<h3>${city(t.at)}, ${t.ac}</h3><p>${t.id} in, ${t.next} out</p><p><b>${turnState(t, S.now)}</b></p>`);
+  text('rclk', m < 0 ? '−' + clockOf(-m) : clockOf(Math.min(m, t.mins))); text('rclkl', m < 0 ? 'to landing' : m >= t.mins ? 'turned and gone' : `of ${t.mins}:00`);
+  if (ramp && ramp.mode === 'room') ramp.goal = clamp(m < 0 ? m / 4 : m, -4, 34);
+  html('tg', `<div class="ax"><div></div><div>${[570, 600, 630, 660, 690, 720].map(h => `<span class="num" style="left:${gx(h)}">${hm(h)}</span>`).join('')}</div></div>` + P.turns.map(q => { const f = clamp((S.now - q.on) / q.mins), dl = Math.round(q.on - q.plan); return `<button class="tr" data-t="${q.id}" aria-pressed="${q.id === S.turn}"><span><b>${city(q.at)}</b><small>${q.id} to ${q.next}</small></span><span class="ln">${dl > 3 ? `<span class="pl" style="left:${gx(q.plan)};width:calc(${gx(q.plan + 30)} - ${gx(q.plan)})"></span>` : ''}<em style="left:${gx(q.on)};width:calc(${gx(q.off)} - ${gx(q.on)})"><i style="width:${f * 100}%"></i></em><q style="left:${gx(q.off)}">${turnState(q, S.now)}${dl > 3 ? `, <span class="bad">${dl} min behind plan</span>` : ''}</q></span></button>`; }).join('') + `<div class="nowl"><i style="left:${gx(S.now)}"></i></div>`);
+}
+$('tg').onclick = e => { const b = e.target.closest('[data-t]'); if (b) { S.turn = b.dataset.t; if (ramp) { const t = live().turns.find(q => q.id === S.turn), m = S.now - t.on; ramp.T = ramp.goal = clamp(m < 0 ? m / 4 : m, -4, 34); ramp.yawGoal = 0; } draw(); } };
+$('tools').innerHTML = ['All', 'Late', 'Pharma', 'Aircraft part', 'Auto part'].map(f => `<button class="chip" data-f="${f}">${{ 'Aircraft part': 'Aircraft parts', 'Auto part': 'Auto parts' }[f] || f}</button>`).join('') + '<input id="find" type="search" placeholder="Part, order or city" aria-label="Search shipments">';
+$('tools').onclick = e => { const b = e.target.closest('button'); if (b) { S.filter = b.dataset.f; draw(); } }; $('find').oninput = e => { S.find = e.target.value; draw(); };
+function drawShips(P) {
+  qa('#tools button').forEach(b => b.setAttribute('aria-pressed', b.dataset.f === S.filter)); const q = S.find.trim().toLowerCase();
+  const list = P.ships.filter(s => (S.filter === 'All' || (S.filter === 'Late' ? s.late : s.kind === S.filter)) && (!q || [s.id, s.what, s.so, s.to, s.leg, s.kind, city(s.l.from), city(s.l.to)].join(' ').toLowerCase().includes(q))).sort((a, b) => a.gap - b.gap);
+  html('tb', list.map(s => `<tr data-id="${s.id}" class="${s.id === S.ship ? 'sel' : ''}"><td><button>${s.what}</button><small>${s.id}, ${s.to.split(', ')[1]}</small></td><td>${stage(s, S.now)}</td><td class="num">${s.leg}</td><td class="num">${hm(s.due)}</td><td class="num">${hm(s.eta)}</td><td>${margin(s.gap)}</td></tr>`).join('')); $('none').hidden = list.length > 0;
+  const s = P.ships.find(x => x.id === S.ship), n = S.now, L = s.l, inb = L.eta - L.sta;
+  const st = [['Order confirmed', '', `${s.so}, ${s.kg} kg`, 'o', 'Odoo', true], [`Left ${city(L.from)}`, hm(L.etd), L.id, 'f', 'FlightAware', n >= L.etd], [n >= L.eta ? `Landed in ${city(L.to)}` : `Lands in ${city(L.to)}`, hm(L.eta), inb > 3 ? `<span class="bad">${Math.round(inb)} min behind schedule</span>` : 'On schedule', 'f', 'FlightAware', n >= L.eta], [n >= s.van ? 'Scanned onto the van' : 'Onto the van', hm(s.van), s.fast ? 'Priority: first off, van at the stand' : `${HANDLE} min from landing`, 's', 'Ramp scan', n >= s.van], [n >= s.eta ? 'Signed for' : 'Delivered', hm(s.eta), s.to, 's', 'Van phone', n >= s.eta]];
+  const cur = st.findIndex(x => !x[5]);
+  let h = `<h3 style="font-size:22px">${s.what}</h3><p class="mut">${s.id}, ${s.kind.toLowerCase()}</p><p style="margin-top:12px"><b>Promised by ${hm(s.due)}. ${s.late ? `<span class="bad">Arrives ${hm(s.eta)}, ${-s.gap} min late.</span>` : `Arrives ${hm(s.eta)}, ${s.gap} min to spare.`}</b></p><ol class="jr">${st.map((x, i) => `<li class="${x[5] ? 'd' : i === cur ? 'c' : ''}"><b><span>${x[0]}</span><span class="num">${x[1]}</span></b><span>${x[2]}</span><br><span class="from ${x[3]}"><i class="dot"></i>${x[4]}</span></li>`).join('')}</ol>`;
+  if (s.id === 'TA-4502' && !S.fix && n < L.eta) h += '<button class="btn s" data-a="fix">Approve priority unload</button>';
+  if (s.temp) { const R = seeded(s.kg), pts = Array.from({ length: 40 }, (_, i) => s.temp + Math.sin(i / 5 + s.kg) * .45 + (R() - .5) * .3), last = pts[39]; pts[39] = s.temp; const y = v => 84 - (v - 1) / 8 * 80; h += `<div class="tmp"><b>${s.temp} °C, inside the 2 to 8 range</b><svg viewBox="0 0 320 92" preserveAspectRatio="none" role="img" aria-label="Box temperature stayed between 2 and 8 degrees"><rect x="0" y="${y(8)}" width="320" height="${y(2) - y(8)}" fill="#e3eef0"/><polyline fill="none" stroke="#0f4a5a" stroke-width="2" vector-effect="non-scaling-stroke" points="${pts.map((v, i) => i * 320 / 39 + ',' + y(v).toFixed(1)).join(' ')}"/></svg><span class="from s mut"><i class="dot"></i><span class="mut">Box sensor, last 2 hours</span></span></div>`; }
+  html('det', h);
+}
+$('tb').onclick = e => { const r = e.target.closest('tr'); if (r) { S.ship = r.dataset.id; draw(); if (innerWidth < 1080) $('det').scrollIntoView({ behavior: calm ? 'auto' : 'smooth', block: 'start' }); } };
+$('det').onclick = e => { if (e.target.closest('[data-a=fix]')) { S.fix = true; toast('Approved. Ramp crew and van in Zhuhai have the change.'); draw(); } };
+$('wl').innerHTML = LEGS.map(l => `<option value="${l.id}">${l.id}, ${city(l.from)} to ${city(l.to)}</option>`).join('');
+$('wt').oninput = e => { S.what.turn = +e.target.value; draw(); }; $('wd').oninput = e => { S.what.delay = +e.target.value; draw(); }; $('wl').onchange = e => { S.what.leg = e.target.value; if (!S.what.delay) S.what.delay = 30; draw(); }; $('wv').onchange = e => { S.what.van = e.target.checked; draw(); };
+$('wr').onclick = () => { S.what = { turn: 30, leg: 'TUF 222', delay: 0, van: false }; draw(); };
+function drawWhat(P) {
+  const w = S.what, Q = plan({ ...w, fix: S.fix }), a = P.ships.filter(s => !s.late).length, b = Q.ships.filter(s => !s.late).length; $('wt').value = w.turn; $('wd').value = w.delay; $('wl').value = w.leg; $('wv').checked = w.van; $('wt').style.setProperty('--p', (w.turn - 20) / 55 * 100 + '%'); $('wd').style.setProperty('--p', w.delay / 90 * 100 + '%');
+  text('wto', w.turn + ' min'); text('wdo', w.delay + ' min'); const avg = p => Math.round(p.ships.reduce((x, s) => x + s.gap, 0) / p.ships.length);
+  html('wb', `<div><output>${b} of ${Q.ships.length}</output><span>on time in this plan</span></div><div><output style="font-size:30px">${a} of ${P.ships.length}</output><span>on time today</span></div><div><output style="font-size:30px">${avg(Q)} min</output><span>average to spare, ${avg(P)} today</span></div>`);
+  const X = g => clamp(40 + g * .8, 0, 100); // zero line sits at 40%
+  html('wg', Q.ships.map((s, i) => { const x = X(s.gap), base = P.ships[i].gap; return `<div class="gap"><span title="${esc(s.what)}">${s.what}</span><u><i class="${s.gap < 0 ? 'n' : ''}" style="left:${Math.min(40, x)}%;width:${Math.max(.6, Math.abs(x - 40))}%"></i>${base !== s.gap ? `<s style="left:${X(base)}%"></s>` : ''}</u><span class="num ${s.gap < 0 ? 'bad' : ''}">${s.gap < 0 ? -s.gap + ' late' : s.gap}</span></div>`; }).join(''));
+}
+/* answers: a few plain patterns over the same records */
+const li = (P, a, f) => '<ul>' + a.map(s => `<li><button class="lnk" data-id="${s.id}">${s.what}</button><span>${f(s)}</span></li>`).join('') + '</ul>';
+function answer(q) {
+  const P = live(), t = q.toLowerCase(), n = S.now, id = (t.match(/\b(?:ta-?\s?)?(4\d{3})\b/) || [])[1];
+  const hit = P.ships.find(s => s.id === 'TA-' + id) || P.ships.find(s => s.what.toLowerCase().split(/[ ,]+/).filter(w => w.length > 4 && !/boxes|cartons/.test(w)).some(w => t.includes(w.replace(/s$/, '')))) ;
+  const late = P.ships.filter(s => s.late), fl = Object.values(P.legs).find(l => t.replace(/\s/g, '').includes(l.id.toLowerCase().replace(' ', '')));
+  if (hit) return `${hit.what} (${hit.id}): <b>${stage(hit, n).toLowerCase()}</b>. ${n >= hit.eta ? `It arrived at ${hm(hit.eta)}, promised by ${hm(hit.due)}.` : `It reaches ${esc(hit.to)} at ${hm(hit.eta)}, ${hit.late ? `<span class="bad">${-hit.gap} minutes after</span>` : `${hit.gap} minutes before`} the promise.`}${hit.temp ? ` The box is at ${hit.temp} °C.` : ''}` + li(P, [hit], s => s.leg);
+  if (fl) return `${fl.id} from ${city(fl.from)} to ${city(fl.to)} ${n >= fl.eta ? 'landed at ' + hm(fl.eta) : n >= fl.etd ? 'is in the air and lands at ' + hm(fl.eta) : 'leaves at ' + hm(fl.etd)}${fl.eta > fl.sta ? `, ${Math.round(fl.eta - fl.sta)} minutes behind schedule` : ', on schedule'}. On board:` + li(P, P.ships.filter(s => s.leg === fl.id), s => 'due ' + hm(s.due));
+  if (/pharma|cold|temperat|medic|cool/.test(t)) { const a = P.ships.filter(s => s.kind === 'Pharma'); return `All ${a.length} pharma shipments are between 2 and 8 °C.` + li(P, a, s => `${s.temp} °C, ${stage(s, n).toLowerCase()}`); }
+  if (/late|behind|risk|miss|overdue|on[- ]?time/.test(t)) return (late.length ? `${late.length} of ${P.ships.length} will be late unless something changes. ${P.ships.length - late.length} are on time.` : `None. All ${P.ships.length} deliveries are on time.`) + (late.length ? li(P, late, s => `${hm(s.eta)}, ${margin(s.gap)}`) : ' The tightest is:' + li(P, [...P.ships].sort((a, b) => a.gap - b.gap).slice(0, 1), s => margin(s.gap)));
+  if (/turn|ramp|ground|stand/.test(t)) { const g = P.turns.filter(x => n >= x.on && n < x.off), nx = P.turns.filter(x => n < x.on); return (g.length ? `${g.length === 1 ? 'One aircraft is' : g.length + ' aircraft are'} on a ramp now.` : 'No aircraft is on a ramp right now.') + '<ul>' + [...g, ...nx].slice(0, 4).map(x => `<li><b>${city(x.at)}</b><span>${turnState(x, n)}</span></li>`).join('') + '</ul>'; }
+  if (/air|flying|flight|where|land/.test(t)) { const a = Object.values(P.legs).filter(l => n >= l.etd && n < l.eta); return `${a.length} ${a.length === 1 ? 'flight is' : 'flights are'} in the air.` + '<ul>' + a.map(l => `<li><b>${l.id}, ${city(l.from)} to ${city(l.to)}</b><span>lands ${hm(l.eta)}</span></li>`).join('') + '</ul>'; }
+  if (/next|soon|deliver/.test(t)) return 'Next deliveries:' + li(P, P.ships.filter(s => s.eta > n).sort((a, b) => a.eta - b.eta).slice(0, 4), s => hm(s.eta) + ', ' + s.to.split(', ')[1]);
+  return 'This mock-up answers questions about late deliveries, shipments, flights, turnarounds and temperatures. Try “Where are the turbine blades?”';
+}
+const ask = q => { $('log').insertAdjacentHTML('beforeend', `<div class="me">${esc(q)}</div><div class="it">${answer(q)}</div>`); $('log').scrollTop = 1e6; };
+$('af').onsubmit = e => { e.preventDefault(); const q = $('aq').value.trim(); if (q) { ask(q); $('aq').value = ''; } };
+const SUG = ['How many deliveries are late?', 'Where are the turbine blades?', 'Which aircraft are on a ramp?', 'Is the cold chain holding?', 'What gets delivered next?']; $('sug').innerHTML = SUG.map(q => `<button class="chip">${q}</button>`).join(''); $('sug').onclick = e => { const b = e.target.closest('button'); if (b) ask(b.textContent); };
+$('log').onclick = e => { const b = e.target.closest('[data-id]'); if (b) { S.ship = b.dataset.id; S.filter = 'All'; S.find = $('find').value = ''; location.hash = 'shipments'; } };
+/* results: one invented month */
+const RUN = (() => { const R = seeded(90), out = [], why = ['Van not at the stand', 'Late paperwork', 'Loader not ready', 'Fuel']; for (let d = 1; d <= 30; d++) for (let k = 0; k < 4; k++) { const drift = 31.6 - d * .2, m = Math.round(drift + (R() + R() + R() - 1.5) * 7); out.push({ d, k, m, why: m > 30 ? why[Math.min(3, Math.floor(R() ** 1.7 * 4))] : '' }); } return out; })();
+const RUNOK = RUN.filter(r => r.m <= 30).length;
+function drawResults() {
+  const wk = (a, b) => { const q = RUN.filter(r => r.d >= a && r.d <= b); return Math.round(q.filter(r => r.m <= 30).length / q.length * 100); };
+  text('rh', `Inside 30 minutes: ${wk(1, 7)}% in the first week, ${wk(24, 30)}% in the last`);
+  const s = $('dots'), W = s.clientWidth, H = 320; if (!W || s._w === W) return; s._w = W; s.setAttribute('viewBox', `0 0 ${W} ${H}`); s.setAttribute('aria-label', `${RUN.length} turnarounds over 30 days; ${RUNOK} took 30 minutes or less`);
+  const x = d => 34 + (d - .5) / 30 * (W - 44), y = m => 286 - (m - 18) / 26 * 270;
+  s.innerHTML = [20, 25, 35, 40].map(m => `<line x1="34" x2="${W}" y1="${y(m)}" y2="${y(m)}" stroke="#e1dfd8"/><text x="0" y="${y(m) + 5}" font-size="13" fill="#4c6169">${m}</text>`).join('') + `<line x1="34" x2="${W}" y1="${y(30)}" y2="${y(30)}" stroke="#0a2a35" stroke-width="2"/><text x="0" y="${y(30) + 5}" font-size="14" font-weight="700" fill="#0a2a35">30</text>` + [1, 10, 20, 30].map(d => `<text x="${x(d)}" y="312" text-anchor="middle" font-size="13" fill="#4c6169">Day ${d}</text>`).join('') + RUN.map((r, i) => `<circle data-i="${i}" cx="${(x(r.d) + (r.k - 1.5) * Math.min(5, W / 190)).toFixed(1)}" cy="${y(r.m).toFixed(1)}" r="4.500" fill="${r.m > 30 ? '#c2371f' : '#0f4a5a'}" stroke="#fff" stroke-width="1.500"/>`).join('') + `<text x="${W - 4}" y="${y(40) - 8}" text-anchor="end" font-size="14" font-weight="600" fill="#c2371f">${RUN.length - RUNOK} ran over</text><text x="${W - 4}" y="${y(20) + 20}" text-anchor="end" font-size="14" font-weight="600" fill="#0f4a5a">${RUNOK} inside 30 minutes</text>`;
+}
+$('dots').onpointermove = e => { const r = $('dots').getBoundingClientRect(), k = r.width / $('dots').viewBox.baseVal.width || 1; let best = null, bd = 400; qa('circle', $('dots')).forEach(c => { const d = (c.cx.baseVal.value * k + r.left - e.clientX) ** 2 + (c.cy.baseVal.value + r.top - e.clientY) ** 2; if (d < bd) { bd = d; best = c; } }); const t = $('tip'); t.hidden = !best; if (best) { const o = RUN[best.dataset.i]; t.textContent = `Day ${o.d}: ${o.m} min${o.why ? '. ' + o.why : ''}`; t.style.left = Math.min(innerWidth - 230, e.clientX + 14) + 'px'; t.style.top = e.clientY - 44 + 'px'; } }; $('dots').onpointerleave = () => { $('tip').hidden = true; };
+{ const bar = (n, v, max, l) => `<div class="hb"><span>${n}</span><u><i style="width:${v / max * 100}%"></i></u><span class="num">${l}</span></div>`; $('bars').innerHTML = [['Pharma', 98], ['Aircraft parts', 96], ['Auto parts', 93]].map(r => bar(r[0], r[1], 100, r[1] + '%')).join(''); $('barn').textContent = 'This is the page to put in front of a pilot customer: their cargo, their promises, their numbers.'; const c = {}; RUN.forEach(r => { if (r.why) c[r.why] = (c[r.why] || 0) + 1; }); const a = Object.entries(c).sort((x, y) => y[1] - x[1]); $('why').innerHTML = a.map(r => bar(r[0], r[1], a[0][1], r[1])).join(''); qa('#why .hb').forEach(e => { e.style.gridTemplateColumns = 'minmax(110px,190px) 1fr 40px'; e.style.minHeight = '40px'; }); }
+
+/* ---------- connections ---------- */
+const C = { step: 'order', ship: 'TA-4472', late: 0, down: 'FlightAware', at: DAY0, resume: null };
+const SCN = [['order', 'An order comes in'], ['late', 'A flight runs late'], ['signed', 'The driver gets a signature'], ['down', 'A feed drops out']];
+const CSHIPS = SHIPMENTS.filter(s => plan().ships.find(q => q.id === s.id).eta <= 685);
+function setStep(k) {
+  C.step = k; S.playing = false; C.late = k === 'late' ? 25 : 0;
+  const s = plan({ fix: S.fix }).ships.find(q => q.id === C.ship); S.now = k === 'signed' ? s.eta : DAY0 + 5;
+  if (k === 'late' && S.now >= s.l.eta) C.ship = 'TA-4472'; C.at = S.now; draw();
+}
+$('scn').onclick = e => { const b = e.target.closest('button'); if (b) setStep(b.dataset.k); };
+const wireRow = (dir, on, state, label) => `<div class="wr ${dir} ${on ? 'on' : ''} ${state}"><span>${label}</span><i></i></div>`;
+function drawConn(P) {
+  const Q = plan({ fix: S.fix, leg: P.ships.find(s => s.id === C.ship).leg, delay: C.late }), s = Q.ships.find(q => q.id === C.ship), n = S.now, L = s.l, k = C.step, dn = k === 'down' ? C.down : '', fa = dn === 'FlightAware', od = dn === 'Odoo', done = n >= s.eta, landed = n >= L.eta, sent = done && !od;
+  html('scn', SCN.map(x => `<button data-k="${x[0]}" aria-pressed="${k === x[0]}">${x[1]}</button>`).join(''));
+  const hit = Q.ships.filter((q, i) => q.eta !== P.ships[i].eta).map(q => ({ ...q, was: P.ships.find(z => z.id === q.id) }));
+  const f = (a, b, c) => `<div><dt>${a}</dt><dd class="${c || ''}">${b}</dd></div>`, ago = Math.max(0, Math.round(n - C.at));
+  const say = { order: `Someone confirms ${s.so} in Odoo as they do today. The shipment appears here by itself, with the customer and the promised time. Nobody types it twice.`,
+    late: C.late ? `FlightAware moves the landing of ${L.id} by ${C.late} minutes. ${hit.length} ${hit.length === 1 ? 'ETA moves' : 'ETAs move'} with it${hit.some(q => q.late) ? `, and ${hit.filter(q => q.late).length === 1 ? 'one delivery now needs' : hit.filter(q => q.late).length + ' deliveries now need'} a decision.` : ', and every promise still holds.'}` : `${L.id} is on its scheduled time. Move the slider to make it late.`,
+    signed: `The customer signs on the driver’s phone at ${hm(s.eta)}. Odoo gets the time and the signature. If you bill on delivery, ${s.so} is ready to invoice right away.`,
+    down: fa ? 'FlightAware stops sending. The last known landing time stays on screen, marked as old, and the duty lead gets a text. The crew can type the landing time in until it is back.' : 'Odoo stops answering. The ramp and the vans carry on. Updates wait in a queue and go across in order when Odoo is back, so nothing is retyped.' }[k];
+  html('wire', `<p class="say" aria-live="polite">${say}</p>
+   <div class="sys o ${od ? 'x' : ''}"><h3><i class="dot"></i>Odoo</h3><span class="st">${od ? 'Not answering since ' + hm(C.at) : 'Connected'}</span><dl>${f('Sales order', s.so)}${f('Customer', s.to)}${f('Promised by', hm(s.due), 'num')}${f('Delivery', done ? (od ? 'Waiting for update' : 'Done, ' + hm(s.eta)) : 'Not delivered', sent ? 'hot' : '')}${f('Invoice', sent ? 'Ready to invoice' : 'Nothing to invoice', sent ? 'hot' : '')}</dl>${k === 'down' ? `<button class="btn o s" data-d="${od ? 'FlightAware' : 'Odoo'}">${od ? 'Drop FlightAware instead' : 'Drop Odoo instead'}</button>` : ''}</div>
+   <div class="ws">${wireRow('r', k === 'order', od ? 'cut' : '', 'Order and promise')}${wireRow('l', k === 'signed', od ? 'cut' : '', 'Delivered and signed')}</div>
+   <div class="sys room"><h3>TUFFAIR control room</h3><label for="cs" class="st">Following this shipment</label><select id="cs">${CSHIPS.map(q => `<option value="${q.id}"${q.id === C.ship ? ' selected' : ''}>${q.what}</option>`).join('')}</select><dl>${f('Now', stage(s, n))}${f('Flight', `${L.id}, ${city(L.from)} to ${city(L.to)}`)}${f(done ? 'Delivered' : 'ETA', hm(s.eta) + (fa && !landed ? ' <small>from the last known landing</small>' : ''), 'num' + (k === 'late' && C.late ? ' hot' : ''))}${f('Promise', s.late ? `<b class="lt">${-s.gap} min late</b>` : s.gap ? s.gap + ' min to spare' : 'Just on time')}</dl></div>
+   <div class="ws one">${wireRow('l', k === 'late', fa ? 'cut' : '', 'Landing time')}</div>
+   <div class="sys f ${fa ? 'x' : ''}"><h3><i class="dot"></i>FlightAware</h3><span class="st">${fa ? 'No update since ' + hm(C.at) : 'Connected'}</span><dl>${f('Flight', L.id, 'num')}${f('Scheduled', hm(L.sta), 'num')}${f(landed ? 'Landed' : 'Expected', hm(L.eta), 'num' + (k === 'late' && C.late ? ' hot' : ''))}</dl>${k === 'late' ? `<div class="fld"><label for="cl">Make it late<output>${C.late} min</output></label><input type="range" id="cl" min="0" max="45" step="5" value="${C.late}" style="--p:${C.late / 45 * 100}%"></div>` : ''}</div>
+   ${k === 'late' && hit.length ? `<div class="hit"><b>What moved</b>${hit.map(q => `<p><span>${q.what}</span><span class="num">${hm(q.was.eta)} to ${hm(q.eta)}</span><span class="${q.late ? 'bad' : 'mut'}">${q.late ? -q.gap + ' min late' : q.gap ? q.gap + ' min to spare' : 'Just on time'}</span></p>`).join('')}</div>` : ''}`);
+  const sel = $('cs'); if (sel && sel.value !== C.ship) sel.value = C.ship; const sl = $('cl'); if (sl && +sl.value !== C.late) sl.value = C.late;
+  const M = [[L.etd - 95, 'Odoo', 'Order confirmed, shipment created', 'o'], [L.etd, 'FlightAware', `${L.id} left ${city(L.from)}`, 'f']];
+  if (k === 'late' && C.late) M.push([n, 'FlightAware', `Landing moved to ${hm(L.eta)}`, 'f'], [n, 'Control room', `${hit.length} ${hit.length === 1 ? 'ETA' : 'ETAs'} worked out again`, '']);
+  if (dn) M.push([C.at, dn, 'Stopped sending. Duty lead told by text', fa ? 'f' : 'o']);
+  M.push([L.eta, 'FlightAware', `${L.id} landed in ${city(L.to)}`, 'f'], [s.van, 'Crew phone', 'Scanned onto the van', 's'], [s.eta, 'Driver phone', 'Signed for', 's'], [s.eta, 'To Odoo', 'Delivered, ready to invoice', 'o']);
+  html('msg', M.filter(m => m[0] <= n + .01).reverse().map(m => `<li><span class="num">${hm(m[0])}</span><span class="from ${m[3]}">${m[3] ? '<i class="dot"></i>' : ''}${m[1]}</span><b>${m[2]}</b></li>`).join(''));
+}
+$('wire').addEventListener('input', e => { if (e.target.id === 'cl') { C.late = +e.target.value; draw(); } });
+$('wire').addEventListener('change', e => { if (e.target.id === 'cs') { C.ship = e.target.value; if (C.step === 'signed') setStep('signed'); else { const s = plan().ships.find(q => q.id === C.ship); if (C.step === 'late' && s.l.eta <= S.now) { toast(`${s.leg} has already landed, so its time can’t move. Pick a shipment still in the air.`); C.late = 0; } draw(); } } });
+$('wire').addEventListener('click', e => { const b = e.target.closest('[data-d]'); if (b) { C.down = b.dataset.d; draw(); } });
+
+const DRAW = { connections: drawConn, network: drawNetwork, turnarounds: drawTurns, shipments: drawShips, 'what-if': drawWhat, results: drawResults };
+function draw() { if (view === 'home') return; drawBar(); if (DRAW[view]) DRAW[view](live()); }
+$('pp').onclick = () => { S.playing = !S.playing; draw(); }; $('scrub').oninput = e => { S.now = +e.target.value; draw(); };
+
+/* ---------- 3D wiring ---------- */
+const PINS = Object.entries(AIRPORTS).map(([k, a]) => { const e = document.createElement('div'); e.className = 'lbl pin'; e.textContent = a.name; $('pins').append(e); return { k, e }; }), TAGS = [];
+function overlay() {
+  const far = globe.far > .3; globe.pins.forEach((p, i) => { const q = globe.project(p.p), e = PINS[i].e, on = !far && q.ok; e.hidden = !on; if (on) e.style.transform = `translate(${q.x + 12}px,${q.y - 12}px)`; });
+  globe.planes.children.forEach((c, i) => { let e = TAGS[i]; if (!e) { e = TAGS[i] = document.createElement('div'); e.className = 'lbl fly'; $('pins').append(e); } const it = c.visible && c.userData.it, q = it && !far && globe.project(c.position); e.hidden = !(q && q.ok); if (!e.hidden) { if (e.textContent !== it.flight) e.textContent = it.flight; e.style.transform = `translate(${q.x - 32}px,${q.y - 48}px)`; } });
+}
+function flyPlanes() { const P = live(), L = Object.values(P.legs); globe.setPlanes(L.filter(l => S.now >= l.etd && S.now < l.eta).map(l => ({ flight: l.id, u: (S.now - l.etd) / (l.eta - l.etd) }))); }
+function dragOn(canvas, move, k) { let d = null; canvas.addEventListener('pointerdown', e => { d = [e.clientX, e.clientY]; if (globe) globe.held = canvas === globe.canvas; try { canvas.setPointerCapture(e.pointerId); } catch (x) {} }); canvas.addEventListener('pointermove', e => { if (!d) return; move(e.clientX - d[0], e.clientY - d[1], e.pointerType); d = [e.clientX, e.clientY]; }); for (const n of ['pointerup', 'pointercancel']) canvas.addEventListener(n, () => { d = null; if (globe) globe.held = false; }); }
+function place() { // one canvas per scene, moved to wherever it is needed
+  const room = view !== 'home'; if (ramp) { const h = room ? $('rampRoom') : $('rampHome'); ramp.mode = room ? 'room' : 'story'; if (room) { let g = h.querySelector('.gl'); if (!g) { g = document.createElement('div'); g.className = 'gl'; h.prepend(g); } g.append(ramp.canvas); } else h.append(ramp.canvas); ramp.resize(); }
+  if (globe) { const h = room ? $('globeRoom') : $('globeHome'); let g = h.querySelector(':scope>.gl'); if (!g) { g = document.createElement('div'); g.className = 'gl'; h.prepend(g); } g.append(globe.canvas); g.after($('pins')); globe.resize(); }
+}
+function route() {
+  const h = location.hash.slice(1), next = VIEW.some(v => v[0] === h) ? h : 'home', was = view; view = next; stopAuto(); $('site').hidden = next !== 'home'; $('room').hidden = next === 'home'; $('tip').hidden = true;
+  if (next !== was) scrollTo(0, 0); qa('.view').forEach(v => { v.hidden = v.dataset.v !== next; });
+  $('signs').innerHTML = VIEW.map(v => `<a href="#${v[0]}"${v[0] === next ? ' aria-current="page"' : ''}>${v[1]}</a>`).join('');
+  { const c = $('signs').querySelector('[aria-current]'); if (c) $('signs').scrollLeft = c.offsetLeft - 60; }
+  if (next !== 'home' && was === 'home') { S.now = DAY0; S.region = S.region || 'all'; }
+  if (next === 'connections' && was !== next) { C.resume = { playing: S.playing, now: was === 'home' ? DAY0 : S.now }; setStep('order'); }
+  if (was === 'connections' && next !== was && C.resume) { S.playing = C.resume.playing; S.now = C.resume.now; }
+  if (next === 'ask' && !$('log').children.length) ask('How many deliveries are late?');
+  $('dots')._w = 0; place(); setRegion(S.region); draw(); if (ramp && next === 'home') { ramp.yawGoal = 0; ramp.T = ramp.goal = toT(storyScroll()); } if (ramp && next === 'turnarounds') { const m = S.now - live().turns.find(q => q.id === S.turn).on; ramp.T = ramp.goal = clamp(m < 0 ? m / 4 : m, -4, 34); }
+}
+addEventListener('hashchange', route);
+const seen = el => { const r = el.getBoundingClientRect(); return r.width > 0 && r.bottom > 0 && r.top < innerHeight; };
+let prev = 0, tick = 0, slow = 0;
+function frame(n) {
+  requestAnimationFrame(frame); const dt = Math.min(.1, (n - prev) / 1000 || 0); prev = n; if (document.hidden) return;
+  if (S.playing) { S.now += dt * S.speed / 60; if (S.now > DAY1) S.now = DAY0; }
+  tick += dt; if (tick > .2) { tick = 0; draw(); }
+  if (view === 'home') storyUI();
+  if (ramp && seen(ramp.canvas)) { if (ramp.mode === 'story') { ramp.goal = toT(storyScroll()); if (calm) ramp.T = ramp.goal; } ramp.render(dt); ramp.canvas.classList.add('on'); cargoTag(); pace(dt); }
+  if (globe && seen(globe.canvas)) { flyPlanes(); globe.render(dt); globe.canvas.classList.add('on'); overlay(); pace(dt); }
+}
+function pace(dt) { // step the resolution down on slower machines
+  slow = slow * .96 + dt * .04; if (slow > .034 && prev > 6000) { slow = .016; for (const s of [ramp, globe]) if (s && (s.cap || 2) > 1) { s.cap = Math.max(1, Math.min(devicePixelRatio || 1, s.cap || 2) * .75); s.resize(); } }
+}
+function start3D() {
+  if (!self.THREE) return; try {
+    buildMaterials(); ramp = new RampScene($('ramp')); ramp.still = calm; dragOn(ramp.canvas, (x, y, t) => { if (t !== 'touch' || ramp.mode === 'room') ramp.yawGoal = clamp(ramp.yawGoal - x * .005, -.9, .9); });
+    setTimeout(() => { try { globe = new GlobeScene($('globe')); globe.still = calm; globe.setLanes(LEGS.map(l => ({ id: l.id, from: AIRPORTS[l.from].at, to: AIRPORTS[l.to].at })), TRUNKS.map(t => t.map(k => AIRPORTS[k].at)), Object.values(AIRPORTS)); dragOn(globe.canvas, (x, y, t) => { globe.dragGoal[0] -= x * .22; if (t !== 'touch') globe.dragGoal[1] += y * .16; }); place(); setRegion(S.region); } catch (e) { console.warn('Globe unavailable', e); globe = null; } }, 60);
+  } catch (e) { console.warn('3D unavailable', e); ramp = null; }
+}
+let rz; new ResizeObserver(() => { clearTimeout(rz); rz = setTimeout(() => { if (ramp) ramp.resize(); if (globe) globe.resize(); $('dots')._w = 0; draw(); }, 80); }).observe(document.documentElement);
+route(); requestAnimationFrame(frame);
+const fonts = document.fonts ? Promise.race([document.fonts.load('800 40px Archivo'), new Promise(r => setTimeout(r, 1500))]) : Promise.resolve();
+fonts.catch(() => {}).then(() => { start3D(); place(); if (globe) setRegion(S.region); });
+
+}
+</script>
+</body>
+</html>
